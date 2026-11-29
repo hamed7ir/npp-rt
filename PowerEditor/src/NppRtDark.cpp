@@ -186,6 +186,24 @@ namespace NppRtDark
 		accel = tab == std::wstring::npos ? std::wstring() : t.substr(tab + 1);
 	}
 
+	// A menu opened by touch or pen gets taller items, like Windows' own menus do; these owner-drawn items are
+	// measured here, so Windows can't add that space for them. GetCurrentInputMessageSource is Windows 8+ (RT 8.1,
+	// Windows 10 ARM32): looked up, so the x64 build still starts on Windows 7.
+	struct InputSource { DWORD deviceType; DWORD originId; };   // INPUT_MESSAGE_SOURCE
+	static constexpr DWORD kImdtTouch = 0x4, kImdtPen = 0x8;    // IMDT_TOUCH, IMDT_PEN
+
+	static bool menuByTouch()
+	{
+		using GetSource = BOOL (WINAPI*)(InputSource*);
+		static const GetSource getSource = reinterpret_cast<GetSource>(
+			::GetProcAddress(::GetModuleHandle(L"user32.dll"), "GetCurrentInputMessageSource"));
+		InputSource src{};
+		if (getSource && getSource(&src) && (src.deviceType == kImdtTouch || src.deviceType == kImdtPen))
+			return true;
+		// a mouse message Windows made from touch or pen carries MI_WP_SIGNATURE in its extra info
+		return (static_cast<ULONG_PTR>(::GetMessageExtraInfo()) & 0xFFFFFF00) == 0xFF515700;
+	}
+
 	static bool measureItem(MEASUREITEMSTRUCT* mis)
 	{
 		const MenuRec* r = recFromData(mis->itemData);
@@ -193,10 +211,11 @@ namespace NppRtDark
 			return false;
 		HDC dc = ::GetDC(nullptr);
 		const int dpi = dpiOf(dc);
+		const bool touch = menuByTouch();
 		if (r->type & MFT_SEPARATOR)
 		{
 			mis->itemWidth = 0;
-			mis->itemHeight = static_cast<UINT>(::MulDiv(7, dpi, 96));
+			mis->itemHeight = static_cast<UINT>(::MulDiv(touch ? 13 : 7, dpi, 96));
 		}
 		else
 		{
@@ -207,7 +226,7 @@ namespace NppRtDark
 			::DrawText(dc, label.c_str(), static_cast<int>(label.size()), &a, DT_SINGLELINE | DT_CALCRECT);
 			if (!accel.empty())
 				::DrawText(dc, accel.c_str(), static_cast<int>(accel.size()), &b, DT_SINGLELINE | DT_CALCRECT);
-			const int itemH = (a.bottom - a.top) + ::MulDiv(9, dpi, 96);
+			const int itemH = (a.bottom - a.top) + ::MulDiv(touch ? 24 : 9, dpi, 96);
 			mis->itemHeight = static_cast<UINT>(itemH);
 			mis->itemWidth = static_cast<UINT>(itemH + (a.right - a.left) +
 				(accel.empty() ? 0 : ::MulDiv(28, dpi, 96) + (b.right - b.left)) + ::MulDiv(24, dpi, 96));
