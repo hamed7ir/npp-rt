@@ -116,6 +116,9 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
 				case IMAGE_FILE_MACHINE_ARM64:
 					archErrMsg = L"Cannot load ARM64 plugin.";
 					break;
+				case IMAGE_FILE_MACHINE_ARMNT:
+					archErrMsg = L"Cannot load plugin: it is not an ARM32 (ARMNT) plugin.";
+					break;
 				case IMAGE_FILE_MACHINE_I386:
 					archErrMsg = L"Cannot load 32-bit plugin.";
 					break;

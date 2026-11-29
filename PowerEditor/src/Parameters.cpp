@@ -1082,6 +1082,10 @@ winVer NppParameters::getWindowsVersion()
 		_platForm = PF_ARM64;
 		break;
 
+	case PROCESSOR_ARCHITECTURE_ARM:
+		_platForm = PF_ARM;
+		break;
+
 	default:
 		_platForm = PF_UNKNOWN;
 	}
@@ -1290,7 +1294,7 @@ std::wstring NppParameters::getSettingsFolder() const
 	if (settingsFolderPath.empty())
 		return _nppPath;
 
-	pathAppend(settingsFolderPath, L"Notepad++");
+	pathAppend(settingsFolderPath, L"Notepad++ RT");
 	return settingsFolderPath;
 }
 
@@ -1343,7 +1347,7 @@ bool NppParameters::load()
 	{
 		_userPath = getSpecialFolderLocation(CSIDL_APPDATA);
 
-		pathAppend(_userPath, L"Notepad++");
+		pathAppend(_userPath, L"Notepad++ RT");
 		if (!doesDirectoryExist(_userPath.c_str()))
 			::CreateDirectory(_userPath.c_str(), NULL);
 
@@ -8839,6 +8843,7 @@ std::wstring NppParameters::getWinVerBitStr() const
 	switch (_platForm)
 	{
 	case PF_X86:
+	case PF_ARM:
 		return L"32-bit";
 
 	case PF_X64:
