@@ -383,6 +383,8 @@ namespace NppRtDark
 		return ::DefSubclassProc(h, msg, wp, lp);
 	}
 
+	static void drawMenuArrows(HWND w, HDC dc, const RECT& w0, const RECT& c0);
+
 	// the popup menu window (#32768): its border painted over in the dark colours
 	static void paintMenuBorder(HWND h, HDC dcIn)
 	{
@@ -399,15 +401,27 @@ namespace NppRtDark
 		::ExcludeClipRect(dc, c0.left, c0.top, c0.right, c0.bottom);
 		fill(dc, w0, NppDarkMode::getBackgroundColor());
 		frame(dc, w0, NppDarkMode::getEdgeColor());
+		drawMenuArrows(h, dc, w0, c0);   // a long menu's scroll arrows are in this frame too (0016)
 		::RestoreDC(dc, saved);
 		if (!dcIn)
 			::ReleaseDC(h, dc);
 	}
 
+	static void paintMenuArrows(HWND w);
+
 	static LRESULT CALLBACK menuWndProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR)
 	{
 		switch (msg)
 		{
+			case WM_PAINT: case WM_TIMER: case 0x0118 /* WM_SYSTIMER: scrolling over an arrow */:
+			case 0x01E5 /* MN_SELECTITEM */:
+			{
+				// a long menu's scroll arrows: Windows draws them black again when it scrolls (0016)
+				const LRESULT r = ::DefSubclassProc(h, msg, wp, lp);
+				if (isActive())
+					paintMenuArrows(h);
+				return r;
+			}
 			case WM_NCPAINT:
 			{
 				const LRESULT r = ::DefSubclassProc(h, msg, wp, lp);
@@ -482,9 +496,99 @@ namespace NppRtDark
 			::SendMessage(w, kMnSelectItem, static_cast<WPARAM>(under), 0);
 	}
 
+	// the scroll arrows of a long menu, in the accent colour (dim at the end it cannot scroll further to): Windows puts
+	// them in the menu window's frame, above and below the client area, and draws them black; paintMenuBorder's dark
+	// frame covered them, so nobody saw them on the dark menus (0016).
+	static void drawMenuArrow(HDC dc, const RECT& r, bool up, bool enabled)
+	{
+		fill(dc, r, NppDarkMode::getBackgroundColor());
+		const COLORREF c = enabled ? NppDarkMode::getAccentColor(true) : NppDarkMode::getDisabledEdgeColor();
+		const int cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2;
+		int s = (r.bottom - r.top) / 3;
+		if (s < 3)
+			s = 3;
+		for (int k = 0; k < s; ++k)   // rows widening from the tip
+		{
+			const int y = up ? (cy - s / 2 + k) : (cy + s / 2 - k);
+			const RECT t = { cx - k, y, cx + k + 1, y + 1 };
+			fill(dc, t, c);
+		}
+	}
+
+	// w0, c0: the window and its client area in window coordinates
+	static void drawMenuArrows(HWND w, HDC dc, const RECT& w0, const RECT& c0)
+	{
+		const LONG bx = c0.left - w0.left;   // the border
+		const LONG strip = ::MulDiv(8, dpiOf(dc), 96);
+		const bool top = (c0.top - w0.top) - bx >= strip, bottom = (w0.bottom - c0.bottom) - bx >= strip;
+		if (!top && !bottom)
+			return;
+		const HMENU m = reinterpret_cast<HMENU>(::SendMessage(w, kMnGetHMenu, 0, 0));
+		const int n = m ? ::GetMenuItemCount(m) : 0;
+		if (n <= 0)
+			return;
+		RECT sr{};
+		::GetClientRect(w, &sr);
+		::MapWindowPoints(w, nullptr, reinterpret_cast<POINT*>(&sr), 2);
+		const LONG x = (sr.left + sr.right) / 2;
+		const int first = ::MenuItemFromPoint(nullptr, m, POINT{ x, sr.top + 1 });
+		const int last = ::MenuItemFromPoint(nullptr, m, POINT{ x, sr.bottom - 2 });
+		if (top)
+			drawMenuArrow(dc, RECT{ w0.left + bx, w0.top + bx, w0.right - bx, c0.top }, true, first > 0);
+		if (bottom)
+			drawMenuArrow(dc, RECT{ w0.left + bx, c0.bottom, w0.right - bx, w0.bottom - bx }, false, last >= 0 && last < n - 1);
+	}
+
+	static void paintMenuArrows(HWND w)
+	{
+		if (!::IsWindowVisible(w))
+			return;
+		RECT wr{}, cr{};
+		::GetWindowRect(w, &wr);
+		::GetClientRect(w, &cr);
+		::MapWindowPoints(w, nullptr, reinterpret_cast<POINT*>(&cr), 2);
+		HDC dc = ::GetWindowDC(w);
+		if (!dc)
+			return;
+		const RECT w0 = { 0, 0, wr.right - wr.left, wr.bottom - wr.top };
+		const RECT c0 = { cr.left - wr.left, cr.top - wr.top, cr.right - wr.left, cr.bottom - wr.top };
+		drawMenuArrows(w, dc, w0, c0);
+		::ReleaseDC(w, dc);
+	}
+
+	static BOOL CALLBACK menuArrowsOf(HWND w, LPARAM)
+	{
+		if (isClass(w, L"#32768") && ::IsWindowVisible(w))
+			paintMenuArrows(w);
+		return TRUE;
+	}
+
+	// a scroll bar being dragged: Windows draws it classic (light) from its drag loop, after our paints. The loop's
+	// message filter (MSGF_SCROLLBAR) paints it dark again before each next message, and a timer once more after the
+	// last one (0016). Defined with the scroll bar code below.
+	static constexpr UINT_PTR kTrackTimer = 0x4E525431;   // "NRT1"
+	static void repaintTracked(HWND h);
+
+	static VOID CALLBACK trackTimerProc(HWND h, UINT, UINT_PTR id, DWORD)
+	{
+		::KillTimer(h, id);
+		repaintTracked(h);
+	}
+
 	static LRESULT CALLBACK msgHook(int code, WPARAM wp, LPARAM lp)
 	{
 		const auto* msg = reinterpret_cast<const MSG*>(lp);
+		if (code == MSGF_SCROLLBAR && msg && isActive())
+		{
+			const HWND h = ::GetCapture();
+			if (h)
+			{
+				repaintTracked(h);
+				::SetTimer(h, kTrackTimer, 20, trackTimerProc);
+			}
+		}
+		if (code == MSGF_MENU && msg && isActive())   // the arrows again after the loop's own drawing
+			::EnumThreadWindows(::GetCurrentThreadId(), menuArrowsOf, 0);
 		if (code == MSGF_MENU && msg && msg->message == WM_MOUSEWHEEL)
 		{
 			const POINT pt = { static_cast<short>(LOWORD(msg->lParam)), static_cast<short>(HIWORD(msg->lParam)) };
@@ -603,6 +707,23 @@ namespace NppRtDark
 		}
 		if (!off && sbi.xyThumbBottom > sbi.xyThumbTop)
 		{
+			if (sbi.rgstate[3] & STATE_SYSTEM_PRESSED)
+			{
+				// dragged: where the drag has it (nTrackPos), which SCROLLBARINFO may not show yet (0016)
+				SCROLLINFO si{};
+				si.cbSize = sizeof(si);
+				si.fMask = SIF_ALL;
+				const int bar = (id == OBJID_CLIENT) ? SB_CTL : (id == OBJID_VSCROLL ? SB_VERT : SB_HORZ);
+				const int len = vert ? (r.bottom - r.top) : (r.right - r.left);
+				const int thumb = sbi.xyThumbBottom - sbi.xyThumbTop;
+				if (::GetScrollInfo(h, bar, &si) && (si.nMax - si.nMin + 1) - static_cast<int>(si.nPage) > 0)
+				{
+					const int room = len - 2 * btn - thumb;
+					const int top = btn + ::MulDiv(room, si.nTrackPos - si.nMin, (si.nMax - si.nMin + 1) - static_cast<int>(si.nPage));
+					sbi.xyThumbTop = top < btn ? btn : (top > len - btn - thumb ? len - btn - thumb : top);
+					sbi.xyThumbBottom = sbi.xyThumbTop + thumb;
+				}
+			}
 			RECT t = r;
 			const int inset = (vert ? (r.right - r.left) : (r.bottom - r.top)) / 4;
 			if (vert)
@@ -647,6 +768,43 @@ namespace NppRtDark
 		}
 	}
 
+	// the frame between the border and the client area that no scroll bar covers: a plugin can take room there
+	// (ScrollMarks' bar beside the editor's scroll bar, shown with C++) and paint only part of it, which Windows had
+	// filled light: a 14 px strip at 150 % on the Surface 2 (0016). Filled dark here, after Windows; a plugin that
+	// paints its own part (its subclass comes after ours) paints over it.
+	static void paintFrameRest(HWND h, HDC dc, const RECT& wr)
+	{
+		RECT cr{};
+		::GetClientRect(h, &cr);
+		POINT o{};
+		::ClientToScreen(h, &o);
+		const LONG bx = o.x - wr.left, by = o.y - wr.top;   // the left and top border; right and bottom are the same
+		const RECT inner = { bx, by, (wr.right - wr.left) - bx, (wr.bottom - wr.top) - by };
+		if (inner.right <= inner.left || inner.bottom <= inner.top)
+			return;
+		HRGN rest = ::CreateRectRgnIndirect(&inner);
+		const RECT client = { bx, by, bx + cr.right, by + cr.bottom };
+		HRGN part = ::CreateRectRgnIndirect(&client);
+		::CombineRgn(rest, rest, part, RGN_DIFF);
+		for (LONG id : { static_cast<LONG>(OBJID_VSCROLL), static_cast<LONG>(OBJID_HSCROLL) })
+		{
+			SCROLLBARINFO sbi{};
+			sbi.cbSize = sizeof(sbi);
+			if (::GetScrollBarInfo(h, id, &sbi) && !(sbi.rgstate[0] & (STATE_SYSTEM_INVISIBLE | STATE_SYSTEM_OFFSCREEN)))
+			{
+				RECT b = sbi.rcScrollBar;
+				::OffsetRect(&b, -wr.left, -wr.top);
+				::SetRectRgn(part, b.left, b.top, b.right, b.bottom);
+				::CombineRgn(rest, rest, part, RGN_DIFF);
+			}
+		}
+		HBRUSH brush = ::CreateSolidBrush(NppDarkMode::getBackgroundColor());
+		::FillRgn(dc, rest, brush);
+		::DeleteObject(brush);
+		::DeleteObject(part);
+		::DeleteObject(rest);
+	}
+
 	static void paintScrollBars(HWND h)
 	{
 		const LONG_PTR style = ::GetWindowLongPtr(h, GWL_STYLE);
@@ -676,6 +834,7 @@ namespace NppRtDark
 				fill(dc, b, NppDarkMode::getBackgroundColor());
 			}
 		}
+		paintFrameRest(h, dc, wr);
 		::ReleaseDC(h, dc);
 	}
 
@@ -903,6 +1062,21 @@ namespace NppRtDark
 		::ClientToScreen(h, &o);
 		const RECT origin = { o.x, o.y, o.x, o.y };
 		paintOneScrollBar(h, dc, OBJID_CLIENT, origin);
+	}
+
+	static void repaintTracked(HWND h)
+	{
+		if (!h || !isActive())
+			return;
+		DWORD_PTR ref = 0;
+		if (::GetWindowSubclass(h, scrollProc, kSubclassId, &ref))
+			paintScrollBars(h);
+		else if (::GetWindowSubclass(h, ctlScrollProc, kSubclassId, &ref))
+		{
+			HDC dc = ::GetDC(h);
+			paintCtlScrollBar(h, dc);
+			::ReleaseDC(h, dc);
+		}
 	}
 
 	static LRESULT CALLBACK ctlScrollProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR)
