@@ -641,8 +641,108 @@ static LRESULT CALLBACK IpcSenderProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
 	return ::DefWindowProcW(hwnd, msg, wp, lp);
 }
 
+#ifdef NPPRT_PGO_INSTR
+// Notepad++ RT, instrumented builds for PGO only (build.py instr): the profile of each run goes into
+// <exe folder>\pgo\npp-<date>-<time>-<process id>.profraw, not into the current folder (a file association or the
+// context menu starts Notepad++ elsewhere), unless LLVM_PROFILE_FILE says otherwise. One file per run; they are
+// merged later. The trainer (npp-rt\pgo\trainer) can ask for an early write through the event
+// Local\NppRtPgoDump-<pid> (answered by Local\NppRtPgoDumped-<pid>) before it has to end a Notepad++ that stopped
+// answering: that write goes into <name>-<n>.profraw and the counters start again from zero, so nothing is counted
+// twice. At exit the runtime's own write (atexit, registered before wWinMain) comes last and alone.
+extern "C" void __llvm_profile_set_filename(const char* name);
+extern "C" int __llvm_profile_write_file(void);
+extern "C" void __llvm_profile_reset_counters(void);
+
+namespace
+{
+	std::string g_pgoBase;   // <exe folder>\pgo\npp-<date>-<time>-<pid>, in the code page (the runtime opens narrow names)
+	int g_pgoPart = 0;
+	CRITICAL_SECTION g_pgoLock;
+
+	void nppRtPgoName()
+	{
+		const std::string name = g_pgoBase + (g_pgoPart ? "-" + std::to_string(g_pgoPart) : std::string()) + ".profraw";
+		__llvm_profile_set_filename(name.c_str());
+	}
+
+	DWORD WINAPI nppRtPgoThread(void*)
+	{
+		wchar_t name[64] = {};
+		swprintf(name, 64, L"Local\\NppRtPgoDump-%lu", ::GetCurrentProcessId());
+		HANDLE ask = ::CreateEventW(nullptr, FALSE, FALSE, name);
+		swprintf(name, 64, L"Local\\NppRtPgoDumped-%lu", ::GetCurrentProcessId());
+		HANDLE done = ::CreateEventW(nullptr, FALSE, FALSE, name);
+		if (!ask || !done)
+			return 0;
+		while (::WaitForSingleObject(ask, INFINITE) == WAIT_OBJECT_0)
+		{
+			::EnterCriticalSection(&g_pgoLock);
+			__llvm_profile_write_file();
+			__llvm_profile_reset_counters();
+			++g_pgoPart;
+			nppRtPgoName();
+			// the instrumented plugins too (npp-rt\pgo\plugin-profile.cpp exports NppRtPgoWrite)
+			HANDLE snap = ::CreateToolhelp32Snapshot(TH32CS_SNAPMODULE, 0);
+			if (snap != INVALID_HANDLE_VALUE)
+			{
+				MODULEENTRY32W me = {};
+				me.dwSize = sizeof(me);
+				for (BOOL more = ::Module32FirstW(snap, &me); more; more = ::Module32NextW(snap, &me))
+				{
+					HMODULE mod = nullptr;   // held while it is called
+					if (!::GetModuleHandleExW(0, me.szExePath, &mod) || !mod)
+						continue;
+					if (auto write = reinterpret_cast<void(*)()>(::GetProcAddress(mod, "NppRtPgoWrite")))
+						write();
+					::FreeLibrary(mod);
+				}
+				::CloseHandle(snap);
+			}
+			::LeaveCriticalSection(&g_pgoLock);
+			::SetEvent(done);
+		}
+		return 0;
+	}
+
+	void nppRtPgoAtExit()
+	{
+		::EnterCriticalSection(&g_pgoLock);   // kept: no early write after this, the runtime's exit write is next
+	}
+
+	void nppRtPgoFile()
+	{
+		if (::GetEnvironmentVariableW(L"LLVM_PROFILE_FILE", nullptr, 0) > 0)
+			return;
+		wchar_t exe[MAX_PATH] = {};
+		::GetModuleFileNameW(nullptr, exe, MAX_PATH);
+		std::wstring dir = exe;
+		dir = dir.substr(0, dir.find_last_of(L'\\')) + L"\\pgo";
+		::CreateDirectoryW(dir.c_str(), nullptr);
+		SYSTEMTIME t = {};
+		::GetLocalTime(&t);
+		wchar_t stamp[64] = {};
+		swprintf(stamp, 64, L"\\npp-%04u%02u%02u-%02u%02u%02u-%lu", t.wYear, t.wMonth, t.wDay, t.wHour, t.wMinute, t.wSecond,
+			::GetCurrentProcessId());
+		const std::wstring base = dir + stamp;
+		char narrow[MAX_PATH * 2] = {};
+		BOOL lossy = FALSE;   // only a path the code page can hold; otherwise the runtime's default name stays
+		if (::WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, base.c_str(), -1, narrow, sizeof(narrow), nullptr, &lossy) <= 0 || lossy)
+			return;
+		g_pgoBase = narrow;
+		::InitializeCriticalSection(&g_pgoLock);
+		nppRtPgoName();
+		std::atexit(nppRtPgoAtExit);
+		if (HANDLE h = ::CreateThread(nullptr, 0, nppRtPgoThread, nullptr, 0, nullptr))
+			::CloseHandle(h);
+	}
+}
+#endif
+
 int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance*/, _In_ PWSTR pCmdLine, _In_ int /*nShowCmd*/)
 {
+#ifdef NPPRT_PGO_INSTR
+	nppRtPgoFile();
+#endif
 	g_nppStartTimePoint = std::chrono::steady_clock::now();
 	
 	// Notepad++ UAC OPS /////////////////////////////////////////////////////////////////////////////////////////////
