@@ -31,6 +31,7 @@
 #include "Common.h"
 #include "IDAllocator.h"
 #include "NppDarkMode.h"
+#include "NppRtCrash.h"
 #include "PluginInterface.h"
 #include "resource.h"
 
@@ -96,6 +97,7 @@ public:
 	void init(const NppData & nppData)
 	{
 		_nppData = nppData;
+		NppRtCrash::init();   // Notepad++ RT: keeps the last exception, for the plugin crash messages
 	}
 
 	bool loadPlugins(const wchar_t* dir = nullptr, const PluginViewList* pluginUpdateInfoList = nullptr, PluginViewList* pluginIncompatibleList = nullptr);
@@ -144,6 +146,7 @@ private:
 		std::wstring msg = pluginName;
 		msg += L" just crashed in\r";
 		msg += funcSignature;
+		msg += NppRtCrash::describeAndDump(pluginName);   // Notepad++ RT: what it was, and a dump
 		NppDarkMode::darkMessageBoxW(nullptr, msg.c_str(), L"Plugin Crash", MB_OK | MB_ICONSTOP);
 	}
 
@@ -152,6 +155,7 @@ private:
 		msg += pluginName;
 		msg += L"\r\n\r\nException reason: ";
 		msg += string2wstring(e.what(), CP_UTF8);
+		msg += NppRtCrash::describeAndDump(pluginName);   // Notepad++ RT: what it was, and a dump
 
 		NppDarkMode::darkMessageBoxW(nullptr, msg.c_str(), L"Plugin Exception", MB_OK);
 	}
