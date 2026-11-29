@@ -9,6 +9,11 @@
 // call() runs a call into a plugin. A structured exception in it (an access violation ...) throws Crashed instead of
 // ending Notepad++: with /EHsc, catch (...) never sees those (upstream neither), so one crashing plugin closed the whole
 // program (kit 9: NWScript-Npp in setInfo). C++ exceptions reach the caller's catch as before.
+//
+// Busy marks a plugin call or a notification to all plugins in progress (0012). A close that comes then waits
+// (closeLater) and is posted again when the last one ends: a plugin's dialog, or a plugin that closes Notepad++ from
+// NPPN_READY (NWScript-Npp at its first start), ran the whole close inside the call, and the plugins after it got
+// NPPN_READY with the editors already destroyed (kit 13).
 
 #pragma once
 #include <string>
@@ -20,6 +25,16 @@ namespace NppRtCrash
 	std::wstring describeAndDump(const wchar_t* pluginName);
 
 	struct Crashed {};
+
+	struct Busy
+	{
+		Busy();
+		~Busy();
+		Busy(const Busy&) = delete;
+		Busy& operator=(const Busy&) = delete;
+	};
+	bool busy();                   // this thread is inside a plugin call or a notification to the plugins
+	void closeLater(HWND hwnd);    // post WM_CLOSE to hwnd when the last Busy of this thread ends
 
 	// EXCEPTION_EXECUTE_HANDLER for a structured exception; a C++ exception, a breakpoint and a stack overflow (no safe
 	// way back from that) go on as before
@@ -43,6 +58,7 @@ namespace NppRtCrash
 	template <typename Fn>
 	void call(Fn fn)
 	{
+		Busy busy;
 		if (!callSeh(fn))
 			throw Crashed{};
 	}

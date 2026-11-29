@@ -189,4 +189,32 @@ namespace NppRtCrash
 		}
 		return text;
 	}
+
+	static thread_local int t_busy = 0;
+	static thread_local HWND t_closeLater = nullptr;
+
+	Busy::Busy()
+	{
+		++t_busy;
+	}
+
+	Busy::~Busy()
+	{
+		if (--t_busy == 0 && t_closeLater)
+		{
+			const HWND h = t_closeLater;
+			t_closeLater = nullptr;
+			::PostMessage(h, WM_CLOSE, 0, 0);
+		}
+	}
+
+	bool busy()
+	{
+		return t_busy > 0;
+	}
+
+	void closeLater(HWND hwnd)
+	{
+		t_closeLater = hwnd;
+	}
 }

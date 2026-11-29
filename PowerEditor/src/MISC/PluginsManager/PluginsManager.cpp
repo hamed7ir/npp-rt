@@ -774,6 +774,7 @@ void PluginsManager::notify(const SCNotification *notification)
 		return;
 	_noMoreNotification = notification->nmhdr.code == NPPN_SHUTDOWN;
 
+	NppRtCrash::Busy busy;   // Notepad++ RT (0012): a close waits until every plugin has had it
 	for (size_t i = 0, len = _pluginInfos.size() ; i < len ; ++i)
 	{
 		notify(i, notification);
@@ -783,6 +784,7 @@ void PluginsManager::notify(const SCNotification *notification)
 
 void PluginsManager::relayNppMessages(UINT Message, WPARAM wParam, LPARAM lParam)
 {
+	NppRtCrash::Busy busy;   // Notepad++ RT (0012)
 	for (size_t i = 0, len = _pluginInfos.size(); i < len ; ++i)
 	{
         if (_pluginInfos[i]->_hLib)

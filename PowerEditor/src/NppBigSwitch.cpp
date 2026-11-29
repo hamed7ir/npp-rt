@@ -2952,6 +2952,16 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 
 		case WM_CLOSE:
 		{
+			// Notepad++ RT (0012): not inside a plugin call or a notification to the plugins (a plugin's dialog, or
+			// NWScript-Npp restarting Notepad++ from NPPN_READY at its first start): the close ran inside it and the
+			// plugins after it got NPPN_READY with the editors destroyed (kit 13). It runs when the last one ends. A
+			// Windows session end (WM_ENDSESSION comes through here too) does not wait.
+			if (message == WM_CLOSE && NppRtCrash::busy())
+			{
+				NppRtCrash::closeLater(hwnd);
+				return 0;
+			}
+
 			if (_pPublicInterface->isPrelaunch())
 			{
 				SendMessage(hwnd, WM_SYSCOMMAND, SC_MINIMIZE, 0);
