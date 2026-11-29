@@ -4,7 +4,8 @@
 // The update check (instead of upstream's updater, which would install the official x86/x64/ARM64 Notepad++).
 // Asks GitHub's public releases API for the latest Notepad++ RT release (its tag is the Notepad++ version it is
 // built from, like 8.9.9.1; a fix of ours = 8.9.9.1.1) and compares it with this build. A newer release shows its
-// notes; "Update now" downloads the Setup for this CPU (Notepad++-RT-Setup-<tag>-arm32.exe / -x64.exe), checks its
+// notes; "Update now" downloads the Setup for this CPU (the release file whose name ends -RT-Setup-<tag>-arm32.exe /
+// -x64.exe: GitHub renames the "++" of a file name, so the start of the name does not count), checks its
 // size and the SHA-256 GitHub lists for it, and starts it with --update (a copy installed with Setup; a portable
 // copy gets the release page). Automatic check: once a day, 20 s after start, when Preferences > MISC.
 // "Enable Notepad++ auto-updater" is on; ? > Update Notepad++ checks at once. The request carries no user data:

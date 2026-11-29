@@ -227,14 +227,20 @@ namespace NppRtUpdate
 				res->tag = utf8ToW(j.value("tag_name", std::string()));
 				res->page = utf8ToW(j.value("html_url", std::string()));
 				res->notes = utf8ToW(j.value("body", std::string()));
-				const std::wstring want = std::wstring(L"Notepad++-RT-Setup-") + res->tag + L"-" + kCpu + L".exe";
+				// GitHub renames release files with other characters than letters, digits, ".", "-" and "_" (the "++"),
+				// so the Setup is found by the end of its name: <name>-RT-Setup-<tag>-<cpu>.exe. Its name is also the
+				// file name of the download, so only those characters
+				const std::wstring want = std::wstring(L"-RT-Setup-") + res->tag + L"-" + kCpu + L".exe";
 				if (j.contains("assets") && j["assets"].is_array())
 				{
 					for (const auto& a : j["assets"])
 					{
-						if (utf8ToW(a.value("name", std::string())) != want)
+						const std::wstring name = utf8ToW(a.value("name", std::string()));
+						if (name.size() <= want.size() || _wcsicmp(name.c_str() + name.size() - want.size(), want.c_str()) != 0 ||
+							name.find_first_not_of(L"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-") != std::wstring::npos ||
+							name[0] == L'.')
 							continue;
-						res->setupName = want;
+						res->setupName = name;
 						res->setupUrl = utf8ToW(a.value("browser_download_url", std::string()));
 						res->setupSize = a.value("size", 0ULL);
 						const std::string d = a.value("digest", std::string());
