@@ -3161,6 +3161,8 @@ namespace NppDarkMode
 			SetWindowTheme(hwnd, p._themeClassName, nullptr);
 			NppRtDark::themeControl(hwnd);
 		}
+		else if (isListBox || hasScrollBar)
+			NppRtDark::themeControl(hwnd);   // Notepad++ RT: plugin panels on RT 8.1 have no "theme" (0009)
 
 		const auto exStyle = ::GetWindowLongPtr(hwnd, GWL_EXSTYLE);
 		bool hasClientEdge = (exStyle & WS_EX_CLIENTEDGE) == WS_EX_CLIENTEDGE;
@@ -3202,6 +3204,8 @@ namespace NppDarkMode
 			NppDarkMode::setDarkListView(hwnd);
 			NppDarkMode::setDarkTooltips(hwnd, NppDarkMode::ToolTipsType::listview);
 		}
+		else
+			NppRtDark::themeControl(hwnd);   // Notepad++ RT: plugin panels on RT 8.1 have no "theme" (0009)
 
 		ListView_SetTextColor(hwnd, NppParameters::getInstance().getCurrentDefaultFgColor());
 		ListView_SetTextBkColor(hwnd, NppParameters::getInstance().getCurrentDefaultBgColor());
@@ -3227,6 +3231,7 @@ namespace NppDarkMode
 		{
 			NppDarkMode::setDarkTooltips(hwnd, NppDarkMode::ToolTipsType::treeview);
 		}
+		NppRtDark::themeControl(hwnd);   // Notepad++ RT: dark scroll bars without the Windows dark tree theme (0009)
 	}
 
 	void themeToolbar(HWND hwnd, NppDarkModeParams p)
