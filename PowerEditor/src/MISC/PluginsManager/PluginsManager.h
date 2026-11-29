@@ -130,6 +130,7 @@ public:
 private:
 	NppData _nppData;
 	HMENU _hPluginsMenu = NULL;
+	int _firstPluginMenuPos = 0;   // Notepad++ RT: the plugins come after Plugins Admin and Open Plugins Folder (0010)
 
 	std::vector<std::unique_ptr<PluginInfo>> _pluginInfos;
 	std::vector<PluginCommand> _pluginsCommands;

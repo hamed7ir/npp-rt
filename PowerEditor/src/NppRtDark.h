@@ -9,6 +9,8 @@
 //     are put back on WM_UNINITMENUPOPUP), the menu window's border is painted over;
 //   - scroll bars: the classic ones (no hover animation) painted over after Windows has drawn them;
 //   - tooltips: classic look with the dark colours.
+// The mouse wheel scrolls a menu taller than the screen (Windows scrolls those only through the arrows at their ends),
+// in light mode too.
 // Nothing here runs where Windows has the dark mode API (NppDarkMode::isExperimentalSupported()).
 // Test switch: environment variable NPPRT_OLD_DARKMODE=1 makes any Windows behave like RT 8.1 here.
 

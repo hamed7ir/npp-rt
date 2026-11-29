@@ -599,7 +599,7 @@ bool PluginsManager::removeShortcutByCmdID(int cmdID)
 void PluginsManager::addInMenuFromPMIndex(int i)
 {
     vector<PluginCmdShortcut> & pluginCmdSCList = (NppParameters::getInstance()).getPluginCommandList();
-	::InsertMenu(_hPluginsMenu, i, MF_BYPOSITION | MF_POPUP, reinterpret_cast<UINT_PTR>(_pluginInfos[i]->_pluginMenu), _pluginInfos[i]->_funcName.c_str());
+	::InsertMenu(_hPluginsMenu, _firstPluginMenuPos + i, MF_BYPOSITION | MF_POPUP, reinterpret_cast<UINT_PTR>(_pluginInfos[i]->_pluginMenu), _pluginInfos[i]->_funcName.c_str());
 
     unsigned short j = 0;
 	for ( ; j < _pluginInfos[i]->_nbFuncItem ; ++j)
@@ -645,15 +645,14 @@ HMENU PluginsManager::initMenu(HMENU hMenu, bool enablePluginAdmin)
 	{
 		_hPluginsMenu = ::GetSubMenu(hMenu, MENUINDEX_PLUGINS);
 
-		if (nbPlugin > 0)
-			::InsertMenu(_hPluginsMenu, 0, MF_BYPOSITION | MF_SEPARATOR, 0, L"");
-
+		// Notepad++ RT (0010): Plugins Admin and Open Plugins Folder (from the resource) first, then the plugins. With
+		// many plugins the menu is taller than the screen, and these two items were last, out of reach. On RT 8.1 /
+		// 15035 the wheel scrolls the menu (NppRtDark).
 		if (enablePluginAdmin)
-		{
-			int i = 1;
-			::InsertMenu(_hPluginsMenu, i++, MF_BYPOSITION, IDM_SETTING_PLUGINADM, L"Plugins Admin...");
-			::InsertMenu(_hPluginsMenu, i++, MF_BYPOSITION | MF_SEPARATOR, 0, L"");
-		}
+			::InsertMenu(_hPluginsMenu, 0, MF_BYPOSITION, IDM_SETTING_PLUGINADM, L"Plugins Admin...");
+		if (nbPlugin > 0)
+			::InsertMenu(_hPluginsMenu, static_cast<UINT>(-1), MF_BYPOSITION | MF_SEPARATOR, 0, L"");
+		_firstPluginMenuPos = ::GetMenuItemCount(_hPluginsMenu);
 	}
 
 	for (size_t i = 0; i < nbPlugin; ++i)

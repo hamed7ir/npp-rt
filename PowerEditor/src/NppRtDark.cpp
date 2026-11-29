@@ -431,6 +431,83 @@ namespace NppRtDark
 		return ::DefSubclassProc(h, msg, wp, lp);
 	}
 
+	// ── the wheel in long menus (0010) ──
+	// A menu taller than the screen scrolls only through the arrows at its ends; the wheel did nothing on RT 8.1 /
+	// 15035 (the Plugins menu with all plugins). A message filter hook sees the wheel while a menu runs its loop and
+	// selects the item a few rows past the shown ones: selecting an item scrolls it into view. Then the item under
+	// the pointer is selected again, as if the pointer had moved. Light and dark mode alike.
+	static HHOOK g_msgHook = nullptr;
+	static int g_wheelRest = 0;
+	static constexpr UINT kMnGetHMenu = 0x01E1;     // MN_GETHMENU: the menu shown in a menu window
+	static constexpr UINT kMnSelectItem = 0x01E5;   // MN_SELECTITEM: selects an item by position, scrolling to it
+
+	static bool selectable(HMENU m, int i)
+	{
+		MENUITEMINFO mii{};
+		mii.cbSize = sizeof(mii);
+		mii.fMask = MIIM_FTYPE;
+		return ::GetMenuItemInfo(m, static_cast<UINT>(i), TRUE, &mii) && !(mii.fType & MFT_SEPARATOR);
+	}
+
+	// rows > 0: up, rows < 0: down
+	static void scrollMenu(HWND w, int rows, POINT pt)
+	{
+		const HMENU m = reinterpret_cast<HMENU>(::SendMessage(w, kMnGetHMenu, 0, 0));
+		const int n = m ? ::GetMenuItemCount(m) : 0;
+		if (n <= 0 || rows == 0)
+			return;
+		// the first and the last item shown: MenuItemFromPoint knows the scroll position (GetMenuItemRect gives the
+		// places before scrolling), probed from the top and the bottom edge inwards, past the scroll arrows if any
+		RECT cr{};
+		::GetClientRect(w, &cr);
+		::MapWindowPoints(w, nullptr, reinterpret_cast<POINT*>(&cr), 2);
+		const LONG x = (cr.left + cr.right) / 2, reach = (cr.bottom - cr.top) / 3;
+		int first = -1, last = -1;
+		for (LONG d = 1; d < reach && first < 0; d += 2)
+			first = ::MenuItemFromPoint(nullptr, m, POINT{ x, cr.top + d });
+		for (LONG d = 1; d < reach && last < 0; d += 2)
+			last = ::MenuItemFromPoint(nullptr, m, POINT{ x, cr.bottom - d });
+		if (first < 0 || last < 0 || (first == 0 && last == n - 1))
+			return;   // all of it is shown: nothing to scroll
+		int target = rows > 0 ? first - rows : last - rows;
+		target = target < 0 ? 0 : (target > n - 1 ? n - 1 : target);
+		const int step = rows > 0 ? -1 : 1;
+		while (!selectable(m, target) && target + step >= 0 && target + step < n)
+			target += step;
+		if (!selectable(m, target))
+			return;
+		::SendMessage(w, kMnSelectItem, static_cast<WPARAM>(target), 0);
+		const int under = ::MenuItemFromPoint(nullptr, m, pt);
+		if (under >= 0 && under != target && selectable(m, under))
+			::SendMessage(w, kMnSelectItem, static_cast<WPARAM>(under), 0);
+	}
+
+	static LRESULT CALLBACK msgHook(int code, WPARAM wp, LPARAM lp)
+	{
+		const auto* msg = reinterpret_cast<const MSG*>(lp);
+		if (code == MSGF_MENU && msg && msg->message == WM_MOUSEWHEEL)
+		{
+			const POINT pt = { static_cast<short>(LOWORD(msg->lParam)), static_cast<short>(HIWORD(msg->lParam)) };
+			const HWND w = ::WindowFromPoint(pt);
+			if (w && isClass(w, L"#32768"))
+			{
+				g_wheelRest += GET_WHEEL_DELTA_WPARAM(msg->wParam);
+				const int notches = g_wheelRest / WHEEL_DELTA;
+				g_wheelRest %= WHEEL_DELTA;
+				UINT lines = 3;
+				::SystemParametersInfo(SPI_GETWHEELSCROLLLINES, 0, &lines, 0);
+				if (lines == 0)
+					lines = 3;
+				else if (lines > 10)   // also WHEEL_PAGESCROLL: some rows, not a whole page
+					lines = 10;
+				if (notches != 0)
+					scrollMenu(w, notches * static_cast<int>(lines), pt);
+				return TRUE;   // done: the menu loop drops the message
+			}
+		}
+		return ::CallNextHookEx(g_msgHook, code, wp, lp);
+	}
+
 	static LRESULT CALLBACK retHook(int code, WPARAM wp, LPARAM lp)
 	{
 		if (code == HC_ACTION && isActive())
@@ -842,5 +919,6 @@ namespace NppRtDark
 		const DWORD tid = ::GetCurrentThreadId();
 		g_retHook = ::SetWindowsHookEx(WH_CALLWNDPROCRET, retHook, nullptr, tid);
 		g_cbtHook = ::SetWindowsHookEx(WH_CBT, cbtHook, nullptr, tid);
+		g_msgHook = ::SetWindowsHookEx(WH_MSGFILTER, msgHook, nullptr, tid);   // the wheel in long menus (0010)
 	}
 }
