@@ -105,6 +105,7 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
 	NppParameters& nppParams = NppParameters::getInstance();
 
 	auto pi = std::make_unique<PluginInfo>();
+	const wchar_t* loadStep = L"";   // Notepad++ RT: the plugin call that runs, for the crash message (0008)
 	try {
 		pi->_moduleName = pluginFileName;
 		static constexpr int binArchType = NppParameters::archType();
@@ -142,7 +143,13 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
         }
 
 		pi->_pFuncIsUnicode = reinterpret_cast<PFUNCISUNICODE>(::GetProcAddress(pi->_hLib, "isUnicode"));
-		if (!pi->_pFuncIsUnicode || !pi->_pFuncIsUnicode())
+		BOOL isUnicode = FALSE;   // Notepad++ RT: every call into the plugin runs in NppRtCrash::call (0008)
+		if (pi->_pFuncIsUnicode)
+		{
+			loadStep = L"isUnicode()";
+			NppRtCrash::call([&] { isUnicode = pi->_pFuncIsUnicode(); });
+		}
+		if (!pi->_pFuncIsUnicode || !isUnicode)
 			throw wstring(L"This ANSI plugin is not compatible with your Unicode Notepad++.");
 
 		pi->_pFuncSetInfo = reinterpret_cast<PFUNCSETINFO>(::GetProcAddress(pi->_hLib, "setInfo"));
@@ -153,7 +160,10 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
 		pi->_pFuncGetName = reinterpret_cast<PFUNCGETNAME>(::GetProcAddress(pi->_hLib, "getName"));
 		if (!pi->_pFuncGetName)
 			throw wstring(L"Missing \"getName\" function");
-		pi->_funcName = pi->_pFuncGetName();
+		const wchar_t* funcName = nullptr;
+		loadStep = L"getName()";
+		NppRtCrash::call([&] { funcName = pi->_pFuncGetName(); });
+		pi->_funcName = funcName ? funcName : L"";
 
 		pi->_pBeNotified = reinterpret_cast<PBENOTIFIED>(::GetProcAddress(pi->_hLib, "beNotified"));
 		if (!pi->_pBeNotified)
@@ -163,13 +173,15 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
 		if (!pi->_pMessageProc)
 			throw wstring(L"Missing \"messageProc\" function");
 
-		pi->_pFuncSetInfo(_nppData);
+		loadStep = L"setInfo(NppData)";
+		NppRtCrash::call([&] { pi->_pFuncSetInfo(_nppData); });
 
 		pi->_pFuncGetFuncsArray = reinterpret_cast<PFUNCGETFUNCSARRAY>(::GetProcAddress(pi->_hLib, "getFuncsArray"));
 		if (!pi->_pFuncGetFuncsArray)
 			throw wstring(L"Missing \"getFuncsArray\" function");
 
-		pi->_funcItems = pi->_pFuncGetFuncsArray(&pi->_nbFuncItem);
+		loadStep = L"getFuncsArray(int *)";
+		NppRtCrash::call([&] { pi->_funcItems = pi->_pFuncGetFuncsArray(&pi->_nbFuncItem); });
 
 		if ((!pi->_funcItems) || (pi->_nbFuncItem <= 0))
 			throw wstring(L"Missing \"FuncItems\" array, or the nb of Function Item is not set correctly");
@@ -274,6 +286,14 @@ int PluginsManager::loadPluginFromPath(const wchar_t *pluginFilePath)
 		addInLoadedDlls(pluginFilePath, pluginFileName);
 		_pluginInfos.push_back(std::move(pi));
 		return static_cast<int>(_pluginInfos.size() - 1);
+	}
+	catch (const NppRtCrash::Crashed&)
+	{
+		// Notepad++ RT: it crashed in its own code while loading. Its DLL stays loaded: freeing a plugin that just
+		// crashed can crash again.
+		pi->_hLib = nullptr;
+		pluginCrashAlert(pluginFileName, loadStep, true);
+		return -1;
 	}
 	catch (std::exception& e)
 	{
@@ -651,7 +671,14 @@ void PluginsManager::runPluginCommand(size_t i)
 		if (_pluginsCommands[i]._pFunc != NULL)
 		{
 			try {
-				_pluginsCommands[i]._pFunc();
+				NppRtCrash::call([&] { _pluginsCommands[i]._pFunc(); });
+			}
+			catch (const NppRtCrash::Crashed&)
+			{
+				static constexpr size_t bufSize = 128;
+				wchar_t funcInfo[bufSize] = { '\0' };
+				swprintf(funcInfo, bufSize, L"runPluginCommand(size_t i : %zu)", i);
+				pluginCrashedOff(_pluginsCommands[i]._pluginName.c_str(), funcInfo);
 			}
 			catch (std::exception& e)
 			{
@@ -677,8 +704,17 @@ void PluginsManager::runPluginCommand(const wchar_t *pluginName, int commandID)
 		{
 			if (_pluginsCommands[i]._funcID == commandID)
 			{
+				if (!_pluginsCommands[i]._pFunc)   // Notepad++ RT: a plugin turned off after a crash
+					continue;
 				try {
-					_pluginsCommands[i]._pFunc();
+					NppRtCrash::call([&] { _pluginsCommands[i]._pFunc(); });
+				}
+				catch (const NppRtCrash::Crashed&)
+				{
+					static constexpr size_t bufSize = 128;
+					wchar_t funcInfo[bufSize] = { '\0' };
+					swprintf(funcInfo, bufSize, L"runPluginCommand(const wchar_t *pluginName : %s, int commandID : %d)", pluginName, commandID);
+					pluginCrashedOff(_pluginsCommands[i]._pluginName.c_str(), funcInfo);
 				}
 				catch (std::exception& e)
 				{
@@ -708,7 +744,14 @@ void PluginsManager::notify(size_t indexPluginInfo, const SCNotification *notifi
 		// Each notification to pass to a plugin is a copy of SCNotification instance
 		SCNotification scNotif = *notification;
 		try {
-			_pluginInfos[indexPluginInfo]->_pBeNotified(&scNotif);
+			NppRtCrash::call([&] { _pluginInfos[indexPluginInfo]->_pBeNotified(&scNotif); });
+		}
+		catch (const NppRtCrash::Crashed&)
+		{
+			static constexpr size_t bufSize = 256;
+			wchar_t funcInfo[bufSize] = { '\0' };
+			swprintf(funcInfo, bufSize, L"notify(SCNotification *notification) : \r notification->nmhdr.code == %d", scNotif.nmhdr.code);
+			pluginCrashedOff(_pluginInfos[indexPluginInfo]->_moduleName.c_str(), funcInfo);
 		}
 		catch (std::exception& e)
 		{
@@ -746,7 +789,14 @@ void PluginsManager::relayNppMessages(UINT Message, WPARAM wParam, LPARAM lParam
         if (_pluginInfos[i]->_hLib)
 		{
 			try {
-				_pluginInfos[i]->_pMessageProc(Message, wParam, lParam);
+				NppRtCrash::call([&] { _pluginInfos[i]->_pMessageProc(Message, wParam, lParam); });
+			}
+			catch (const NppRtCrash::Crashed&)
+			{
+				static constexpr size_t bufSize = 128;
+				wchar_t funcInfo[bufSize] = { '\0' };
+				swprintf(funcInfo, bufSize, L"relayNppMessages(UINT Message : %u)", Message);
+				pluginCrashedOff(_pluginInfos[i]->_moduleName.c_str(), funcInfo);
 			}
 			catch (std::exception& e)
 			{
@@ -764,6 +814,24 @@ void PluginsManager::relayNppMessages(UINT Message, WPARAM wParam, LPARAM lParam
 }
 
 
+void PluginsManager::pluginCrashedOff(const wchar_t* moduleName, const wchar_t* funcSignature)
+{
+	const std::wstring name = moduleName;   // a copy: the entries it may point into change below
+	// first off, then the message: its dialog runs messages, and those would call the plugin again
+	for (auto& pi : _pluginInfos)
+	{
+		if (!_wcsicmp(pi->_moduleName.c_str(), name.c_str()))
+			pi->_hLib = nullptr;   // notify and the message relays skip it; the DLL stays loaded
+	}
+	for (auto& pc : _pluginsCommands)
+	{
+		if (!_wcsicmp(pc._pluginName.c_str(), name.c_str()))
+			pc._pFunc = nullptr;
+	}
+	pluginCrashAlert(name.c_str(), funcSignature, true);
+}
+
+
 bool PluginsManager::relayPluginMessages(UINT Message, WPARAM wParam, LPARAM lParam)
 {
 	const auto* moduleName = reinterpret_cast<wchar_t*>(wParam);
@@ -777,7 +845,14 @@ bool PluginsManager::relayPluginMessages(UINT Message, WPARAM wParam, LPARAM lPa
             if (_pluginInfos[i]->_hLib)
 			{
 				try {
-					_pluginInfos[i]->_pMessageProc(Message, wParam, lParam);
+					NppRtCrash::call([&] { _pluginInfos[i]->_pMessageProc(Message, wParam, lParam); });
+				}
+				catch (const NppRtCrash::Crashed&)
+				{
+					static constexpr size_t bufSize = 128;
+					wchar_t funcInfo[bufSize] = { '\0' };
+					swprintf(funcInfo, bufSize, L"relayPluginMessages(UINT Message : %u)", Message);
+					pluginCrashedOff(_pluginInfos[i]->_moduleName.c_str(), funcInfo);
 				}
 				catch (std::exception& e)
 				{

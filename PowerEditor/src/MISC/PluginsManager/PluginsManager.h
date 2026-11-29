@@ -142,10 +142,12 @@ private:
 
 	int loadPluginFromPath(const wchar_t* pluginFilePath);
 
-	static void pluginCrashAlert(const wchar_t* pluginName, const wchar_t* funcSignature) {
+	static void pluginCrashAlert(const wchar_t* pluginName, const wchar_t* funcSignature, bool turnedOff = false) {
 		std::wstring msg = pluginName;
 		msg += L" just crashed in\r";
 		msg += funcSignature;
+		if (turnedOff)   // Notepad++ RT: see pluginCrashedOff
+			msg += L"\r\n\r\nNotepad++ RT turned this plugin off until the next start.";
 		msg += NppRtCrash::describeAndDump(pluginName);   // Notepad++ RT: what it was, and a dump
 		NppDarkMode::darkMessageBoxW(nullptr, msg.c_str(), L"Plugin Crash", MB_OK | MB_ICONSTOP);
 	}
@@ -159,6 +161,10 @@ private:
 
 		NppDarkMode::darkMessageBoxW(nullptr, msg.c_str(), L"Plugin Exception", MB_OK);
 	}
+
+	// Notepad++ RT: a plugin crashed in its own code (NppRtCrash::Crashed): no more calls into it until the next
+	// start (its state may be broken, and the next notification would crash again), then the message
+	void pluginCrashedOff(const wchar_t* moduleName, const wchar_t* funcSignature);
 
 	bool isInLoadedDlls(const wchar_t* fn) const {
 		return std::any_of(_loadedDlls.begin(), _loadedDlls.end(),

@@ -37,6 +37,25 @@ namespace NppRtCrash
 		return EXCEPTION_CONTINUE_SEARCH;
 	}
 
+	// the structured exception crashFilter took: call() then throws Crashed, which onException records over t_last
+	static thread_local Last t_crash;
+
+	LONG crashFilter(const EXCEPTION_POINTERS* ep)
+	{
+		const DWORD code = ep && ep->ExceptionRecord ? ep->ExceptionRecord->ExceptionCode : 0;
+		if (code == 0xE06D7363 || code == EXCEPTION_BREAKPOINT || code == EXCEPTION_SINGLE_STEP ||
+			code == EXCEPTION_STACK_OVERFLOW || code == DBG_PRINTEXCEPTION_C || code == 0x4001000A || code == 0x406D1388)
+			return EXCEPTION_CONTINUE_SEARCH;
+		if (ep->ContextRecord)
+		{
+			t_crash.rec = *ep->ExceptionRecord;
+			t_crash.rec.ExceptionRecord = nullptr;
+			t_crash.ctx = *ep->ContextRecord;   // still the faulting context: the stack is not unwound yet
+			t_crash.valid = true;
+		}
+		return EXCEPTION_EXECUTE_HANDLER;
+	}
+
 	void init()
 	{
 		static bool done = false;
@@ -110,10 +129,12 @@ namespace NppRtCrash
 
 	std::wstring describeAndDump(const wchar_t* pluginName)
 	{
-		if (!t_last.valid)
+		Last& last = t_crash.valid ? t_crash : t_last;   // a crash that call() caught wins over its Crashed throw
+		if (!last.valid)
 			return {};
+		t_crash.valid = false;
 		t_last.valid = false;
-		const EXCEPTION_RECORD& r = t_last.rec;
+		const EXCEPTION_RECORD& r = last.rec;
 		wchar_t line[512];
 		swprintf(line, 512, L"\r\n\r\nexception 0x%08lX", static_cast<unsigned long>(r.ExceptionCode));
 		std::wstring text = line;
@@ -157,7 +178,7 @@ namespace NppRtCrash
 			HANDLE h = ::CreateFileW(file, GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
 			if (h != INVALID_HANDLE_VALUE)
 			{
-				EXCEPTION_POINTERS ep{ &t_last.rec, &t_last.ctx };
+				EXCEPTION_POINTERS ep{ &last.rec, &last.ctx };
 				MINIDUMP_EXCEPTION_INFORMATION mei{ ::GetCurrentThreadId(), &ep, FALSE };
 				const BOOL ok = writeDump(::GetCurrentProcess(), ::GetCurrentProcessId(), h,
 					static_cast<MINIDUMP_TYPE>(MiniDumpWithIndirectlyReferencedMemory | MiniDumpWithThreadInfo), &mei, nullptr, nullptr);
