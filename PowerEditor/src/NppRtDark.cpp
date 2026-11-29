@@ -448,6 +448,13 @@ namespace NppRtDark
 		return ::CallNextHookEx(g_retHook, code, wp, lp);
 	}
 
+	static LRESULT CALLBACK ctlScrollProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR);
+
+	static bool isScrollBarControl(LPCWSTR cls, LONG_PTR style)
+	{
+		return cls && !IS_INTRESOURCE(cls) && ::lstrcmpiW(cls, L"ScrollBar") == 0 && !(style & (SBS_SIZEBOX | SBS_SIZEGRIP));
+	}
+
 	static LRESULT CALLBACK cbtHook(int code, WPARAM wp, LPARAM lp)
 	{
 		if (code == HCBT_CREATEWND && isActive())
@@ -458,6 +465,8 @@ namespace NppRtDark
 				: ::lstrcmpiW(cls, L"#32768") == 0);
 			if (isMenu)
 				::SetWindowSubclass(reinterpret_cast<HWND>(wp), menuWndProc, kSubclassId, 0);
+			else if (cls && isScrollBarControl(cls, c->lpcs->style))   // a plugin's own scroll bar control
+				::SetWindowSubclass(reinterpret_cast<HWND>(wp), ctlScrollProc, kSubclassId, 0);
 		}
 		return ::CallNextHookEx(g_cbtHook, code, wp, lp);
 	}
@@ -477,7 +486,7 @@ namespace NppRtDark
 		::OffsetRect(&r, -wr.left, -wr.top);
 		if (r.right <= r.left || r.bottom <= r.top)
 			return;
-		const bool vert = (id == OBJID_VSCROLL);
+		const bool vert = (id == OBJID_CLIENT) ? (::GetWindowLongPtr(h, GWL_STYLE) & SBS_VERT) != 0 : (id == OBJID_VSCROLL);
 		const bool off = (sbi.rgstate[0] & STATE_SYSTEM_UNAVAILABLE) != 0;
 		fill(dc, r, NppDarkMode::getBackgroundColor());
 		const int btn = sbi.dxyLineButton;
@@ -606,6 +615,55 @@ namespace NppRtDark
 		}
 		if (scrollInfoChanged(h, st) || repaint)
 			paintScrollBars(h);
+		return r;
+	}
+
+	// A plugin's own scroll bar control (class ScrollBar, Dual Scrollbars ...): its DarkMode_Explorer theme only
+	// exists from Windows 10 1809, so it stayed light. Painted like the other scroll bars; the control also draws
+	// itself outside WM_PAINT while the mouse works it, so it is painted again after those messages.
+	static void paintCtlScrollBar(HWND h, HDC dc)
+	{
+		POINT o{};
+		::ClientToScreen(h, &o);
+		const RECT origin = { o.x, o.y, o.x, o.y };
+		paintOneScrollBar(h, dc, OBJID_CLIENT, origin);
+	}
+
+	static LRESULT CALLBACK ctlScrollProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR)
+	{
+		if (msg == WM_NCDESTROY)
+		{
+			::RemoveWindowSubclass(h, ctlScrollProc, kSubclassId);
+			return ::DefSubclassProc(h, msg, wp, lp);
+		}
+		if (!isActive())
+			return ::DefSubclassProc(h, msg, wp, lp);
+		if (msg == WM_ERASEBKGND)
+			return TRUE;
+		if (msg == WM_PAINT)
+		{
+			PAINTSTRUCT ps{};
+			HDC dc = ::BeginPaint(h, &ps);
+			paintCtlScrollBar(h, dc);
+			::EndPaint(h, &ps);
+			return 0;
+		}
+		const LRESULT r = ::DefSubclassProc(h, msg, wp, lp);
+		switch (msg)
+		{
+			case WM_LBUTTONDOWN: case WM_LBUTTONUP: case WM_LBUTTONDBLCLK: case WM_MOUSEMOVE: case WM_MOUSELEAVE:
+			case WM_TIMER: case WM_CAPTURECHANGED: case WM_ENABLE: case WM_SIZE: case WM_SETFOCUS: case WM_KILLFOCUS:
+			case WM_STYLECHANGED: case WM_THEMECHANGED: case SBM_SETPOS: case SBM_SETRANGE: case SBM_SETRANGEREDRAW:
+			case SBM_SETSCROLLINFO: case SBM_ENABLE_ARROWS:
+			{
+				HDC dc = ::GetDC(h);
+				paintCtlScrollBar(h, dc);
+				::ReleaseDC(h, dc);
+				break;
+			}
+			default:
+				break;
+		}
 		return r;
 	}
 
@@ -758,6 +816,15 @@ namespace NppRtDark
 		const LONG_PTR style = ::GetWindowLongPtr(h, GWL_STYLE);
 		if (style & (WS_VSCROLL | WS_HSCROLL))
 			themeControl(h);
+		wchar_t cls[16]{};
+		::GetClassNameW(h, cls, 16);
+		if (isScrollBarControl(cls, style))   // scroll bar controls made before dark mode was switched on
+		{
+			DWORD_PTR ref = 0;
+			if (!::GetWindowSubclass(h, ctlScrollProc, kSubclassId, &ref))
+				::SetWindowSubclass(h, ctlScrollProc, kSubclassId, 0);
+			::InvalidateRect(h, nullptr, TRUE);
+		}
 		return TRUE;
 	}
 
