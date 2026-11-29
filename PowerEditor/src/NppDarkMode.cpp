@@ -16,6 +16,7 @@
 
 
 #include "NppDarkMode.h"
+#include "NppRtDark.h"
 #include "NppRtTones.h"
 
 #include "DarkMode/DarkMode.h"
@@ -513,6 +514,7 @@ namespace NppDarkMode
 		}
 
 		setDarkMode(_options.enable, true);
+		NppRtDark::init();   // Notepad++ RT: menus, scroll bars, tooltips without the Windows dark mode API
 
 		using PWINEGETVERSION = const CHAR* (__cdecl *)(void);
 
@@ -979,6 +981,7 @@ namespace NppDarkMode
 	void enableDarkScrollBarForWindowAndChildren(HWND hwnd)
 	{
 		::EnableDarkScrollBarForWindowAndChildren(hwnd);
+		NppRtDark::themeChildren(hwnd);
 	}
 
 	void paintRoundRect(HDC hdc, const RECT rect, const HPEN hpen, const HBRUSH hBrush, int width, int height)
@@ -3068,6 +3071,7 @@ namespace NppDarkMode
 					if (p._theme)
 					{
 						SetWindowTheme(hwnd, p._themeClassName, nullptr);
+						NppRtDark::themeButton(hwnd);
 					}
 					break;
 				}
@@ -3101,6 +3105,7 @@ namespace NppDarkMode
 				if (p._theme)
 				{
 					SetWindowTheme(hwnd, p._themeClassName, nullptr);
+					NppRtDark::themeButton(hwnd);   // Notepad++ RT (split buttons stay as Windows draws them)
 				}
 				break;
 			}
@@ -3154,6 +3159,7 @@ namespace NppDarkMode
 		{
 			//dark scrollbar for listbox or edit control
 			SetWindowTheme(hwnd, p._themeClassName, nullptr);
+			NppRtDark::themeControl(hwnd);
 		}
 
 		const auto exStyle = ::GetWindowLongPtr(hwnd, GWL_EXSTYLE);
@@ -4276,6 +4282,7 @@ namespace NppDarkMode
 	void setDarkExplorerTheme(HWND hwnd)
 	{
 		SetWindowTheme(hwnd, g_isAtLeastWindows10 && NppDarkMode::isEnabled() ? L"DarkMode_Explorer" : nullptr, nullptr);
+		NppRtDark::themeControl(hwnd);
 	}
 
 	void setDarkScrollBar(HWND hwnd)
@@ -4351,6 +4358,7 @@ namespace NppDarkMode
 			NppDarkMode::allowDarkModeForWindow(hwnd, useDark);
 			SetWindowTheme(hwnd, L"Explorer", nullptr);
 		}
+		NppRtDark::themeControl(hwnd);
 	}
 
 	void disableVisualStyle(HWND hwnd, bool doDisable)

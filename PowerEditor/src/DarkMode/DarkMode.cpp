@@ -283,6 +283,10 @@ DWORD GetWindowsBuildNumber()
 
 void InitDarkMode()
 {
+	// Notepad++ RT test switch: behave like Windows RT 8.1 / Windows 10 15035 (no dark mode API)
+	if (::GetEnvironmentVariableW(L"NPPRT_OLD_DARKMODE", nullptr, 0) > 0)
+		return;
+
 	fnRtlGetNtVersionNumbers RtlGetNtVersionNumbers = nullptr;
 	HMODULE hNtdllModule = GetModuleHandle(L"ntdll.dll");
 	if (hNtdllModule)
