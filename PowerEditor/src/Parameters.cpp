@@ -7053,7 +7053,7 @@ void NppParameters::feedGUIParameters(const NppXml::Element& element)
 
 			using enum NppDarkMode::ColorTone;
 			const int clrTone = NppXml::intAttribute(childNode, "colorTone", 0);
-			if (clrTone == static_cast<int>(customizedTone)
+			if (clrTone == static_cast<int>(customizedTone) || NppDarkMode::isRtTone(clrTone)
 				|| (clrTone >= static_cast<int>(blackTone)
 					&& clrTone <= static_cast<int>(oliveTone)))
 			{

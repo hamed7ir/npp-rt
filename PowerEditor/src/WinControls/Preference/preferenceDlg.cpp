@@ -16,6 +16,7 @@
 
 
 #include "preferenceDlg.h"
+#include "NppRtTones.h"
 
 #include <windows.h>
 
@@ -2446,6 +2447,22 @@ void DarkModeSubDlg::move2CtrlLeft(int ctrlID, HWND handle2Move, int handle2Move
 	::MoveWindow(handle2Move, p.x, p.y, handle2MoveWidth, handle2MoveHeight, TRUE);
 }
 
+// Notepad++ RT: an RT colour brings its editor theme ("RT <colour>.xml") when the dark theme is upstream's default
+// or another RT theme (a theme the user picked by hand stays).
+void DarkModeSubDlg::applyRtTheme(int colorTone)
+{
+	const wchar_t* file = NppDarkMode::rtToneThemeFile(colorTone);
+	if (!file)
+		return;
+	const std::wstring cur = NppDarkMode::getThemeName();
+	if (!(cur.empty() || _wcsicmp(cur.c_str(), L"DarkModeDefault.xml") == 0 || _wcsnicmp(cur.c_str(), L"RT ", 3) == 0))
+		return;
+	if (_wcsicmp(cur.c_str(), file) == 0)
+		return;
+	NppDarkMode::setThemeName(file);
+	::SendMessage(::GetAncestor(_hSelf, GA_ROOTOWNER), NPPM_INTERNAL_REFRESHDARKMODE, TRUE, 0);
+}
+
 intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam)
 {
 	UNREFERENCED_PARAMETER(lParam);
@@ -2484,12 +2501,19 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 				case NppDarkMode::customizedTone:
 					id = IDC_RADIO_DARKMODE_CUSTOMIZED;
 					break;
+				default:
+					if (NppDarkMode::isRtTone(nppGUI._darkmode._colorTone))
+						id = IDC_RADIO_DARKMODE_RT;
+					break;
 
 				case NppDarkMode::blackTone:
-				default:
 					break;
 			}
 			::SendDlgItemMessage(_hSelf, id, BM_SETCHECK, TRUE, 0);
+			for (int i = 0; i < NppRtTones::count; ++i)
+				::SendDlgItemMessage(_hSelf, IDC_COMBO_DARKMODE_RT, CB_ADDSTRING, 0, reinterpret_cast<LPARAM>(NppRtTones::tones[i].name));
+			::SendDlgItemMessage(_hSelf, IDC_COMBO_DARKMODE_RT, CB_SETCURSEL,
+				NppDarkMode::isRtTone(nppGUI._darkmode._colorTone) ? nppGUI._darkmode._colorTone - NppDarkMode::rtFirstTone : 0, 0);
 
 			_pBackgroundColorPicker = std::make_unique<ColourPicker>();
 			_pCtrlBackgroundColorPicker = std::make_unique<ColourPicker>();
@@ -2567,6 +2591,8 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 			::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_CYAN), nppGUI._darkmode._isEnabled);
 			::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_OLIVE), nppGUI._darkmode._isEnabled);
 			::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_CUSTOMIZED), nppGUI._darkmode._isEnabled);
+			::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_RT), nppGUI._darkmode._isEnabled);
+			::EnableWindow(::GetDlgItem(_hSelf, IDC_COMBO_DARKMODE_RT), nppGUI._darkmode._isEnabled);
 
 			enableCustomizedColorCtrls(nppGUI._darkmode._isEnabled && id == IDC_RADIO_DARKMODE_CUSTOMIZED);
 
@@ -2728,6 +2754,8 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 					::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_CYAN), enableDarkMode);
 					::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_OLIVE), enableDarkMode);
 					::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_CUSTOMIZED), enableDarkMode);
+					::EnableWindow(::GetDlgItem(_hSelf, IDC_RADIO_DARKMODE_RT), enableDarkMode);
+					::EnableWindow(::GetDlgItem(_hSelf, IDC_COMBO_DARKMODE_RT), enableDarkMode);
 
 					doEnableCustomizedColorCtrls = enableDarkMode && nppGUI._darkmode._colorTone == NppDarkMode::customizedTone;
 					enableCustomizedColorCtrls(doEnableCustomizedColorCtrls);
@@ -2746,6 +2774,7 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 				case IDC_RADIO_DARKMODE_CYAN:
 				case IDC_RADIO_DARKMODE_OLIVE:
 				case IDC_RADIO_DARKMODE_CUSTOMIZED:
+				case IDC_RADIO_DARKMODE_RT:
 				case IDD_CUSTOMIZED_RESET_BUTTON:
 				case IDD_DROPDOWN_RESET_RED:
 				case IDD_DROPDOWN_RESET_GREEN:
@@ -2795,6 +2824,15 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 						if (nppGUI._darkmode._colorTone == NppDarkMode::oliveTone)
 							return TRUE;
 						nppGUI._darkmode._colorTone = NppDarkMode::oliveTone;
+					}
+					else if (wParam == IDC_RADIO_DARKMODE_RT)
+					{
+						const auto sel = ::SendDlgItemMessage(_hSelf, IDC_COMBO_DARKMODE_RT, CB_GETCURSEL, 0, 0);
+						const int tone = NppDarkMode::rtFirstTone + static_cast<int>(sel < 0 ? 0 : sel);
+						if (nppGUI._darkmode._colorTone == tone)
+							return TRUE;
+						nppGUI._darkmode._colorTone = static_cast<NppDarkMode::ColorTone>(tone);
+						doEnableCustomizedColorCtrls = false;
 					}
 					else if (wParam == IDC_RADIO_DARKMODE_CUSTOMIZED)
 					{
@@ -2873,10 +2911,29 @@ intptr_t CALLBACK DarkModeSubDlg::run_dlgProc(UINT message, WPARAM wParam, LPARA
 					forceRefresh = true;
 
 					enableCustomizedColorCtrls(doEnableCustomizedColorCtrls);
+					applyRtTheme(nppGUI._darkmode._colorTone);
 				}
 				break;
 
 				default:
+					if (LOWORD(wParam) == IDC_COMBO_DARKMODE_RT && HIWORD(wParam) == CBN_SELCHANGE)
+					{
+						// Notepad++ RT: picking a colour selects "RT colour" too
+						::CheckRadioButton(_hSelf, IDC_RADIO_DARKMODE_BLACK, IDC_RADIO_DARKMODE_CUSTOMIZED, 0);
+						for (int r : { IDC_RADIO_DARKMODE_BLACK, IDC_RADIO_DARKMODE_RED, IDC_RADIO_DARKMODE_GREEN, IDC_RADIO_DARKMODE_BLUE,
+							IDC_RADIO_DARKMODE_PURPLE, IDC_RADIO_DARKMODE_CYAN, IDC_RADIO_DARKMODE_OLIVE, IDC_RADIO_DARKMODE_CUSTOMIZED })
+							::SendDlgItemMessage(_hSelf, r, BM_SETCHECK, BST_UNCHECKED, 0);
+						::SendDlgItemMessage(_hSelf, IDC_RADIO_DARKMODE_RT, BM_SETCHECK, BST_CHECKED, 0);
+						const auto sel = ::SendDlgItemMessage(_hSelf, IDC_COMBO_DARKMODE_RT, CB_GETCURSEL, 0, 0);
+						nppGUI._darkmode._colorTone = static_cast<NppDarkMode::ColorTone>(NppDarkMode::rtFirstTone + static_cast<int>(sel < 0 ? 0 : sel));
+						nppGUI._darkmode._isEnabled = true;
+						NppDarkMode::setDarkTone(nppGUI._darkmode._colorTone);
+						enableCustomizedColorCtrls(false);
+						changed = true;
+						forceRefresh = true;
+						applyRtTheme(nppGUI._darkmode._colorTone);
+						break;
+					}
 					switch (HIWORD(wParam))
 					{
 						case CPN_COLOURPICKED:

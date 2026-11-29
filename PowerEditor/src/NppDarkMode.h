@@ -71,6 +71,8 @@ namespace NppDarkMode
 		purpleTone = 4,
 		cyanTone   = 5,
 		oliveTone  = 6,
+		rtFirstTone = 8,   // Notepad++ RT: the RT colours (NppRtTones.h), 8 = Kodi RT purple
+		rtLastTone  = 15,
 		customizedTone = 32
 	};
 
@@ -170,6 +172,8 @@ namespace NppDarkMode
 	void setDisabledEdgeColor(COLORREF c);
 
 	Colors getDarkModeDefaultColors(ColorTone colorTone = ColorTone::blackTone);
+	bool isRtTone(int colorTone);              // Notepad++ RT
+	const wchar_t* rtToneThemeFile(int colorTone);
 	void changeCustomTheme(const Colors& colors);
 
 	// handle events

@@ -163,6 +163,7 @@ private:
 	ContextMenu _resetPopupMenu;
 
 	intptr_t CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam) override;
+	void applyRtTheme(int colorTone);   // Notepad++ RT
 	void enableCustomizedColorCtrls(bool doEnable);
 	void move2CtrlLeft(int ctrlID, HWND handle2Move, int handle2MoveWidth, int handle2MoveHeight);
 };

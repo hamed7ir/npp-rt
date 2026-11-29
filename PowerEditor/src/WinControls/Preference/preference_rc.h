@@ -517,6 +517,8 @@
 #define IDC_RADIO_DARKMODE_FOLLOWWINDOWS               7133
 
 #define IDC_DARKMODE_TONES_GB_STATIC                   7135
+#define IDC_RADIO_DARKMODE_RT                          7196   // Notepad++ RT
+#define IDC_COMBO_DARKMODE_RT                          7197
 #define IDD_DROPDOWN_RESET_RED                         7136
 #define IDD_DROPDOWN_RESET_GREEN                       7137
 #define IDD_DROPDOWN_RESET_BLUE                        7138

@@ -16,6 +16,7 @@
 
 
 #include "NppDarkMode.h"
+#include "NppRtTones.h"
 
 #include "DarkMode/DarkMode.h"
 #include "DarkMode/UAHMenuBar.h"
@@ -370,9 +371,33 @@ namespace NppDarkMode
 
 	static Theme tCustom(darkCustomizedColors);
 
+	// Notepad++ RT: the RT colours
+	static constexpr Colors rtColors(int i)
+	{
+		const auto& t = NppRtTones::tones[i];
+		return Colors{ t.background, t.softerBackground, t.hotBackground, t.pureBackground, t.errorBackground, t.text,
+			t.darkerText, t.disabledText, t.linkText, t.edge, t.hotEdge, t.disabledEdge };
+	}
+	static Theme tRT[NppRtTones::count] = { Theme(rtColors(0)), Theme(rtColors(1)), Theme(rtColors(2)), Theme(rtColors(3)),
+		Theme(rtColors(4)), Theme(rtColors(5)), Theme(rtColors(6)), Theme(rtColors(7)) };
+	static_assert(NppRtTones::count == 8 && NppRtTones::firstTone == rtFirstTone && rtLastTone == rtFirstTone + 7);
+
+	bool isRtTone(int colorTone)
+	{
+		return colorTone >= rtFirstTone && colorTone <= rtLastTone;
+	}
+
+	const wchar_t* rtToneThemeFile(int colorTone)
+	{
+		return isRtTone(colorTone) ? NppRtTones::tones[colorTone - rtFirstTone].themeFile : nullptr;
+	}
+
 
 	static Theme& getTheme()
 	{
+		if (isRtTone(g_colorToneChoice))
+			return tRT[g_colorToneChoice - rtFirstTone];
+
 		switch (g_colorToneChoice)
 		{
 			case redTone:
@@ -730,6 +755,8 @@ namespace NppDarkMode
 
 	COLORREF getAccentColor(bool useDark)
 	{
+		if (useDark && isRtTone(g_colorToneChoice))   // Notepad++ RT: the RT colour, not the Windows accent
+			return NppRtTones::tones[g_colorToneChoice - rtFirstTone].accent;
 		return useDark ? cAccentDark : cAccentLight;
 	}
 
