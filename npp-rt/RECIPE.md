@@ -269,6 +269,14 @@ base URL `.../npp-rt-plugins/releases/download/<version>`), so the app's release
 there would bury the Setups (GitHub lists release files by name). `kit\publish-plugins.ps1` puts the zips up,
 `kit\publish-release.ps1` the source branch, the tag and the Setups.
 
+## Poster
+The README poster `branding\poster-8.9.9.1.png` (2880x1200) is `branding\poster\poster.html` (7-Zip RT's layout,
+1920x800 CSS) rendered at 1.5x by headless Chrome: `python -I npp-rt\branding\make-poster.py <out.png> <new
+profile folder>`. Its screenshots and icon pictures come from the x64 release build:
+`python -I -X utf8 npp-rt\tools\poster-shots.py <x64 portable folder> <x64 Setup> <release notes> <icon sets
+(make-icon-sets.py output)> <work folder> npp-rt\branding\poster` (window messages and PrintWindow only; the
+editors in purple and teal, the rt look of RT 8.1 with its right-click menu, Preferences > Dark Mode, Setup).
+
 ## Test switches
 - `NPPRT_OLD_DARKMODE=1`: dark mode as on RT 8.1 / 15035 (no Windows dark mode API), on any Windows.
 - `NPPRT_UPDATE_URL`, `NPPRT_UPDATE_TAG`: the update check against another URL / as another version.

@@ -1,5 +1,7 @@
 # notepad++ rt
 
+![notepad++ rt 8.9.9.1](npp-rt/branding/poster-8.9.9.1.png)
+
 notepad++ for arm32 windows: surface rt and surface 2 on windows rt 8.1, and surface 2 on windows 10 arm32 (15035).
 and for x64 windows, for pcs that want the rt look.
 it is an unofficial port of notepad++ by don ho, he doesn't make or support it. upstream ships x86, x64 and arm64 only.

@@ -34,8 +34,9 @@ $Branch = 'npp-rt'
 $Base = 'v8.9.9.1'
 $Title = 'Notepad++ RT ' + $Tag
 # the commit for project folder changes after the branch was made (sync-fork.sh; none if nothing changed)
-$SyncSubject = 'plugin zips in their own repository, npp-rt-plugins'
-$SyncBody = 'github lists release files by name, so the setups were lost among the 152 plugin zips of the 8.9.9.1 release. the zips are the release 8.9.9.1 of github.com/hamed7ir/npp-rt-plugins now, the arm32 plugin list points there (its new sha256 is in notepad++.exe), and the release of npp-rt has only the setups, the portable zips and the sums. make-release.sh can build one cpu again and keep the other one as published.'
+# (11-29, first: "plugin zips in their own repository, npp-rt-plugins" = f1cf6b38; this one: the poster)
+$SyncSubject = 'the readme poster, like 7-zip rt'
+$SyncBody = 'branding/poster-8.9.9.1.png at the top of the readme: branding/poster/poster.html (7-zip rt''s layout) rendered by branding/make-poster.py with headless chrome. the screenshots and icon pictures come from tools/poster-shots.py (the x64 release build, window messages only); recipe.md says how.'
 $Here = $PSScriptRoot
 $Files = @('Npp-RT-Setup-8.9.9.1-arm32.exe', 'Npp-RT-8.9.9.1-arm32-portable.zip', 'Npp-RT-Setup-8.9.9.1-x64.exe',
            'Npp-RT-8.9.9.1-x64-portable.zip', 'SHA256SUMS.txt')
