@@ -1,15 +1,17 @@
-# Notepad++ RT: publishes the ARM32 plugin zips that Plugins Admin downloads. The plugin list in Notepad++ RT 8.9.9.1
-# (nppPluginList.dll) links every plugin to https://github.com/hamed7ir/npp-rt/releases/download/8.9.9.1/<zip> and
-# checks the zip by its sha256: until the zips are there, every install fails ("hash mismatched" in kit 17, "error:
-# 404" in kit 18). Double-click publish-plugins.cmd beside this file, or run:
+# Notepad++ RT: publishes the ARM32 plugin zips that Plugins Admin downloads, in their own repository: the plugin
+# list in Notepad++ RT 8.9.9.1 (nppPluginList.dll) links every plugin to
+# https://github.com/hamed7ir/npp-rt-plugins/releases/download/8.9.9.1/<zip> and checks the zip by its sha256.
+# (11-29: first they were files of the npp-rt release itself; GitHub lists release files by name, so the Setups were
+# lost among 152 zips.) Double-click publish-plugins.cmd beside this file, or run:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File publish-plugins.ps1 [-DryRun]
 #
 #  1/6 the files here: every zip in files\zips is in files\pl.arm32.json (its sha256 = the "id", its name = the end of
 #      the "repository" link) and every plugin in the list has its zip
 #  2/6 gh is signed in as hamed7ir
-#  3/6 the repository hamed7ir/npp-rt (made public with only a README when it is not there; a release needs a commit)
-#  4/6 the release 8.9.9.1 (made as a pre-release when it is not there: the Setups come with the real release later,
-#      and GitHub's releases/latest, which the update check in Notepad++ RT reads, skips pre-releases)
+#  3/6 the repository hamed7ir/npp-rt-plugins (made public with only a README when it is not there; a release needs
+#      a commit)
+#  4/6 the release 8.9.9.1 there (made when it is not there; the latest of that repository - the update check of
+#      Notepad++ RT reads npp-rt's releases, not this one)
 #  5/6 uploads the zips the release does not have yet (or has with another size), 20 per gh call
 #  6/6 downloads every zip through its public link, like Plugins Admin does, and checks its sha256 against the list
 # Every step looks first and skips what is done, so after an error a second run goes on from where it stopped.
@@ -21,12 +23,12 @@ $ErrorActionPreference = 'Continue'
 try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 
 $Owner = 'hamed7ir'
-$Repo = $Owner + '/npp-rt'
+$Repo = $Owner + '/npp-rt-plugins'
 $Tag = '8.9.9.1'
 $Base = 'https://github.com/' + $Repo + '/releases/download/' + $Tag + '/'
-$Description = 'notepad++ for windows rt 8.1 and windows 10 arm32, and x64. with plugins.'
-$Title = 'Notepad++ RT ' + $Tag
-$Notes = 'plugin zips for plugins admin in notepad++ rt ' + $Tag + ' (arm32). the setup and the portable come with the release.'
+$Description = 'the arm32 plugin zips that plugins admin in notepad++ rt downloads. notepad++ rt: github.com/hamed7ir/npp-rt'
+$Title = 'Notepad++ RT ' + $Tag + ' plugins'
+$Notes = 'the 152 arm32 plugin zips that plugins admin in notepad++ rt ' + $Tag + ' downloads, each checked by its sha256. you don''t need to download them yourself. notepad++ rt: https://github.com/hamed7ir/npp-rt/releases'
 $Here = $PSScriptRoot
 $Files = Join-Path $Here 'files'
 $Zips = Join-Path $Files 'zips'
@@ -146,7 +148,7 @@ try {
     Say ('  2/6 gh is signed in as ' + $login) 'Green'
     if (-not $DryRun) {
         Write-Host ''
-        Write-Host ('it makes github.com/' + $Repo + ' (public) if it is not there, the pre-release ' + $Tag + ' and uploads ' + $want.Count + ' zips.') -ForegroundColor Yellow
+        Write-Host ('it makes github.com/' + $Repo + ' (public) if it is not there, the release ' + $Tag + ' there and uploads ' + $want.Count + ' zips.') -ForegroundColor Yellow
         $null = Read-Host 'press enter to start, or close this window to stop'
     }
 
@@ -174,11 +176,11 @@ try {
     $release = $null
     if ($null -ne $info) { $release = Get-Json @('api', ('repos/' + $Repo + '/releases/tags/' + $Tag)) }
     if ($null -eq $release) {
-        Invoke-Tool 'gh' @('release', 'create', $Tag, '--repo', $Repo, '--title', $Title, '--prerelease', '--notes', $Notes) -GitHub
+        Invoke-Tool 'gh' @('release', 'create', $Tag, '--repo', $Repo, '--title', $Title, '--latest', '--notes', $Notes) -GitHub
         if (-not $DryRun) {
             $release = Get-Json @('api', ('repos/' + $Repo + '/releases/tags/' + $Tag))
             if ($null -eq $release) { throw ('GitHub has no release ' + $Tag + ' after making it') }
-            Say ('  4/6 pre-release made: https://github.com/' + $Repo + '/releases/tag/' + $Tag) 'Green'
+            Say ('  4/6 release made: https://github.com/' + $Repo + '/releases/tag/' + $Tag) 'Green'
         }
     } else {
         if ($release.draft) { throw ('the release ' + $Tag + ' is a draft: its files can not be downloaded without signing in') }

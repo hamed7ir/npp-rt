@@ -7,7 +7,7 @@ notepad++ 8.9.9.1 for windows rt 8.1 (surface rt, surface 2) and windows 10 arm3
 - the rt look: dark mode with the rt colours (kodi rt purple first, then blue, teal, green, orange, red, pink and gray), each with its own editor theme. the classic light look of notepad++ is the other choice. setup asks which one, preferences > dark mode changes it later.
 - rt 8.1 and windows 10 15035 have no dark mode api, so notepad++ rt draws the menus, scroll bars, buttons, lists and tooltips itself. the icons follow the colour too.
 - touch: press and hold opens the right-click menus. menus opened by touch get bigger items.
-- plugins admin with 152 arm32 plugins, built from their source. they download from this release and are checked by their sha256. pythonscript is 3.0.27 with python 3.14. the ones that can't be built for arm32 are in npp-rt/PLUGINS.md (in the source) with the reason.
+- plugins admin with 152 arm32 plugins, built from their source. plugins admin downloads them from github.com/hamed7ir/npp-rt-plugins and checks them by their sha256. pythonscript is 3.0.27 with python 3.14. the ones that can't be built for arm32 are in npp-rt/PLUGINS.md (in the source) with the reason.
 - a plugin that crashes doesn't close notepad++ any more: you get a message with what happened and a dump, and that plugin is off until the next start.
 - its own name, window class and settings folder (%appdata%\Notepad++ RT), so it never mixes with an official notepad++.
 - update check: once a day it asks github if there's a newer notepad++ rt and shows what's new. "update now" downloads the setup, checks it against the sha256 github lists, and runs it. ? > update notepad++ checks right away. nothing about you is sent.

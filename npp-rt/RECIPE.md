@@ -264,8 +264,10 @@ bash npp-rt/package/make-release.sh 8.9.9.1    deliver\release-8.9.9.1: Setups, 
 GitHub renames release files whose names have other characters than letters, digits, `.`, `-` and `_`, so the files
 are `Npp-RT-Setup-<version>-<cpu>.exe` and `Npp-RT-<version>-<cpu>-portable.zip`, and the plugin zips have `+` as `p`
 (`Linterpp`). The update check finds the Setup by the end of its name, `-RT-Setup-<tag>-<cpu>.exe`. The plugin zips
-of Plugins Admin are files of the same release (`kit\publish-plugins.ps1`), the Setups and the source branch go up
-with `kit\publish-release.ps1`.
+of Plugins Admin have their own repository, github.com/hamed7ir/npp-rt-plugins (a release per version, the list's
+base URL `.../npp-rt-plugins/releases/download/<version>`), so the app's release has only its five files: 152 zips
+there would bury the Setups (GitHub lists release files by name). `kit\publish-plugins.ps1` puts the zips up,
+`kit\publish-release.ps1` the source branch, the tag and the Setups.
 
 ## Test switches
 - `NPPRT_OLD_DARKMODE=1`: dark mode as on RT 8.1 / 15035 (no Windows dark mode API), on any Windows.

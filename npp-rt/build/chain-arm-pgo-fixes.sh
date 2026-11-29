@@ -5,7 +5,7 @@
 # trusting it, and the checks.
 #   bash npp-rt/build/chain-arm-pgo-fixes.sh [list base URL]
 set -e
-BASE=${1:-https://github.com/hamed7ir/npp-rt/releases/download/8.9.9.1}
+BASE=${1:-https://github.com/hamed7ir/npp-rt-plugins/releases/download/8.9.9.1}
 SRC=/f/npp-rt/src
 OUT='F:\npp-rt\out'
 R=/f/npp-rt/out/plugins-arm-pgo

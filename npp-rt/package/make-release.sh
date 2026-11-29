@@ -7,11 +7,13 @@
 # Npp-RT-Setup-<version>-<cpu>.exe (the update check finds the Setup by "-RT-Setup-<tag>-<cpu>.exe") and
 # Npp-RT-<version>-<cpu>-portable.zip; the folder inside the zip is "Notepad++ RT <version> <cpu>".
 #   bash npp-rt/package/make-release.sh [version 8.9.9.1]
+# Only one CPU again (the other's files exactly as published): ONLY=arm KEEP_FROM=<the published release folder>
+# REL=<a new folder> bash npp-rt/package/make-release.sh 8.9.9.1   (11-29: the arm32 list moved to npp-rt-plugins)
 set -e
 VER=${1:-8.9.9.1}
 SRC=/f/npp-rt/src
 OUT='F:\npp-rt\out'
-REL=/f/npp-rt/deliver/release-$VER
+REL=${REL:-/f/npp-rt/deliver/release-$VER}
 NOTES=$SRC/npp-rt/package/RELEASE-NOTES-$VER.md
 [ -e "$REL" ] && { echo "$REL exists - move it to the trash first"; exit 1; }
 [ -f "$NOTES" ] || { echo "missing $NOTES"; exit 1; }
@@ -26,6 +28,13 @@ mkdir -p "$REL" /f/npp-rt/trash
 cd "$SRC"
 stamp=$(date +%Y%m%d-%H%M%S)
 for A in arm x64; do
+  case " ${ONLY:-arm x64} " in *" $A "*) ;; *)
+    FL=$([ $A = arm ] && echo arm32 || echo x64)
+    [ -n "$KEEP_FROM" ] || { echo "ONLY without KEEP_FROM: where are the $FL files?"; exit 1; }
+    echo "== $FL as published: from $KEEP_FROM"
+    cp "$KEEP_FROM/Npp-RT-Setup-$VER-$FL.exe" "$KEEP_FROM/Npp-RT-$VER-$FL-portable.zip" "$REL/"
+    continue ;;
+  esac
   FL=$([ $A = arm ] && echo arm32 || echo x64)
   echo "== $(date +%T) $FL"
   # the plugins: upstream's three default ones (with the folder names upstream's installer uses) + the list

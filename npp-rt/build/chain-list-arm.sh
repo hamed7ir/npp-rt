@@ -3,7 +3,7 @@
 # to trust it (gup unchanged), check-pe. The x64 build trusts upstream's x64 list: not touched.
 #   bash npp-rt/build/chain-list-arm.sh [list base URL]
 set -e
-BASE=${1:-https://github.com/hamed7ir/npp-rt/releases/download/8.9.9.1}
+BASE=${1:-https://github.com/hamed7ir/npp-rt-plugins/releases/download/8.9.9.1}
 SRC=/f/npp-rt/src
 OUT='F:\npp-rt\out'
 cd "$SRC"

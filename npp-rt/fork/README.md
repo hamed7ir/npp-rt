@@ -14,7 +14,7 @@ it is an unofficial port of notepad++ by don ho, he doesn't make or support it. 
 - touch: press and hold opens the right-click menus (text, tabs, status bar). dark menus opened by touch get
   bigger items, like windows' own menus.
 - plugins: plugins admin shows 152 arm32 plugins, built from their source (pgo + thinlto for the 97 the training
-  ran enough). they download from this repository's releases and are checked by their sha256.
+  ran enough). they download from github.com/hamed7ir/npp-rt-plugins and are checked by their sha256.
   pythonscript is 3.0.27 with python 3.14, and zen coding is ported to python 3 for it.
   see npp-rt/PLUGINS.md for each plugin, also the ones that can't be built for arm32.
 - a plugin that crashes doesn't close notepad++: you get a message with what happened and a dump, and that plugin

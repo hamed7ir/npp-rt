@@ -5,7 +5,7 @@
 set -e
 V=${1:-thinlto}
 PV=${2:-plain}
-BASE=${3:-https://github.com/hamed7ir/npp-rt/releases/download/8.9.9.1}
+BASE=${3:-https://github.com/hamed7ir/npp-rt-plugins/releases/download/8.9.9.1}
 ARCH=${4:-arm}
 SRC=/f/npp-rt/src
 OUT='F:\npp-rt\out'
