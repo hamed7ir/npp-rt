@@ -171,6 +171,27 @@ LRESULT DockingSplitter::runProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM 
 			::FillRect(reinterpret_cast<HDC>(wParam), &rc, NppDarkMode::getDlgBackgroundBrush());
 			return TRUE;
 		}
+		case WM_PAINT:
+		case WM_PRINTCLIENT:
+		{
+			// Notepad++ RT (0011): paint here too, not only on erase. The class brush is the light COLOR_3DFACE, and a
+			// repaint that went past WM_ERASEBKGND showed it (a light strip beside the editor on the Surface 2).
+			if (!NppDarkMode::isEnabled())
+			{
+				break;
+			}
+
+			PAINTSTRUCT ps{};
+			HDC hdc = (message == WM_PAINT) ? ::BeginPaint(hwnd, &ps) : reinterpret_cast<HDC>(wParam);
+			RECT rc{};
+			::GetClientRect(hwnd, &rc);
+			::FillRect(hdc, &rc, NppDarkMode::getDlgBackgroundBrush());
+			if (message == WM_PAINT)
+			{
+				::EndPaint(hwnd, &ps);
+			}
+			return 0;
+		}
 		default :
 			break;
 	}
