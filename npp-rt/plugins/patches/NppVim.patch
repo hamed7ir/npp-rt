@@ -1,0 +1,17 @@
+diff --git a/src/Keymap.cpp b/src/Keymap.cpp
+index a29adda..07c4190 100644
+--- a/src/Keymap.cpp
++++ b/src/Keymap.cpp
+@@ -84,7 +84,11 @@ bool Keymap::handleKey(HWND hwnd, char key) {
+                 return processKey(hwnd, key, 1);
+             }
+         }
+-        state.repeatCount = state.repeatCount * 10 + digit;
++        // Notepad++ RT: at most 4 digits (9999). Each repeat is one message through every subclass of the editor (a
++        // dozen plugins in the all-plugins copy), and digits typed in normal mode overflowed this int: kit 11 hung
++        // in 403489179 x SCI_LINEUP after a long number.
++        if (state.repeatCount < 1000)
++            state.repeatCount = state.repeatCount * 10 + digit;
+         return true;
+     }
+     

@@ -1,0 +1,405 @@
+diff --git a/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/filerecords.h b/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/filerecords.h
+new file mode 100644
+index 0000000..970e964
+--- /dev/null
++++ b/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/filerecords.h
+@@ -0,0 +1,42 @@
++#pragma once
++
++struct FileRecordHeader {
++	unsigned short recordsize;		// including header
++	unsigned short filename_offset;
++	unsigned short date_offset;
++};
++
++struct FileRecord {
++	FileRecord(const wchar_t *p, const wchar_t *fn, const wchar_t *d)
++		:path(p), filename(fn), date(d)	{ }
++
++	const wchar_t *path, *filename, *date;
++};
++
++struct FileRecords {
++	FileRecords() : base(0), datapart_base(0), num_records(0) {}
++	FileRecords(const char *records) : base(records) {
++		num_records = *((unsigned*)base);
++		datapart_base = base + ((num_records+1)*sizeof(unsigned));
++	}
++
++	FileRecord filerecord(unsigned i)
++	{
++		const unsigned so_frh = sizeof(FileRecordHeader);
++
++		unsigned offset = *((unsigned*)(base+ ( (i+1)*sizeof(unsigned) )));
++		const char *frh = (datapart_base+offset);
++		FileRecordHeader const &fr = *(FileRecordHeader*)(frh);
++		const char *filedata_base = frh+so_frh;
++
++		const wchar_t *p = (const wchar_t *)(filedata_base);
++		const wchar_t *fn = (const wchar_t *)(filedata_base+fr.filename_offset);
++		const wchar_t *d = (const wchar_t *)(filedata_base+fr.date_offset);
++
++		return FileRecord(p, fn, d);
++	}
++
++	const char *base;
++	const char *datapart_base;
++	unsigned num_records;
++};
+diff --git a/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/nppplugin_solutionhub_com_interface.h b/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/nppplugin_solutionhub_com_interface.h
+new file mode 100644
+index 0000000..14c6431
+--- /dev/null
++++ b/nppplugins-3.0.1/nppplugin_shared/nppplugin_solutionhub_interface/nppplugin_solutionhub_com_interface.h
+@@ -0,0 +1,204 @@
++#pragma once
++
++#define SOLUTIONHUB_DLL_FILE_NAME L"nppplugin_solutionhub.dll"
++
++struct PluginMessage { unsigned int msg; const wchar_t *src_module; void *info; };
++
++struct SolutionHubResults
++{
++	enum
++	{
++		SH_NO_ERROR = 0,
++		SH_ERROR,
++		SH_ERROR_INCOMPATIBLE_VERSION,
++
++		SH_ERROR_NO_CONNECTION,
++		SH_ERROR_NO_SOLUTION,
++		SH_ERROR_NO_ATTRIBUTE,
++
++		SH_ERROR_HOOK_DEFINED,		// A plugin has already used named alias
++		SH_ERROR_BUFFER_TO_SMALL,
++		SH_ERROR_INVALID_JSON
++	};
++};
++
++#define NPPM_SOLUTIONHUB_START							100
++#define NPP_SH_COM_INTERFACE_VERSION					2
++
++#define NPP_SH_RCMASK_NONE								0x00000000	// No indexing needed
++#define NPP_SH_RCMASK_INDEXING							0x00000001	// Indexing needed
++#define NPP_SH_RCMASK_ATTACH							0x00000002	// Attach to another plugin alias
++
++//! Hook a plugin with a named alias
++struct SHMarker {
++	static const int marker = NPP_SH_COM_INTERFACE_VERSION;
++	SHMarker() : _marker(marker) {}
++	const int _marker;
++};
++
++struct SolutionHubRegisterContext : SHMarker
++{
++	const char *alias;
++	unsigned int mask;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_HOOK_RECEIVER					NPPM_SOLUTIONHUB_START+1
++#define NPPM_SOLUTIONHUB_UNHOOK_RECEIVER				NPPM_SOLUTIONHUB_START+2
++
++//! Queries
++struct AttributeQuery
++{
++	const char *solution_name;	//! Solution name is ignored if using 'HOOKED' query
++	const char *attribute_name;
++
++	char *result_buffer;
++	unsigned int result_buffersize;
++
++	int result;
++};
++
++#define NPPM_SOLUTIONHUB_QUERY_ATTRIBUTE_HOOKED			NPPM_SOLUTIONHUB_START+3
++#define NPPM_SOLUTIONHUB_QUERY_ATTRIBUTE				NPPM_SOLUTIONHUB_START+4
++
++struct GetAttributesQuery
++{
++	const char *solution_name; //! Solution name is ignored if using 'HOOKED' query
++
++	char *result_buffer;
++	unsigned int result_buffersize;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_GET_ATTRIBUTES_HOOKED			NPPM_SOLUTIONHUB_START+5
++#define NPPM_SOLUTIONHUB_GET_ATTRIBUTES					NPPM_SOLUTIONHUB_START+6
++
++struct SearchRequest
++{
++	const wchar_t *searchstring;
++	unsigned int result_notification;
++
++	void *userdata;
++	unsigned int userdata_size;
++
++	int result;
++};
++
++struct SearchResponse
++{
++	const char *data;
++	unsigned data_size;
++
++	void *userdata;
++	unsigned int userdata_size;
++};
++
++#define NPPM_SOLUTIONHUB_SEARCH_SOLUTION				NPPM_SOLUTIONHUB_START+7
++
++//! Config/Settings messages START
++#define NPPM_SOLUTIONHUB_CONFIG_START					500
++
++//! Get solutions that is present in the SolutionHub
++struct GetSolutionsRequest
++{
++	char *solution_json;
++	unsigned int buffer_size;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_GET_SOLUTIONS			NPPM_SOLUTIONHUB_CONFIG_START
++
++//! Get Json-formatted connection data
++struct GetConnectionsRequest
++{
++	char *connection_json;
++	unsigned int buffer_size;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_GET_CONNECTIONS			NPPM_SOLUTIONHUB_CONFIG_START+1
++
++//! Save connections request
++struct SaveConnectionsRequest
++{
++	const char *connection_json;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_SAVE_CONNECTIONS		NPPM_SOLUTIONHUB_CONFIG_START+2
++
++//!
++struct SaveSolutionRequest
++{
++	const char *solution_name;
++	const char *solution_json;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_SAVE_SOLUTION			NPPM_SOLUTIONHUB_CONFIG_START+3
++
++//!
++struct DeleteSolutionRequest
++{
++	const char *solution_name;
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_DELETE_SOLUTION			NPPM_SOLUTIONHUB_CONFIG_START+4
++
++//! Connections will get white-space separated text with connected plugins (ex. 'ofis tsvn')
++struct GetNamedConnectionsRequest
++{
++	char *connections;
++	unsigned int buffer_size;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_GET_NAMED_CONNECTIONS	NPPM_SOLUTIONHUB_CONFIG_START+5
++
++//! Add or overwrite existing attributes in a solution.
++struct UpdateAttributesRequest
++{
++	const char *solution_name;	//! Solution name is ignored if using 'HOOKED' query
++	const char *attribute_json;
++
++	int result;
++};
++#define NPPM_SOLUTIONHUB_CONFIG_UPDATE_ATTRIBUTES			NPPM_SOLUTIONHUB_CONFIG_START+6
++#define NPPM_SOLUTIONHUB_CONFIG_UPDATE_ATTRIBUTES_HOOKED	NPPM_SOLUTIONHUB_CONFIG_START+7
++
++//! Get the size of minimum required buffersize for fetching solutions/connections.
++struct GetBufferSizeRequest
++{
++	unsigned int buffer_size;
++	int result;
++};
++
++#define NPPM_SOLUTIONHUB_CONFIG_GET_SOLUTIONS_BUFFERSIZE	NPPM_SOLUTIONHUB_CONFIG_START+8
++#define NPPM_SOLUTIONHUB_CONFIG_GET_CONNECTIONS_BUFFERSIZE	NPPM_SOLUTIONHUB_CONFIG_START+9
++
++//! Notifications start
++#define NPPM_SOLUTIONHUB_NOTIFICATIONS_START			600
++
++//! General connection info
++struct ConnectionChangeInfo
++{
++	const char *new_solution;
++	const char *prev_solution;
++};
++//! prev_solution field is valid
++#define NPPN_SOLUTIONHUB_CONNECTION_DELETED				NPPM_SOLUTIONHUB_NOTIFICATIONS_START
++
++//! prev_solution AND new_solution fields is valid
++#define NPPN_SOLUTIONHUB_CONNECTION_CHANGED				NPPM_SOLUTIONHUB_NOTIFICATIONS_START+1
++
++//! new_solution field is valid
++#define NPPN_SOLUTIONHUB_CONNECTION_ADDED				NPPM_SOLUTIONHUB_NOTIFICATIONS_START+2
++
++//!
++struct SolutionChangeInfo
++{
++	const char *solution_name;
++	const char *solution_json;
++};
++#define NPPN_SOLUTIONHUB_SOLUTION_UPDATED				NPPM_SOLUTIONHUB_NOTIFICATIONS_START+3
++#define NPPN_SOLUTIONHUB_SOLUTION_DELETED				NPPM_SOLUTIONHUB_NOTIFICATIONS_START+4
+diff --git a/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/nppplugin_solutionhub_ui.rc b/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/nppplugin_solutionhub_ui.rc
+new file mode 100644
+index 0000000..1bfd81d
+--- /dev/null
++++ b/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/nppplugin_solutionhub_ui.rc
+@@ -0,0 +1,65 @@
++#include <Windows.h>
++#include "resource.h"
++
++IDD_SOLUTIONHUB DIALOGEX 0, 0, 672, 425
++STYLE DS_SETFONT | DS_MODALFRAME | DS_3DLOOK | DS_FIXEDSYS | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
++CAPTION "SolutionHub"
++FONT 8, "MS Shell Dlg", 400, 0, 0x1
++BEGIN
++    COMBOBOX        IDC_COMBO_TEMPLATES,307,198,48,12,CBS_DROPDOWN | CBS_SORT | NOT WS_VISIBLE | WS_DISABLED | WS_VSCROLL
++    GROUPBOX        "",IDC_TEMPLATE_FRAME,17,306,508,101
++    PUSHBUTTON      "Save solution...",IDC_BUTTON_SAVE_PROJECT,566,120,86,14
++    PUSHBUTTON      "Add new field...",IDC_BUTTON_ADD_GENERIC_FIELD,578,311,74,14
++    PUSHBUTTON      "Clear generic data...",IDC_BUTTON_CLEAR_GENERIC,561,365,91,14
++    PUSHBUTTON      "Open directory...",IDC_BUTTON_OPENDIRECTORY,441,196,91,14,NOT WS_VISIBLE | WS_DISABLED
++    LTEXT           "Template",IDC_TEXT_TEMPLATE,379,199,55,8,NOT WS_VISIBLE | WS_DISABLED
++    GROUPBOX        "",IDC_FOLDERS_FRAME,17,158,641,108
++    GROUPBOX        "Directories",IDC_GB_DIRECTORIES,7,140,658,152
++    GROUPBOX        "Attributes",IDC_GB_ATTRIBUTES,7,295,658,123
++    GROUPBOX        "Solutions",IDC_GB_SOLUTIONS,7,7,658,96
++    GROUPBOX        "Solution",IDC_GB_SOLUTION,7,109,658,309
++    LTEXT           "Name",IDC_TEXT_SOLUTION_NAME,17,125,19,8
++    EDITTEXT        IDC_EDIT_SOLUTION_NAME,60,123,205,14,ES_AUTOHSCROLL
++    PUSHBUTTON      "Add new field...",IDC_BUTTON_ADD_SOLUTIONDIRECTORY,577,271,75,14
++    GROUPBOX        "",IDC_FRAME_SOLUTIONS,17,19,535,64,NOT WS_VISIBLE
++    PUSHBUTTON      "Remove field...",IDC_BUTTON_SOLUTION_REMOVE_DIRECTORY,490,270,72,14
++    PUSHBUTTON      "Save connections...",IDC_BUTTON_SAVE_CONNECTIONS,576,43,76,14
++    PUSHBUTTON      "Delete solution...",IDC_BUTTON_DELETE_SOLUTION,576,63,76,14,WS_DISABLED
++    PUSHBUTTON      "New solution...",IDC_BUTTON_NEW_SOLUTION,576,22,76,14
++    PUSHBUTTON      "Remove field...",IDC_BUTTON_REMOVE_TEMPLATEFIELD,578,344,74,14,NOT WS_TABSTOP
++    LTEXT           "",IDC_TEXT_CONNECTIONS,19,86,534,8
++END
++
++IDI_KABINET             ICON                    "kabinett.ico"
++
++#include <Windows.h>
++
++VS_VERSION_INFO     VERSIONINFO
++FILEVERSION         3,0,1,0
++PRODUCTVERSION      3,0,1,0
++FILEFLAGSMASK       0x3fL
++FILEFLAGS           0
++FILEOS              VOS_NT_WINDOWS32
++FILETYPE            VFT_APP
++FILESUBTYPE         VFT2_UNKNOWN
++
++BEGIN
++   BLOCK   "VarFileInfo"
++   BEGIN
++      VALUE   "Translation",   0x409,   1200
++   END
++   BLOCK   "StringFileInfo"
++   BEGIN
++      BLOCK "040904b0"
++      BEGIN
++         VALUE   "CompanyName", "\0"
++         VALUE   "FileDescription", "Plugin for Notepad++\0"
++         VALUE   "FileVersion", "3.0.1.0\0"
++         VALUE   "InternalName", "nppplugin_solutionhub_ui.dll\0"
++         VALUE   "LegalCopyright", "\0"
++         VALUE   "OriginalFilename", "nppplugin_solutionhub_ui.dll\0"
++         VALUE   "ProductName", "nppplugin_solutionhub_ui.dll\0"
++         VALUE   "ProductVersion", "3.0.1.0\0"
++      END
++   END
++END
+diff --git a/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/treelist/TreeListWnd.cpp b/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/treelist/TreeListWnd.cpp
+index a315b28..2564169 100644
+--- a/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/treelist/TreeListWnd.cpp
++++ b/nppplugins-3.0.1/nppplugin_solutionhub_ui/src/treelist/TreeListWnd.cpp
+@@ -4173,7 +4173,7 @@ int			iShift;
+ 
+ 	switch(uAfter)
+ 		{
+-	case U(TVI_BEFORE):										// Nach einem Eintrag einfügen
++	case 0xFFFF0006u:										// Nach einem Eintrag einfügen
+ 
+ 			if(pParent)										// Einen Root-Eintrag einfügen
+ 				{
+@@ -4211,7 +4211,7 @@ int			iShift;
+ 					}
+ 				}
+ 
+-	case U(TVI_FIRST):										// Am Anfang einfügen
++	case 0xFFFF0001u:										// Am Anfang einfügen
+ 
+ 			if(pFirst[0])									// Gibt es schon Einträge
+ 				{
+@@ -4230,7 +4230,7 @@ int			iShift;
+ 			break;
+ 
+ 
+-	case U(TVI_ROOT):										// Als Root-Eintrag einfügen
++	case 0xFFFF0000u:										// Als Root-Eintrag einfügen
+ 
+ 			pNew->uParent	= 0;
+ 			uParent			= 0;
+@@ -4238,7 +4238,7 @@ int			iShift;
+ 			pLast			= &pData->uLastChild;
+ 
+ 
+-	case U(TVI_LAST):										// Am Ende einfügen
++	case 0xFFFF0002u:										// Am Ende einfügen
+ 
+ 			if(pLast[0])									// Gibt es schon Einträge
+ 				{
+@@ -4258,7 +4258,7 @@ int			iShift;
+ 			break;
+ 
+ 
+-	case U(TVI_SORTEX):										// Alphapetisch einfügen mittels Funktion
++	case 0xFFFF0007u:										// Alphapetisch einfügen mittels Funktion
+ 
+ 				uItem = pFirst[0];
+ 			if(!uItem)										// Gibt es keine Kindeinträge
+@@ -4365,7 +4365,7 @@ int			iShift;
+ 			break;
+ 
+ 
+-	case U(TVI_SORT):										// Alphapetisch einfügen
++	case 0xFFFF0003u:										// Alphapetisch einfügen
+ 
+ 				uItem = pFirst[0];
+ 			if(!uItem)										// Gibt es keine Kindeinträge
+@@ -4472,7 +4472,7 @@ int			iShift;
+ 			break;
+ 
+ 
+-	case U(TVI_AFTER):										// Nach einem Eintrag einfügen
++	case 0xFFFF0005u:										// Nach einem Eintrag einfügen
+ 
+ 			uAfter  = uParent;
+ 
+@@ -7476,7 +7476,7 @@ End:
+ //	nChar	: Ist das Zeichen das eingegeben wurde
+ static void TreeListChar(TreeListData *pData,UINT nChar,LPARAM lParam)
+ {
+-LPTSTR			pName;
++LPCTSTR			pName;
+ ExtraItem	   *pExtra;
+ BaseItem	   *pEntry;
+ unsigned		uDelta;

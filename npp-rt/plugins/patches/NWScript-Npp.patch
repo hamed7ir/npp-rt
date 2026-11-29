@@ -1,0 +1,32 @@
+diff --git a/lib/NscLib/Exports/JSON.h b/lib/NscLib/Exports/JSON.h
+index 184a5de..c1a0e03 100644
+--- a/lib/NscLib/Exports/JSON.h
++++ b/lib/NscLib/Exports/JSON.h
+@@ -28,9 +28,11 @@
+ // Win32 incompatibilities
+ #if defined(WIN32) && !defined(__GNUC__)
+ 	#define wcsncasecmp _wcsnicmp
++#ifndef __clang__
+ 	static inline bool isnan(double x) { return x != x; }
+ 	static inline bool isinf(double x) { return !isnan(x) && isnan(x - x); }
+ #endif
++#endif
+ 
+ #include <vector>
+ #include <string>
+diff --git a/lib/NscLib/_NwnUtilLib/JSON.h b/lib/NscLib/_NwnUtilLib/JSON.h
+index 184a5de..c1a0e03 100644
+--- a/lib/NscLib/_NwnUtilLib/JSON.h
++++ b/lib/NscLib/_NwnUtilLib/JSON.h
+@@ -28,9 +28,11 @@
+ // Win32 incompatibilities
+ #if defined(WIN32) && !defined(__GNUC__)
+ 	#define wcsncasecmp _wcsnicmp
++#ifndef __clang__
+ 	static inline bool isnan(double x) { return x != x; }
+ 	static inline bool isinf(double x) { return !isnan(x) && isnan(x - x); }
+ #endif
++#endif
+ 
+ #include <vector>
+ #include <string>

@@ -1,0 +1,15 @@
+diff --git a/src/ElasticTabstops.h b/src/ElasticTabstops.h
+index a109e87..70bfe2f 100644
+--- a/src/ElasticTabstops.h
++++ b/src/ElasticTabstops.h
+@@ -194,8 +194,8 @@ public:
+     {
+       if(extension==_T("*")) return true;
+       if(extension==_T("!*")) return false;
+-      bool not = (extension[0]==_T('!'));
+-      if(_tcsicmp(ext, extension.c_str()+not)==0) return !not;
++      bool isNot = (extension[0]==_T('!'));
++      if(_tcsicmp(ext, extension.c_str()+isNot)==0) return !isNot;
+     }
+     return false;
+   }

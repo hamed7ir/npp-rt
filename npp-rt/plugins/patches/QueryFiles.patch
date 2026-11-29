@@ -1,0 +1,22 @@
+diff --git a/queryfiles-1.3.1.4/src/settings.rc b/queryfiles-1.3.1.4/src/settings.rc
+index 0861332..47f7068 100644
+--- a/queryfiles-1.3.1.4/src/settings.rc
++++ b/queryfiles-1.3.1.4/src/settings.rc
+@@ -14,13 +14,13 @@
+ 
+ #include "resource.h"
+ 
+-2 RT_MANIFEST "src\\QueryFiles.manifest"
++2 RT_MANIFEST "QueryFiles.manifest"
+ 
+ // ─── toolbar button (Run query) ───────────────────────────────────────────────
+ 
+-IDB_TB_RUN      BITMAP "src\\tb_run.bmp"
+-IDI_TB_RUN      ICON   "src\\tb_run.ico"
+-IDI_TB_RUN_DARK ICON   "src\\tb_run_dark.ico"
++IDB_TB_RUN      BITMAP "tb_run.bmp"
++IDI_TB_RUN      ICON   "tb_run.ico"
++IDI_TB_RUN_DARK ICON   "tb_run_dark.ico"
+ 
+ // ─── version info (Notepad++ plugin list / update checks) ────────────────────
+ 

@@ -1,0 +1,40 @@
+diff --git a/src/LocationNavigate/LocationNavigate.cpp b/src/LocationNavigate/LocationNavigate.cpp
+--- a/src/LocationNavigate/LocationNavigate.cpp
++++ b/src/LocationNavigate/LocationNavigate.cpp
+@@ -114,6 +114,7 @@
+ static Sci_Position preModifyLineAdd = -1;//之前添加的行数
+ 
+ static bool AllCloseFlag = false;
++static HANDLE g_lnThread = NULL;   // Notepad++ RT: the worker thread, stopped at NPPN_SHUTDOWN
+ TCHAR currTmpFile[MAX_PATH];// 临时存储当前文件名
+ Sci_Position currTmpBufferID; // 临时存储当前文件ID
+ enum ActionType
+@@ -1000,7 +1001,7 @@
+ 		&dwThrdParam,//   argument   to   thread   function  
+ 		0,//   use   default   creation   flags  
+ 		&dwThreadId);//   returns   the   thread   identifier
+-	CloseHandle(hThread);
++	g_lnThread = hThread;   // Notepad++ RT: kept, to stop the thread at NPPN_SHUTDOWN
+ 	//InitBookmark();
+ 	ready = true;
+ }
+@@ -1250,6 +1251,19 @@
+ 	{
+ 		case NPPN_SHUTDOWN:
+ 		{
++			// Notepad++ RT: stop the worker thread before Notepad++ unloads this DLL (it crashed at exit). It sends
++			// messages to Scintilla, so let sent messages through while waiting.
++			AllCloseFlag = true;
++			if (g_lnThread)
++			{
++				while (::MsgWaitForMultipleObjects(1, &g_lnThread, FALSE, 3000, QS_SENDMESSAGE) == WAIT_OBJECT_0 + 1)
++				{
++					MSG msg;
++					::PeekMessage(&msg, NULL, 0, 0, PM_NOREMOVE | PM_QS_SENDMESSAGE);
++				}
++				::CloseHandle(g_lnThread);
++				g_lnThread = NULL;
++			}
+ 			commandMenuCleanUp();
+ 		}
+ 		break;

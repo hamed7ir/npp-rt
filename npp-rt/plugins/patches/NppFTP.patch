@@ -1,0 +1,64 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8d8e55e..fe6212b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -58,10 +58,15 @@ endif()
+ 
+ #check if ExternalProject_Add could be used as replacement of the python script
+ #this would remove the dependency to python
++if (NOT NPPFTP_3RD)
+ add_custom_target(
+     NppFTP3rdPartyPrerequists
+     COMMAND ${PYTHON_EXECUTABLE} ${CMAKE_SOURCE_DIR}/build_3rdparty.py ${output_dir} ${3rdparty_prefix}
+     )
++else ()
++    # Notepad++ RT: prebuilt ARM32 OpenSSL/libssh/zlib in NPPFTP_3RD (include/, lib/)
++    set (_3rd ${NPPFTP_3RD})
++endif ()
+ 
+ if (MINGW)
+     set (defs
+@@ -124,17 +129,22 @@ include_directories (${CMAKE_SOURCE_DIR}/tinyxml/include/)
+ include_directories (${CMAKE_SOURCE_DIR}/UTCP/include/)
+ 
+ #3rdparty stuff
+-include_directories (${CMAKE_BINARY_DIR}/${output_dir}/3rdparty/include/)
+-include_directories (${CMAKE_BINARY_DIR}/${output_dir}/3rdparty/include/libssh/)
+-include_directories (${CMAKE_BINARY_DIR}/${output_dir}/3rdparty/include/openssl/)
++if (NOT NPPFTP_3RD)
++set (_3rd ${CMAKE_BINARY_DIR}/${output_dir}/3rdparty)
++endif ()
++include_directories (${_3rd}/include/)
++include_directories (${_3rd}/include/libssh/)
++include_directories (${_3rd}/include/openssl/)
+ 
+-link_directories(${CMAKE_BINARY_DIR}/${output_dir}/3rdparty/lib/)
++link_directories(${_3rd}/lib/)
+ 
+ add_definitions (${defs})
+ 
+ add_library (NppFTP MODULE ${project_rc_files} ${project_sources})
+ 
++if (NOT NPPFTP_3RD)
+ add_dependencies(NppFTP NppFTP3rdPartyPrerequists)
++endif ()
+ 
+ if (MINGW)
+ 
+diff --git a/UTCP/src/ut_clnt.cpp b/UTCP/src/ut_clnt.cpp
+index ec611be..0162a5e 100644
+--- a/UTCP/src/ut_clnt.cpp
++++ b/UTCP/src/ut_clnt.cpp
+@@ -642,10 +642,10 @@ int CUT_WSClient::SetSecurityMode(SSLMode mode){
+             m_meth = TLSv1_client_method();
+             break;
+         case SSLv2:
+-            m_meth = SSLv2_client_method();
++            m_meth = SSLv23_client_method() /* RT: no SSLv2 in OpenSSL 3 */;
+             break;
+         case SSLv3:
+-            m_meth = SSLv3_client_method();
++            m_meth = SSLv23_client_method() /* RT: no SSLv3 in OpenSSL 3 */;
+             break;
+         case SSLv23:
+         default:

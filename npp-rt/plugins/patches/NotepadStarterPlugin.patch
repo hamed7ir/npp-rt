@@ -1,0 +1,26 @@
+diff --git a/plugin/NotepadStarterPlugin.rc b/plugin/NotepadStarterPlugin.rc
+index 0c99b0f..cb80b0f 100644
+--- a/plugin/NotepadStarterPlugin.rc
++++ b/plugin/NotepadStarterPlugin.rc
+@@ -1,7 +1,7 @@
+ // Microsoft Visual C++ generated resource script.
+ //
+ #include "resource.h"
+-#include "VersionInfo.inc"
++#include "../utils/VersionInfo.inc"
+ 
+ #define APSTUDIO_READONLY_SYMBOLS
+ /////////////////////////////////////////////////////////////////////////////
+diff --git a/starter/NotepadStarter.rc b/starter/NotepadStarter.rc
+index d503d77..ee04a44 100644
+--- a/starter/NotepadStarter.rc
++++ b/starter/NotepadStarter.rc
+@@ -1,7 +1,7 @@
+ // Microsoft Visual C++ generated resource script.
+ //
+ #include "resource.h"
+-#include "VersionInfo.inc"
++#include "../utils/VersionInfo.inc"
+ 
+ #define APSTUDIO_READONLY_SYMBOLS
+ /////////////////////////////////////////////////////////////////////////////

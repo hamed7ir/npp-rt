@@ -1,0 +1,13 @@
+diff --git a/npp-tidy2/Tidy2/PluginMain.cpp b/npp-tidy2/Tidy2/PluginMain.cpp
+index 0b4fb00..409bb23 100644
+--- a/npp-tidy2/Tidy2/PluginMain.cpp
++++ b/npp-tidy2/Tidy2/PluginMain.cpp
+@@ -6,7 +6,7 @@
+ #include "PluginMain.h"
+ #include "AboutDialog.h"
+ #include "PluginDetails.h"
+-#include "../tidy-html5/include/tidy.h"
++#include <tidy.h>
+ 
+ 
+ 

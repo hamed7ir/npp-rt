@@ -1,0 +1,13 @@
+diff --git a/DialogCpp/BrowserDlg.cpp b/DialogCpp/BrowserDlg.cpp
+index fbf3ee3..fa2dd1b 100644
+--- a/DialogCpp/BrowserDlg.cpp
++++ b/DialogCpp/BrowserDlg.cpp
+@@ -24,7 +24,7 @@
+ #include "BrowserDlg.h"
+ #include "PluginDefinition.h"
+ CComModule _Module;
+-#pragma comment(lib,"atl")
++// #pragma comment(lib,"atl")  (RT: ATL is header-only)
+ #pragma comment(lib,"User32.lib")
+ 
+ extern NppData nppData;

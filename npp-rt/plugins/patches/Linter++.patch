@@ -1,0 +1,12 @@
+diff --git a/src/version.h b/src/version.h
+new file mode 100644
+index 0000000..744113d
+--- /dev/null
++++ b/src/version.h
+@@ -0,0 +1,6 @@
++#pragma once
++#define GIT_VER_MAJOR 1
++#define GIT_VER_MINOR 0
++#define GIT_VER_PATCH 3
++#define GIT_VER_EXTENDED 0
++#define GIT_VERSION_STRING "1.0.3"

@@ -1,0 +1,12 @@
+diff --git a/src/common.h b/src/common.h
+index ff7d214..0af1fd7 100644
+--- a/src/common.h
++++ b/src/common.h
+@@ -21,6 +21,6 @@
+ #define _common_h_
+ 
+ #define C_DllExport   extern "C" __declspec(dllexport)
+-#define DllExport     __declspec( dllexport ) 
++#define DllExport     extern "C" __declspec( dllexport ) 
+ 
+ #endif

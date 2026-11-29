@@ -1,0 +1,26 @@
+diff --git a/Config/Version.h b/Config/Version.h
+index c538f52..a4f9488 100644
+--- a/Config/Version.h
++++ b/Config/Version.h
+@@ -40,7 +40,7 @@
+ #define VERSION_STAGE_ADD ""
+ #endif
+ #define SNIPPET_RESOURCE 301
+-#define DEFAULTSNIPPETPATH "DefaultSnippetPackage\\Default_Snippet_Package-0.2.0.ftd"
++#define DEFAULTSNIPPETPATH "..\\DefaultSnippetPackage\\Default_Snippet_Package-0.2.0.ftd"
+ 
+ 
+ #define AUTHOR_NAME "Jimmy Pautz"
+diff --git a/Utils/DebugUtils.cpp b/Utils/DebugUtils.cpp
+index b2f3df7..9413da1 100644
+--- a/Utils/DebugUtils.cpp
++++ b/Utils/DebugUtils.cpp
+@@ -114,7 +114,7 @@ void alert(HWND input)
+ {
+ 
+     long handle = reinterpret_cast<long>(input);
+-    alert(handle);
++    alert(static_cast<int>(handle));
+ }
+ 
+ void alert(double input)

@@ -1,0 +1,31 @@
+diff --git a/src/PluginMain.cpp b/src/PluginMain.cpp
+index 0551c83..eb0f07f 100644
+--- a/src/PluginMain.cpp
++++ b/src/PluginMain.cpp
+@@ -2112,12 +2112,10 @@ RestartMode Plugin::DoInstallAdditionalFiles(RestartFunctionHook whichPhase)
+     CheckAndPatchOverrideMapXMLFile();
+ 
+     // Do restart. If it came from a previous restart callback, do it automatically. Else ask for it.
++    // Notepad++ RT: not from the first start's automatic install, which runs inside NPPN_READY: closing Notepad++ there
++    // broke the plugins that had not started yet, and it doubled the first start. Notepad++ reads the files next time.
+     if (whichPhase == RestartFunctionHook::InstallAdditionalFilesPhase1)
+-    {
+-        SetRestartHook(RestartMode::Normal, RestartFunctionHook::None);
+-        Messenger().SendNppMessage(WM_CLOSE, 0, 0);
+-        return RestartMode::Normal;
+-    }
++        return RestartMode::None;
+     else
+     {
+         int mResult = MessageBox(NotepadHwnd(),
+@@ -3387,8 +3385,8 @@ PLUGINCOMMAND Plugin::InstallAdditionalFiles()
+     if (Permissioned || IsUserAnAdmin())
+     {
+         RestartFunctionHook whichMode = Instance()._OneTimeOffer ? RestartFunctionHook::InstallAdditionalFilesPhase1 : RestartFunctionHook::None;
+-        Instance().DoInstallAdditionalFiles(whichMode);
+-        Instance()._OneTimeOfferAccepted = true; // Must set this flag here to avoid losing restart hooks
++        // Notepad++ RT: only a restart that was set up needs its hooks kept (and NPPN_READY cut short)
++        Instance()._OneTimeOfferAccepted = Instance().DoInstallAdditionalFiles(whichMode) != RestartMode::None;
+         return;
+     }
+ 

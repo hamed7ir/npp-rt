@@ -1,0 +1,28 @@
+diff --git a/src/WebView2ViewerStub.cpp b/src/WebView2ViewerStub.cpp
+new file mode 100644
+index 0000000..e5e57b4
+--- /dev/null
++++ b/src/WebView2ViewerStub.cpp
+@@ -0,0 +1,22 @@
++// Notepad++ RT: WebView2 does not exist for Windows ARM32 (no Edge/WebView2 runtime). This stub replaces
++// WebView2Viewer.cpp; Initialize() always fails, so the plugin uses its built-in Direct2D renderer
++// (m_useWebView2 == false), which is the plugin's own fallback path.
++#include "WebView2Viewer.h"
++
++WebView2Viewer::WebView2Viewer() {}
++WebView2Viewer::~WebView2Viewer() {}
++bool WebView2Viewer::IsAvailable() { return false; }
++bool WebView2Viewer::Initialize(HWND, const std::wstring&) { return false; }
++void WebView2Viewer::Resize(int, int, int, int) {}
++void WebView2Viewer::SetVisible(bool) {}
++void WebView2Viewer::SetHtmlContent(const std::string&) {}
++bool WebView2Viewer::UpdateContent(const std::string&, const std::string&, const std::string&, bool) { return false; }
++void WebView2Viewer::ExecuteScript(const std::wstring&) {}
++void WebView2Viewer::SetDarkMode(bool) {}
++void WebView2Viewer::SetZoom(float) {}
++void WebView2Viewer::ScrollToLine(int) {}
++void WebView2Viewer::PrintToPdf(const std::wstring&) {}
++void WebView2Viewer::Close() {}
++void WebView2Viewer::OnEnvironmentCreated(HRESULT, ICoreWebView2Environment*) {}
++void WebView2Viewer::OnControllerCreated(HRESULT, ICoreWebView2Controller*) {}
++void WebView2Viewer::OnWebMessageReceived(const std::wstring&) {}

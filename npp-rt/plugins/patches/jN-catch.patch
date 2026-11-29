@@ -1,0 +1,27 @@
+diff --git a/common/ActiveScriptSiteDebug.cpp b/common/ActiveScriptSiteDebug.cpp
+index f21ab1c..50b1a91 100644
+--- a/common/ActiveScriptSiteDebug.cpp
++++ b/common/ActiveScriptSiteDebug.cpp
+@@ -100,8 +100,7 @@ ActiveScriptSiteDebug::~ActiveScriptSiteDebug(){
+ 		it->second->Release();
+ 	}
+ 
+-	if (FAILED(m_Pdm->RemoveApplication(m_AppCookie)))
+-		throw "Debug application removing failed";
++	m_Pdm->RemoveApplication(m_AppCookie);	// Notepad++ RT: a destructor must not throw (noexcept: std::terminate)
+ 
+ 	if (m_App)
+ 		m_App->Close();
+diff --git a/common/MyActiveSite.cpp b/common/MyActiveSite.cpp
+index 60c7c35..0f1989f 100644
+--- a/common/MyActiveSite.cpp
++++ b/common/MyActiveSite.cpp
+@@ -42,7 +42,7 @@ MyActiveSite::MyActiveSite(){
+ 
+ 	try{
+ 		m_Assd.m_Reference = new ActiveScriptSiteDebug(TEXT("jN - a Notepad++ plugin"), m_ActiveScript);
+-	}catch(TCHAR*){
++	}catch(const TCHAR*){	// Notepad++ RT: TEXT("...") throws a const pointer; only MSVC let catch(TCHAR*) take it
+ 		// debugger not available
+ 	}
+ 

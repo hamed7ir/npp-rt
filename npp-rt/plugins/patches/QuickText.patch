@@ -1,0 +1,13 @@
+diff --git a/lib/INIMap.h b/lib/INIMap.h
+index fe9ce3d..44e7056 100644
+--- a/lib/INIMap.h
++++ b/lib/INIMap.h
+@@ -30,7 +30,7 @@
+ 
+ 
+ using namespace std;
+-using namespace std::tr1;
++// using namespace std::tr1; (removed from the C++ standard library)
+ 
+ typedef const string cstring;
+ typedef map<string, string> keymap;

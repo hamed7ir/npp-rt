@@ -1,0 +1,25 @@
+diff --git a/src/PluginDefinition.cpp b/src/PluginDefinition.cpp
+index 974382e..30f29a1 100644
+--- a/src/PluginDefinition.cpp
++++ b/src/PluginDefinition.cpp
+@@ -58,7 +58,7 @@ FuncItem funcItem[nbFunc] = {
+ 	{TEXT("About..."),          showAbout,        0, false, NULL}
+ };
+ 
+-inline LRESULT SendNpp(UINT Msg, WPARAM wParam, LPARAM lParam)
++LRESULT SendNpp(UINT Msg, WPARAM wParam, LPARAM lParam)
+ {
+ 	return SendMessage(nppData._nppHandle, Msg, wParam, lParam);
+ }
+diff --git a/src/Utilities/Utils.h b/src/Utilities/Utils.h
+index 4fbf2ca..977ae97 100644
+--- a/src/Utilities/Utils.h
++++ b/src/Utilities/Utils.h
+@@ -37,6 +37,7 @@ std::wstring toWideString(std::string s);
+ std::string toString(const wchar_t *w);
+ bool isWhiteSpace(const std::string& str);
+ std::string& stringReplace(std::string& str, const std::string& oldStr, const std::string& newStr);
++inline std::string stringReplace(std::string&& str, const std::string& oldStr, const std::string& newStr) { return stringReplace(str, oldStr, newStr); }
+ std::vector<std::string> splitLines(const std::string &str, const std::string &split);
+ 
+ #endif

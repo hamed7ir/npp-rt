@@ -1,0 +1,75 @@
+diff --git a/DlgConsole.cpp b/DlgConsole.cpp
+index ae8b535..d0af95e 100644
+--- a/DlgConsole.cpp
++++ b/DlgConsole.cpp
+@@ -40,6 +40,7 @@
+ #include "DlgImportLibrary.h"
+ #include "Options.h"
+ #include "WaitCursor.h"
++#include "DlgConsole.h"   // Notepad++ RT: the dark mode message numbers
+ 
+ #ifdef _MSC_VER
+ #pragma comment(lib, "shlwapi.lib")
+@@ -1543,6 +1544,11 @@ void SnippetsConsole()
+ 			tbd.hIconTab = s_hTabIcon;						// Put the icon in
+ 			SendMessage(g_nppData._nppHandle, NPPM_DMMREGASDCKDLG, 0, (LPARAM) &tbd);	// Register it
+ 
++			// Notepad++ RT: the panel is registered with DWS_USEOWNDARKMODE, so it asks Notepad++ to theme it (the combo
++			// box and the filter field stayed white in dark mode). Not in WM_INITDIALOG: the dialog is made in DllMain,
++			// before setInfo gives the Notepad++ window.
++			SendMessage(g_nppData._nppHandle, NPPM_RT_DARKMODESUBCLASSANDTHEME, NPPRT_DMF_INIT, (LPARAM) s_hDlg);
++
+ 			// It should initialize now
+ 			s_bConsoleInitialized = true;
+ 		}
+@@ -1586,6 +1592,15 @@ void FocusFilterSnippets()
+ /////////////////////////////////////////////////////////////////////////////
+ // Create the dockable Snippets dialog
+ 
++void ConsoleDarkModeChanged()
++{
++	if (s_hDlg != NULL)
++	{
++		SendMessage(g_nppData._nppHandle, NPPM_RT_DARKMODESUBCLASSANDTHEME, NPPRT_DMF_HANDLECHANGE, (LPARAM) s_hDlg);
++		InvalidateRect(s_hDlg, NULL, TRUE);
++	}
++}
++
+ void CreateConsoleDlg()
+ {
+ 	s_hDlg = CreateDialog(g_hInst, MAKEINTRESOURCE(IDD_SNIPPETS), g_nppData._nppHandle, (DLGPROC) DlgProcedure);
+diff --git a/DlgConsole.h b/DlgConsole.h
+index c0fe9a5..fe35a8a 100644
+--- a/DlgConsole.h
++++ b/DlgConsole.h
+@@ -23,6 +23,13 @@
+ 
+ extern void SnippetsConsole();
+ extern void CreateConsoleDlg();
++extern void ConsoleDarkModeChanged();
++
++// Notepad++ RT: from Notepad++ 8.x's Notepad_plus_msgs.h (this plugin's copy is older)
++#define NPPM_RT_DARKMODESUBCLASSANDTHEME (WM_USER + 1000 + 112)   // NPPM_DARKMODESUBCLASSANDTHEME
++#define NPPRT_DMF_INIT 0x0000000BUL                              // NppDarkMode::dmfInit
++#define NPPRT_DMF_HANDLECHANGE 0x0000000CUL                      // NppDarkMode::dmfHandleChange
++#define NPPN_RT_DARKMODECHANGED (1000 + 27)                      // NPPN_DARKMODECHANGED
+ extern void UpdateSnippetsList();
+ extern void InvalidateListbox();
+ extern void FocusLibraryCombo();
+diff --git a/NppSnippets.cpp b/NppSnippets.cpp
+index 4ac6297..a0fe00c 100644
+--- a/NppSnippets.cpp
++++ b/NppSnippets.cpp
+@@ -149,6 +149,12 @@ extern "C" __declspec(dllexport) void beNotified(SCNotification* notifyCode)
+ 			InvalidateListbox();
+ 			break;
+ 		}
++
++		case NPPN_RT_DARKMODECHANGED:   // Notepad++ RT
++		{
++			ConsoleDarkModeChanged();
++			break;
++		}
+ 	}
+ }
+ 

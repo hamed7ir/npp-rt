@@ -1,0 +1,110 @@
+diff --git a/src/verifySignedfile.cpp b/src/verifySignedfile.cpp
+index e147782a..9cd8dff3 100644
+--- a/src/verifySignedfile.cpp
++++ b/src/verifySignedfile.cpp
+@@ -41,7 +41,11 @@
+ #pragma comment(lib, "ncrypt.lib")
+ #pragma comment(lib, "bcrypt.lib")
+ 
++#if defined(__clang__)   // Notepad++ RT: clang has no #import; npp-rt\build\gupbuild.py makes msxml6.tlh with MSVC's cl.exe
++#include "msxml6.tlh"
++#else
+ #import <msxml6.dll> exclude("ISequentialStream", "_FILETIME", "IStream", "IErrorInfo") rename_namespace("MSXML6")
++#endif
+ 
+ using namespace std;
+ 
+diff --git a/src/winmain.cpp b/src/winmain.cpp
+index 34d0fabf..07db1674 100644
+--- a/src/winmain.cpp
++++ b/src/winmain.cpp
+@@ -1019,6 +1019,7 @@ bool downloadBinary(const wstring& urlFrom, const wstring& destTo, const wstring
+ 	{
+ 		curl_easy_setopt(curl, CURLOPT_URL, ws2s(urlFrom).c_str());
+ 		curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, TRUE);
++		curl_easy_setopt(curl, CURLOPT_FAILONERROR, 1L);   // Notepad++ RT: an HTTP error (404 ...) is a failed download, not a saved error page
+ 
+ 		curl_easy_setopt(curl, CURLOPT_WRITEFUNCTION, getDownloadData);
+ 		curl_easy_setopt(curl, CURLOPT_WRITEDATA, pFile);
+@@ -1392,10 +1393,26 @@ bool isAppProcess(const wchar_t* wszAppMutex)
+ 	return false;
+ }
+ 
++// Notepad++ RT: true when path is <folder of gup.exe>\..\notepad++.exe (gup.exe lives in <install>\updater\)
++static bool isOwnApp(const std::wstring& path)
++{
++	wchar_t self[MAX_PATH]{};
++	if (!::GetModuleFileName(NULL, self, MAX_PATH))
++		return false;
++	std::wstring own = self;
++	own = own.substr(0, own.find_last_of(L'\\'));   // ...\updater
++	own = own.substr(0, own.find_last_of(L'\\'));   // the install folder
++	own += L"\\notepad++.exe";
++	wchar_t a[MAX_PATH]{}, b[MAX_PATH]{};
++	if (!::GetFullPathName(path.c_str(), MAX_PATH, a, NULL) || !::GetFullPathName(own.c_str(), MAX_PATH, b, NULL))
++		return false;
++	return ::lstrcmpiW(a, b) == 0 && ::PathFileExists(a);
++}
++
+ // Definition from Notepad++
+ #define NPPMSG  (WM_USER + 1000)
+ #define NPPM_DISABLEAUTOUPDATE (NPPMSG + 95) // 2119 in decimal
+-#define APP_MUTEX L"nppInstance"
++#define APP_MUTEX L"nppRTInstance"   // Notepad++ RT
+ 
+ 
+ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR lpszCmdLine, int)
+@@ -1585,15 +1602,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR lpszCmdLine, int)
+ 		// Don't check any thing in debug mode
+ #else
+ 		// Check signature of the launched program, with the same certif as gup.exe
+-		SecurityGuard securityGuard4PluginsInstall;
+-
+-		if (!securityGuard4PluginsInstall.initFromSelfCertif())
+-		{
+-			securityGuard.writeSecurityError(L"Above certificate init error from \"gup -clean\" (remove plugins)", L"");
+-			return -1;
+-		}
+-
+-		bool isSecured = securityGuard4PluginsInstall.verifySignedBinary(prog2Launch.c_str());
++		// Notepad++ RT: unsigned builds, so the launched program must be the notepad++.exe of this install
++		bool isSecured = isOwnApp(prog2Launch);
+ 		if (!isSecured)
+ 		{
+ 			securityGuard.writeSecurityError(L"Above certificate verification error from \"gup -clean\" (remove plugins)", L"");
+@@ -1632,15 +1642,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR lpszCmdLine, int)
+ 		// Don't check any thing in debug mode
+ #else
+ 		// Check signature of the launched program, with the same certif as gup.exe
+-		SecurityGuard securityGuard4PluginsInstall;
+-
+-		if (!securityGuard4PluginsInstall.initFromSelfCertif())
+-		{
+-			securityGuard.writeSecurityError(L"Above certificate init error from \"gup -moveFolder\" (move folder)", L"");
+-			return -1;
+-		}
+-
+-		bool isSecured = securityGuard4PluginsInstall.verifySignedBinary(prog2Launch.c_str());
++		// Notepad++ RT: unsigned builds, so the launched program must be the notepad++.exe of this install
++		bool isSecured = isOwnApp(prog2Launch);
+ 		if (!isSecured)
+ 		{
+ 			securityGuard.writeSecurityError(L"Above certificate verification error from \"gup -moveFolder\" (move folder)", L"");
+@@ -1694,15 +1697,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE, PWSTR lpszCmdLine, int)
+ 		// Don't check any thing in debug mode
+ #else
+ 		// Check signature of the launched program, with the same certif as gup.exe
+-		SecurityGuard securityGuard4PluginsInstall;
+-
+-		if (!securityGuard4PluginsInstall.initFromSelfCertif())
+-		{
+-			securityGuard.writeSecurityError(L"Above certificate init error from \"gup -unzip\" (install or update plugins)", L"");
+-			return -1;
+-		}
+-
+-		bool isSecured = securityGuard4PluginsInstall.verifySignedBinary(prog2Launch.c_str());
++		// Notepad++ RT: unsigned builds, so the launched program must be the notepad++.exe of this install
++		bool isSecured = isOwnApp(prog2Launch);
+ 		if (!isSecured)
+ 		{
+ 			securityGuard.writeSecurityError(L"Above certificate verification error from \"gup -unzip\" (install or update plugins)", L"");

@@ -1,0 +1,84 @@
+diff --git a/src/Plugin/Lexer/LexerDefinition.cpp b/src/Plugin/Lexer/LexerDefinition.cpp
+index 4413220..86a9897 100644
+--- a/src/Plugin/Lexer/LexerDefinition.cpp
++++ b/src/Plugin/Lexer/LexerDefinition.cpp
+@@ -23,11 +23,11 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ namespace papyrus {
+ 
+-  int SCI_METHOD GetLexerCount() {
++  extern "C" int SCI_METHOD GetLexerCount() {
+     return 1;
+   }
+ 
+-  void SCI_METHOD GetLexerName(int index, char* name, int length) {
++  extern "C" void SCI_METHOD GetLexerName(int index, char* name, int length) {
+     // From NPP's Parameters.h:
+     // #define MAX_EXTERNAL_LEXER_NAME_LEN 128
+     switch (index) {
+@@ -38,7 +38,7 @@ namespace papyrus {
+     }
+   }
+ 
+-  ILexer* SCI_METHOD CreateLexer(const char* name) {
++  extern "C" ILexer* SCI_METHOD CreateLexer(const char* name) {
+     if (strcmp(name, Lexer::name()) == 0) {
+       return Lexer::factory();
+     }
+@@ -46,7 +46,7 @@ namespace papyrus {
+   }
+ 
+   // Not required anymore, but kept for compatibility with Notepad++ 8.3 - 8.3.3
+-  void SCI_METHOD GetLexerStatusText(int index, TCHAR* text, int length) {
++  extern "C" void SCI_METHOD GetLexerStatusText(int index, TCHAR* text, int length) {
+     // From NPP's Parameters.h (prior to 8.3.4):
+     // #define MAX_EXTERNAL_LEXER_DESC_LEN 32
+     switch (index) {
+@@ -58,7 +58,7 @@ namespace papyrus {
+   }
+ 
+   // Not required anymore, but kept for compatibility with Notepad++ 8.3 - 8.3.3
+-  LexerFactoryFunction SCI_METHOD GetLexerFactory(int index) {
++  extern "C" LexerFactoryFunction SCI_METHOD GetLexerFactory(int index) {
+     switch (index) {
+       case 0: {
+         return Lexer::factory;
+diff --git a/src/Plugin/PluginDefinition.cpp b/src/Plugin/PluginDefinition.cpp
+index 23dad32..4a1031f 100644
+--- a/src/Plugin/PluginDefinition.cpp
++++ b/src/Plugin/PluginDefinition.cpp
+@@ -21,28 +21,28 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ 
+ namespace papyrus {
+ 
+-  const TCHAR* getName() {
++  extern "C" const TCHAR* getName() {
+     return papyrusPlugin.name();
+   }
+ 
+-  BOOL isUnicode() {
++  extern "C" BOOL isUnicode() {
+     return papyrusPlugin.useUnicode();
+   }
+ 
+-  void setInfo(NppData nppData) {
++  extern "C" void setInfo(NppData nppData) {
+     papyrusPlugin.setNppData(nppData);
+   }
+ 
+-  FuncItem* getFuncsArray(int* count) {
++  extern "C" FuncItem* getFuncsArray(int* count) {
+     *count = papyrusPlugin.numFuncs();
+     return papyrusPlugin.getFuncs();
+   }
+ 
+-  void beNotified(SCNotification* notification) {
++  extern "C" void beNotified(SCNotification* notification) {
+     papyrusPlugin.onNotification(notification);
+   }
+ 
+-  LRESULT messageProc(UINT message, WPARAM wParam, LPARAM lParam) {
++  extern "C" LRESULT messageProc(UINT message, WPARAM wParam, LPARAM lParam) {
+     return papyrusPlugin.handleNppMessage(message, wParam, lParam);
+   }
+ 

@@ -1,0 +1,102 @@
+diff --git a/ActiveX/ActiveX/TAutoHandle.h b/ActiveX/ActiveX/TAutoHandle.h
+index 95996ff..7af29a4 100644
+--- a/ActiveX/ActiveX/TAutoHandle.h
++++ b/ActiveX/ActiveX/TAutoHandle.h
+@@ -1,17 +1,18 @@
+ #pragma once
+ 
+-template <typename _Type, _Type _Default, void (__stdcall *_Deleter)(_Type)> class TAutoHandle
++template <typename _Type, INT_PTR _DefaultV, void (__stdcall *_Deleter)(_Type)> class TAutoHandle
+ {
+ protected:
+ 	_Type	m_handle;
++	static _Type DefaultHandle() { return (_Type)_DefaultV; }
+ 
+-	TAutoHandle(const TAutoHandle<_Type, _Default, _Deleter>& autoHandle);
+-	TAutoHandle<_Type, _Default, _Deleter>& operator= (const TAutoHandle<_Type, _Default, _Deleter>& autoHandle);
++	TAutoHandle(const TAutoHandle<_Type, _DefaultV, _Deleter>& autoHandle);
++	TAutoHandle<_Type, _DefaultV, _Deleter>& operator= (const TAutoHandle<_Type, _DefaultV, _Deleter>& autoHandle);
+ 
+ public:
+ 	TAutoHandle()
+ 	{
+-		m_handle = _Default;
++		m_handle = DefaultHandle();
+ 	}
+ 
+ 	TAutoHandle(_Type handle)
+@@ -33,23 +34,23 @@ public:
+ 	_Type Detach()
+ 	{
+ 		_Type handle = this->m_handle;
+-		this->m_handle = _Default;
++		this->m_handle = DefaultHandle();
+ 
+ 		return handle;
+ 	}
+ 
+ 	void Free()
+ 	{
+-		if(this->m_handle != _Default)
++		if(this->m_handle != DefaultHandle())
+ 		{
+ 			_Deleter(this->m_handle);
+-			this->m_handle = _Default;
++			this->m_handle = DefaultHandle();
+ 		}
+ 	}
+ 
+ 	bool IsValid() const
+ 	{
+-		return (this->m_handle != _Default);
++		return (this->m_handle != DefaultHandle());
+ 	}
+ 
+ 	_Type* GetAddress()
+@@ -74,28 +75,34 @@ public:
+ 		this->m_handle = handle;
+ 	}
+ 
+-	TAutoHandle(TAutoHandle<_Type, _Default, _Deleter>&& autoHandle)
++	TAutoHandle(TAutoHandle<_Type, _DefaultV, _Deleter>&& autoHandle)
+ 	{
+ 		this->m_handle = autoHandle.m_handle;
+-		autoHandle.m_handle = _Default;
++		autoHandle.m_handle = DefaultHandle();
+ 	}
+ 
+-	TAutoHandle<_Type, _Default, _Deleter>&& operator= (TAutoHandle<_Type, _Default, _Deleter>&& autoHandle)
++	TAutoHandle<_Type, _DefaultV, _Deleter>&& operator= (TAutoHandle<_Type, _DefaultV, _Deleter>&& autoHandle)
+ 	{
+ 		if(this != &autoHandle)
+ 		{
+ 			this->Free();
+ 			this->m_handle = autoHandle.m_handle;
+-			autoHandle.m_handle = _Default;
++			autoHandle.m_handle = DefaultHandle();
+ 		}
+ 
+ 		return *this;
+ 	}
+ };
+ 
+-typedef TAutoHandle<HANDLE, INVALID_HANDLE_VALUE, reinterpret_cast<void(__stdcall *)(HANDLE)>(CloseHandle)> CAutoWindowsHandle;
+-typedef TAutoHandle<HKEY, nullptr, reinterpret_cast<void(__stdcall *)(HKEY)>(RegCloseKey)> CAutoRegistryKey;
+-typedef TAutoHandle<BSTR, nullptr, reinterpret_cast<void(__stdcall *)(BSTR)>(SysFreeString)> CAutoBSTR;
+-typedef TAutoHandle<HGDIOBJ, nullptr, reinterpret_cast<void(__stdcall *)(HGDIOBJ)>(DeleteObject)> CAutoGDIOBJ;
+-typedef TAutoHandle<HBRUSH, nullptr, reinterpret_cast<void(__stdcall *)(HBRUSH)>(DeleteObject)> CAutoBrush;
+-typedef TAutoHandle<HPEN, nullptr, reinterpret_cast<void(__stdcall *)(HPEN)>(DeleteObject)> CAutoPen;
+\ No newline at end of file
++inline void __stdcall Del_CAutoWindowsHandle(HANDLE h){ CloseHandle(h); }
++inline void __stdcall Del_CAutoRegistryKey(HKEY h){ RegCloseKey(h); }
++inline void __stdcall Del_CAutoBSTR(BSTR h){ SysFreeString(h); }
++inline void __stdcall Del_CAutoGDIOBJ(HGDIOBJ h){ DeleteObject(h); }
++inline void __stdcall Del_CAutoBrush(HBRUSH h){ DeleteObject(h); }
++inline void __stdcall Del_CAutoPen(HPEN h){ DeleteObject(h); }
++typedef TAutoHandle<HANDLE, -1, &Del_CAutoWindowsHandle> CAutoWindowsHandle;
++typedef TAutoHandle<HKEY, 0, &Del_CAutoRegistryKey> CAutoRegistryKey;
++typedef TAutoHandle<BSTR, 0, &Del_CAutoBSTR> CAutoBSTR;
++typedef TAutoHandle<HGDIOBJ, 0, &Del_CAutoGDIOBJ> CAutoGDIOBJ;
++typedef TAutoHandle<HBRUSH, 0, &Del_CAutoBrush> CAutoBrush;
++typedef TAutoHandle<HPEN, 0, &Del_CAutoPen> CAutoPen;
+\ No newline at end of file

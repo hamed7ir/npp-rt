@@ -1,0 +1,29 @@
+diff --git a/src/plugin/Plugin.h b/src/plugin/Plugin.h
+index 2518f28..a4ff720 100644
+--- a/src/plugin/Plugin.h
++++ b/src/plugin/Plugin.h
+@@ -2,6 +2,24 @@
+ #pragma once
+ #include <windows.h>
+ 
++// Notepad++ RT: Windows 8.1 has no per-monitor DPI APIs; look them up at run time.
++static inline UINT RtGetDpiForWindow(HWND w) {
++    typedef UINT(WINAPI * F)(HWND);
++    static F f = (F)GetProcAddress(GetModuleHandleW(L"user32.dll"), "GetDpiForWindow");
++    if (f) return f(w);
++    HDC dc = GetDC(w);
++    UINT d = dc ? (UINT)GetDeviceCaps(dc, LOGPIXELSX) : 96;
++    if (dc) ReleaseDC(w, dc);
++    return d;
++}
++static inline BOOL RtSystemParametersInfoForDpi(UINT a, UINT b, PVOID c, UINT d, UINT dpi) {
++    typedef BOOL(WINAPI * F)(UINT, UINT, PVOID, UINT, UINT);
++    static F f = (F)GetProcAddress(GetModuleHandleW(L"user32.dll"), "SystemParametersInfoForDpi");
++    return f ? f(a, b, c, d, dpi) : SystemParametersInfoW(a, b, c, d);
++}
++#define GetDpiForWindow RtGetDpiForWindow
++#define SystemParametersInfoForDpi RtSystemParametersInfoForDpi
++
+ #include <string>
+ 
+ #include "Export.h"

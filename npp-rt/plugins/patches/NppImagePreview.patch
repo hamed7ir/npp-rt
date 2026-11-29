@@ -1,0 +1,24 @@
+diff --git a/src/ImagePreviewPlugin.cpp b/src/ImagePreviewPlugin.cpp
+index 7f1b80c..e33dfd8 100644
+--- a/src/ImagePreviewPlugin.cpp
++++ b/src/ImagePreviewPlugin.cpp
+@@ -145,8 +145,17 @@ void ImagePreviewPlugin::StartWorkerThreads() {
+ void ImagePreviewPlugin::StopWorkerThreads() {
+     m_running = false;
+     m_queueCv.notify_all();
+-    if (m_parseThread.joinable()) m_parseThread.join();
+-    if (m_loadThread.joinable()) m_loadThread.join();
++    // Notepad++ RT: the parse thread sends messages to Scintilla, a window of this (the main) thread; a plain
++    // join() deadlocks when it is in the middle of one. Wait for each thread and let sent messages through.
++    for (std::thread* t : { &m_parseThread, &m_loadThread }) {
++        if (!t->joinable()) continue;
++        HANDLE h = static_cast<HANDLE>(t->native_handle());
++        while (::MsgWaitForMultipleObjects(1, &h, FALSE, INFINITE, QS_SENDMESSAGE) == WAIT_OBJECT_0 + 1) {
++            MSG msg;
++            ::PeekMessage(&msg, nullptr, 0, 0, PM_NOREMOVE | PM_QS_SENDMESSAGE);   // runs the sent messages
++        }
++        t->join();
++    }
+ }
+ 
+ void ImagePreviewPlugin::ProcessVisibleLines() {

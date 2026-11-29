@@ -1,0 +1,85 @@
+diff --git a/npp-session-manager-1.4.4/src/DlgSessions.cpp b/npp-session-manager-1.4.4/src/DlgSessions.cpp
+index 644c300..b64e2ff 100644
+--- a/npp-session-manager-1.4.4/src/DlgSessions.cpp
++++ b/npp-session-manager-1.4.4/src/DlgSessions.cpp
+@@ -546,19 +546,19 @@ void onResize(HWND hDlg, INT dlgW, INT dlgH)
+     dlg::adjToEdge(hDlg, IDC_SES_LST_SES, dlgW, dlgH, 4|8, IDC_SES_LST_WRO, IDC_SES_LST_HBO);
+     // Move the wildcard checkbox and the buttons
+     INT btnCol[] = {IDC_SES_CHK_WILD, IDC_SES_BTN_LOAD, IDC_SES_BTN_PRV, IDC_SES_BTN_SAVE, IDC_SES_BTN_NEW, IDC_SES_BTN_REN, IDC_SES_BTN_DEL, IDC_SES_BTN_FAV, IDC_SES_BTN_CANCEL};
+-    len = sizeof btnCol / sizeof INT;
++    len = sizeof btnCol / sizeof(INT);
+     for (i = 0; i < len; ++i) {
+         dlg::adjToEdge(hDlg, btnCol[i], dlgW, dlgH, 1, IDC_SES_BTN_XRO, 0);
+     }
+     // Move options row 1
+     INT sortRow[] = {IDC_SES_CHK_LIC, IDC_SES_RAD_ALPHA};
+-    len = sizeof sortRow / sizeof INT;
++    len = sizeof sortRow / sizeof(INT);
+     for (i = 0; i < len; ++i) {
+         dlg::adjToEdge(hDlg, sortRow[i], dlgW, dlgH, 2, 0, IDC_SES_OPT_R1_YBO);
+     }
+     // Move options row 2
+     INT loadRow[] = {IDC_SES_CHK_LWC, IDC_SES_RAD_DATE};
+-    len = sizeof loadRow / sizeof INT;
++    len = sizeof loadRow / sizeof(INT);
+     for (i = 0; i < len; ++i) {
+         dlg::adjToEdge(hDlg, loadRow[i], dlgW, dlgH, 2, 0, IDC_SES_OPT_R2_YBO, true);
+     }
+diff --git a/npp-session-manager-1.4.4/src/Properties.cpp b/npp-session-manager-1.4.4/src/Properties.cpp
+index 9955615..35eb2cc 100644
+--- a/npp-session-manager-1.4.4/src/Properties.cpp
++++ b/npp-session-manager-1.4.4/src/Properties.cpp
+@@ -225,7 +225,7 @@ void updateSessionFromGlobal(LPWSTR sesFile)
+             if (globalFileEle) {
+                 save = true;
+                 // Update current local File attributes with values from the global File attributes
+-                buf = (LPSTR)sys_alloc(str::utf8ToAscii(target) * sizeof CHAR);
++                buf = (LPSTR)sys_alloc(str::utf8ToAscii(target) * sizeof(CHAR));
+                 if (buf == NULL) {
+                     return;
+                 }
+diff --git a/npp-session-manager-1.4.4/src/Settings.cpp b/npp-session-manager-1.4.4/src/Settings.cpp
+index 2c00e7c..4cb94e2 100644
+--- a/npp-session-manager-1.4.4/src/Settings.cpp
++++ b/npp-session-manager-1.4.4/src/Settings.cpp
+@@ -521,7 +521,7 @@ void initSettings()
+             _isDirty = true;
+         }
+         if (!_settings[cfgId].isInt) {
+-            _settings[cfgId].wCache = (LPWSTR)sys_alloc(_settings[cfgId].wCacheSize * sizeof WCHAR);
++            _settings[cfgId].wCache = (LPWSTR)sys_alloc(_settings[cfgId].wCacheSize * sizeof(WCHAR));
+             _settings[cfgId].wCache[0] = 0;
+         }
+         prvCfgEle = cfgEle;
+diff --git a/npp-session-manager-1.4.4/src/System.cpp b/npp-session-manager-1.4.4/src/System.cpp
+index 4603e93..cb46430 100644
+--- a/npp-session-manager-1.4.4/src/System.cpp
++++ b/npp-session-manager-1.4.4/src/System.cpp
+@@ -80,10 +80,10 @@ void sys_init(NppData nppd)
+     _hHeap = ::GetProcessHeap();
+ 
+     // Allocate buffers
+-    _cfgDir = (LPWSTR)sys_alloc(MAX_PATH * sizeof WCHAR);
+-    _cfgFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof WCHAR);
+-    _glbFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof WCHAR);
+-    _ctxFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof WCHAR);
++    _cfgDir = (LPWSTR)sys_alloc(MAX_PATH * sizeof(WCHAR));
++    _cfgFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof(WCHAR));
++    _glbFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof(WCHAR));
++    _ctxFile = (LPWSTR)sys_alloc(MAX_PATH * sizeof(WCHAR));
+ 
+     _nppVersion = ::SendMessage(_hNpp, NPPM_GETNPPVERSION, 0, 0);
+     _winVersion = ::SendMessage(_hNpp, NPPM_GETWINDOWSVERSION, 0, 0);
+diff --git a/npp-session-manager-1.4.4/src/Util.cpp b/npp-session-manager-1.4.4/src/Util.cpp
+index 6a67eda..15d3753 100644
+--- a/npp-session-manager-1.4.4/src/Util.cpp
++++ b/npp-session-manager-1.4.4/src/Util.cpp
+@@ -38,7 +38,7 @@ void error(DWORD lastError, LPCWSTR format, ...)
+ {
+     INT len;
+     va_list argptr;
+-    LPWSTR buf, buf1, buf2 = NULL, lem, lastErrorMsg = NULL;
++    LPWSTR buf, buf1, buf2 = NULL, lastErrorMsg = NULL; LPCWSTR lem;
+ 
+     va_start(argptr, format);
+     len = ::_vscwprintf(format, argptr);

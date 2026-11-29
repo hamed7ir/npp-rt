@@ -1,0 +1,15 @@
+diff --git a/src/WindowsUtils/WindowsUtils.cpp b/src/WindowsUtils/WindowsUtils.cpp
+index bd210ff..bb5c75c 100644
+--- a/src/WindowsUtils/WindowsUtils.cpp
++++ b/src/WindowsUtils/WindowsUtils.cpp
+@@ -62,6 +62,10 @@ ProcessInformation createProcess(const CreateProcessParams& params) {
+ 	};
+ }
+ 
++// Notepad++ RT: the hg tip header lacks these two types (the .cpp is ahead of it); nothing else uses them
++enum class RemoveMsgFlags : UINT { NoRemove = PM_NOREMOVE, Remove = PM_REMOVE };
++enum class WaitResult : DWORD {};
++
+ static MSG getMessage(HWND hwnd, UINT msgFilterMin, UINT msgFilterMax) {
+ 	MSG msg;
+ 	int ret;

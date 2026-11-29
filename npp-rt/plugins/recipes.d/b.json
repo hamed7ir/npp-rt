@@ -1,0 +1,548 @@
+{
+ "NppGTags": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib"
+  ]
+ },
+ "NppS3": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib"
+  ]
+ },
+ "xsvViewer": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib"
+  ],
+  "patches": [
+   "xsvViewer.patch"
+  ]
+ },
+ "NppFTP": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DNPPFTP_3RD=F:/npp-rt/deps/nppftp-3rd-arm"
+  ],
+  "patches": [
+   "NppFTP.patch"
+  ]
+ },
+ "DSpellCheck": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib"
+  ],
+  "patches": [
+   "DSpellCheck.patch",
+   "DSpellCheck-shutdown.patch"
+  ]
+ },
+ "NppEditorConfig": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DEDITORCONFIG_CORE_PREFIX=F:/npp-rt/deps/editorconfig-arm",
+   "-DPCRE2_LIB_DIR=F:/npp-rt/deps/pcre2-arm32/lib"
+  ],
+  "dll": "NppEditorConfig"
+ },
+ "NppChineseConverter": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DOPENCC_HOST_BIN=F:/npp-rt/out/plugins-x64-plain/_cmake/NppCC-host/b/deps/OpenCC/src/tools/opencc.exe"
+  ],
+  "patches": [
+   "NppChineseConverter.patch"
+  ]
+ },
+ "libssh-arm": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DBUILD_SHARED_LIBS=OFF",
+   "-DWITH_EXAMPLES=OFF",
+   "-DWITH_SERVER=OFF",
+   "-DWITH_GSSAPI=OFF",
+   "-DWITH_NACL=OFF",
+   "-DWITH_SYMBOL_VERSIONING=OFF",
+   "-DWITH_PCAP=OFF",
+   "-DUNIT_TESTING=OFF",
+   "-DWITH_ZLIB=ON",
+   "-DZLIB_INCLUDE_DIR=F:/npp-rt/deps/kodi-prefix-arm32/include",
+   "-DZLIB_LIBRARY=F:/npp-rt/deps/kodi-prefix-arm32/lib/zs.lib",
+   "-DOPENSSL_ROOT_DIR=F:/npp-rt/deps/kodi-prefix-arm32",
+   "-DOPENSSL_INCLUDE_DIR=F:/npp-rt/deps/kodi-prefix-arm32/include",
+   "-DOPENSSL_CRYPTO_LIBRARY=F:/npp-rt/deps/kodi-prefix-arm32/lib/libcrypto.lib",
+   "-DOPENSSL_SSL_LIBRARY=F:/npp-rt/deps/kodi-prefix-arm32/lib/libssl.lib",
+   "-DCMAKE_C_FLAGS=-DOPENSSL_SYS_WIN32",
+   "-DHAVE_EXPLICIT_BZERO=0",
+   "-DHAVE_MEMSET_S=0",
+   "-DHAVE_STRNDUP=0",
+   "-DHAVE_OPENSSL_IA32CAP_LOC=0",
+   "-DCMAKE_HAVE_LIBC_PTHREAD=0",
+   "-DCMAKE_HAVE_PTHREAD_H=0",
+   "-DCMAKE_HAVE_THREADS_LIBRARY=0",
+   "-DCMAKE_USE_PTHREADS_INIT=0",
+   "-DHAVE_OPENSSL_FIPS_MODE=0",
+   "-DCMAKE_C_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG"
+  ],
+  "target": "ssh"
+ },
+ "editorconfig-core-arm": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DPCRE2_INCLUDE_DIR=F:/npp-rt/deps/pcre2-arm32/include",
+   "-DPCRE2_LIBRARY=F:/npp-rt/deps/pcre2-arm32/lib/pcre2-8.lib",
+   "-DCMAKE_C_FLAGS=-DPCRE2_STATIC",
+   "-DCMAKE_C_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG",
+   "-DBUILD_DOCUMENTATION=OFF",
+   "-DBUILD_TESTING=OFF",
+   "-DHAVE_STRCASECMP=0",
+   "-DHAVE_STRNDUP=0"
+  ],
+  "target": "editorconfig_static"
+ },
+ "FixParser": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-Dpugixml_DIR=F:/npp-rt/deps/pugixml-local",
+   "-DFIXPARSER_BUILD_TESTS=OFF"
+  ]
+ },
+ "NppLdapFormatter": {
+  "patches": [
+   "NppLdapFormatter.patch"
+  ],
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib"
+  ]
+ },
+ "NppOpenAI": {
+  "defines": [
+   "CURL_STATICLIB"
+  ],
+  "cflags": [
+   "-IF:/npp-rt/upstream/wingup/curl/include"
+  ],
+  "libs": [
+   "F:/npp-rt/deps/curl-gup-arm/libcurl_gup.lib",
+   "ws2_32.lib",
+   "crypt32.lib",
+   "normaliz.lib",
+   "secur32.lib",
+   "wldap32.lib",
+   "iphlpapi.lib",
+   "bcrypt.lib"
+  ]
+ },
+ "NWScript-Npp": {
+  "cflags": [
+   "-IF:/npp-rt/deps/pcre2-arm32/include",
+   "-IF:/npp-rt/deps/bitsery-5.2.4/bitsery-5.2.4/include"
+  ],
+  "libs": [
+   "F:/npp-rt/deps/pcre2-arm32/lib/pcre2-8.lib",
+   "F:/npp-rt/deps/pcre2-arm32/lib/pcre2-16.lib"
+  ],
+  "defines": [
+   "PCRE2_STATIC"
+  ],
+  "patches": [
+   "NWScript-Npp.patch",
+   "NWScript-Npp-svg.patch",
+   "NWScript-Npp-firstrun.patch"
+  ]
+ },
+ "pcre2-16-arm": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DBUILD_SHARED_LIBS=OFF",
+   "-DPCRE2_BUILD_PCRE2_8=ON",
+   "-DPCRE2_BUILD_PCRE2_16=ON",
+   "-DPCRE2_BUILD_PCRE2_32=OFF",
+   "-DPCRE2_SUPPORT_JIT=OFF",
+   "-DPCRE2_BUILD_PCRE2GREP=OFF",
+   "-DPCRE2_BUILD_TESTS=OFF",
+   "-DCMAKE_C_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG"
+  ]
+ },
+ "NppEventExec": {
+  "cflags": [
+   "-IF:/npp-rt/src/boostregex"
+  ],
+  "defines": [
+   "BOOST_REGEX_STANDALONE"
+  ]
+ },
+ "yaml-cpp-arm": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DYAML_CPP_BUILD_TESTS=OFF",
+   "-DYAML_CPP_BUILD_TOOLS=OFF",
+   "-DYAML_CPP_BUILD_CONTRIB=OFF",
+   "-DYAML_BUILD_SHARED_LIBS=OFF",
+   "-DBUILD_SHARED_LIBS=OFF",
+   "-DYAML_MSVC_SHARED_RT=OFF",
+   "-DYAML_CPP_INSTALL=OFF"
+  ],
+  "target": "yaml-cpp"
+ },
+ "DiscordRPC": {
+  "cflags": [
+   "-IF:/npp-rt/deps/yaml-cpp-arm/include"
+  ],
+  "defines": [
+   "YAML_CPP_STATIC_DEFINE"
+  ],
+  "libs": [
+   "F:/npp-rt/deps/yaml-cpp-arm/lib/yaml-cpp.lib"
+  ],
+  "lflags": [
+   "/LIBPATH:F:/npp-rt/deps/yaml-cpp-arm/lib"
+  ]
+ },
+ "RAScript": {
+  "patches": [
+   "RAScript.patch"
+  ]
+ },
+ "HTMLTag": {
+  "subdir": "src/prj",
+  "dll": "HTMLTag",
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DTARGET_PLATFORM=ARM",
+   "-DVC_BUILD=ON",
+   "-DCPM_SOURCE_CACHE=F:/npp-rt/deps/cpm-cache"
+  ],
+  "patches": [
+   "HTMLTag.patch"
+  ]
+ },
+ "HTMLTag_unicode": {
+  "subdir": "src/prj",
+  "dll": "HTMLTag",
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DTARGET_PLATFORM=ARM",
+   "-DVC_BUILD=ON",
+   "-DCPM_SOURCE_CACHE=F:/npp-rt/deps/cpm-cache"
+  ],
+  "patches": [
+   "HTMLTag.patch"
+  ]
+ },
+ "HLASMLexer": {
+  "auto": true,
+  "defines": [
+   "UNICODE",
+   "_UNICODE"
+  ],
+  "def": "exports.def",
+  "libs": [
+   "user32.lib"
+  ],
+  "rc": [
+   "src/HLASMLexer.rc"
+  ],
+  "patches": [
+   "HLASMLexer.patch"
+  ],
+  "includes": [
+   "src"
+  ]
+ },
+ "OCamlLexer": {
+  "auto": true,
+  "defines": [
+   "UNICODE",
+   "_UNICODE"
+  ],
+  "def": "exports.def",
+  "libs": [
+   "user32.lib"
+  ],
+  "rc": [
+   "src/OCamlLexer.rc"
+  ],
+  "patches": [
+   "OCamlLexer.patch"
+  ],
+  "includes": [
+   "src"
+  ]
+ },
+ "GitHubRepoViewer": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE"
+  ],
+  "includes": [
+   "headers",
+   "third_party",
+   "src"
+  ],
+  "cflags": [
+   "-IF:/npp-rt/src/PowerEditor/src/json",
+   "-std=c++17"
+  ],
+  "def": "src/plugin.def",
+  "rc": [
+   "src/plugin.rc"
+  ],
+  "libs": [
+   "winhttp.lib",
+   "comctl32.lib",
+   "shlwapi.lib",
+   "shell32.lib",
+   "ole32.lib",
+   "user32.lib",
+   "gdi32.lib"
+  ]
+ },
+ "NppFormatter": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "NOMINMAX"
+  ],
+  "includes": [
+   "src",
+   "rt",
+   "third_party/npp",
+   "third_party/json"
+  ],
+  "rc": [
+   "rt/version.rc"
+  ],
+  "libs": [
+   "comdlg32.lib",
+   "comctl32.lib",
+   "shell32.lib",
+   "user32.lib",
+   "gdi32.lib"
+  ],
+  "patches": [
+   "NppFormatter.patch"
+  ],
+  "std": "c++17"
+ },
+ "NppGdiEmoji": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "NOMINMAX"
+  ],
+  "includes": [
+   "src"
+  ],
+  "rc": [
+   "src/plugin.rc"
+  ],
+  "libs": [
+   "comctl32.lib",
+   "d2d1.lib",
+   "dwrite.lib",
+   "gdi32.lib",
+   "shell32.lib"
+  ],
+  "std": "c++17"
+ },
+ "NppMarkdownNext": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "exclude": [
+   "src/WebView2Viewer.cpp"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "NOMINMAX"
+  ],
+  "includes": [
+   "include"
+  ],
+  "rc": [
+   "res/NppMarkdownNext.rc"
+  ],
+  "libs": [
+   "d2d1.lib",
+   "dwrite.lib",
+   "user32.lib",
+   "gdi32.lib",
+   "comctl32.lib",
+   "shlwapi.lib",
+   "ole32.lib",
+   "uuid.lib",
+   "comdlg32.lib"
+  ],
+  "std": "c++23",
+  "patches": [
+   "NppMarkdownNext.patch"
+  ]
+ },
+ "NppMenuScripts": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "exclude": [
+   "src/HtmlPane.cpp"
+  ],
+  "sources": [
+   "third_party/cJSON.c"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "NPPMENUSCRIPTS_DEBUG_DEFAULT=0",
+   "NOMINMAX"
+  ],
+  "includes": [
+   "src",
+   "third_party"
+  ],
+  "rc": [
+   "src/resource.rc"
+  ],
+  "libs": [
+   "user32.lib",
+   "gdi32.lib",
+   "kernel32.lib",
+   "comdlg32.lib",
+   "comctl32.lib",
+   "shell32.lib",
+   "ole32.lib",
+   "oleaut32.lib",
+   "shlwapi.lib",
+   "uuid.lib",
+   "uxtheme.lib",
+   "bcrypt.lib"
+  ],
+  "std": "c++17",
+  "patches": [
+   "NppMenuScripts.patch"
+  ],
+  "copy": [
+   [
+    "support/i18n.json",
+    "i18n.json"
+   ],
+   [
+    "support/menu-helper.js",
+    "menu-helper.js"
+   ],
+   [
+    "support/MenuHelper.pm",
+    "MenuHelper.pm"
+   ],
+   [
+    "support/menu_helper.py",
+    "menu_helper.py"
+   ],
+   [
+    "support/package.json",
+    "package.json"
+   ],
+   [
+    "workspace-template",
+    "workspace-template"
+   ]
+  ]
+ },
+ "YamlProperties": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "exclude": [
+   "src/cli.cpp"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "NOMINMAX",
+   "YAML_CPP_STATIC_DEFINE"
+  ],
+  "includes": [
+   "src",
+   "vendor/npp"
+  ],
+  "cflags": [
+   "-IF:/npp-rt/deps/yaml-cpp-arm/include"
+  ],
+  "rc": [
+   "src/plugin.rc"
+  ],
+  "libs": [
+   "F:/npp-rt/deps/yaml-cpp-arm/lib/yaml-cpp.lib",
+   "user32.lib",
+   "comctl32.lib",
+   "shell32.lib"
+  ],
+  "std": "c++17",
+  "patches": [
+   "YamlProperties.patch"
+  ]
+ },
+ "libplist-arm": {
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG"
+  ],
+  "target": "plistall"
+ },
+ "NppBplistPlugin": {
+  "patches": [
+   "NppBplistPlugin.patch"
+  ],
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DLIBPLIST_INCLUDE_DIR=F:/npp-rt/deps/libplist-2.6.0/libplist-2.6.0/include",
+   "-DLIBPLIST_LIBRARY=F:/npp-rt/out/plugins-arm-plain/_cmake/libplist-arm/b/plistall.lib",
+   "-DCMAKE_CXX_STANDARD_REQUIRED=OFF"
+  ]
+ },
+ "NppMarkdownFeatures": {
+  "patches": [
+   "NppMarkdownFeatures.patch"
+  ],
+  "cmake_args": [
+   "-DCMAKE_CXX_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DCMAKE_C_STANDARD_LIBRARIES=kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib comctl32.lib shlwapi.lib version.lib imm32.lib uxtheme.lib msimg32.lib ws2_32.lib",
+   "-DNMF_NO_WEBVIEW2=ON",
+   "-DFETCHCONTENT_SOURCE_DIR_CMARK-GFM=F:/npp-rt/deps/cmark-gfm-0.29.0.gfm.13",
+   "-DFETCHCONTENT_SOURCE_DIR_NLOHMANN_JSON=F:/npp-rt/deps/nlohmann-json-3.11.3/json",
+   "-DFETCHCONTENT_FULLY_DISCONNECTED=ON",
+   "-DCMAKE_C_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG",
+   "-DCMAKE_CXX_FLAGS_RELEASE=/MT /O2 /Ob2 /DNDEBUG"
+  ]
+ }
+}

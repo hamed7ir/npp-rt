@@ -1,0 +1,13 @@
+diff --git a/src/cryptopp/config.h b/src/cryptopp/config.h
+index ea5325d..5192e30 100644
+--- a/src/cryptopp/config.h
++++ b/src/cryptopp/config.h
+@@ -288,7 +288,7 @@ const lword LWORD_MAX = W64LIT(0xffffffffffffffff);
+ //   * Clang: http://github.com/weidai11/cryptopp/issues/147
+ //   * Native Client: https://github.com/weidai11/cryptopp/issues/719
+ #if (defined(_MSC_VER) && defined(__clang__))
+-# error: "Unsupported configuration"
++// clang-cl: hard stop removed for the Notepad++ RT build
+ #endif
+ 
+ #ifdef __GNUC__

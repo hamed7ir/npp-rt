@@ -1,0 +1,912 @@
+diff --git a/AboutDlg.cpp b/AboutDlg.cpp
+index 951a881..fd0e327 100644
+--- a/AboutDlg.cpp
++++ b/AboutDlg.cpp
+@@ -20,7 +20,7 @@ void AboutDialog::doDialog()
+ }
+ 
+ 
+-BOOL CALLBACK AboutDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM /* lParam */)
++intptr_t CALLBACK AboutDialog::run_dlgProc(UINT Message, WPARAM wParam, LPARAM /* lParam */)
+ {
+ 	switch (Message) 
+ 	{
+diff --git a/AboutDlg.h b/AboutDlg.h
+index 5c7f356..08eb0be 100644
+--- a/AboutDlg.h
++++ b/AboutDlg.h
+@@ -14,7 +14,7 @@ public:
+ 	};
+ 
+ 	void doDialog();
+-	BOOL CALLBACK AboutDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam);
++	intptr_t CALLBACK run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam) override;
+ 
+ private:	
+ 	NppData _nppData;
+diff --git a/ZenCoding-Python.cpp b/ZenCoding-Python.cpp
+index 2ba47df..d09e7e7 100644
+--- a/ZenCoding-Python.cpp
++++ b/ZenCoding-Python.cpp
+@@ -12,10 +12,6 @@
+ 
+ #define CHECK_INITIALISED()  if (!g_initialised){ initialise(); }
+ 
+-struct SCNotification
+-{
+-	NMHDR nmhdr;
+-};
+ 
+ 
+ /* Info for Notepad++ */
+@@ -69,8 +65,18 @@ void initialise()
+ 	TCHAR configPath[MAX_PATH];
+ 	::SendMessage(nppData._nppHandle, NPPM_GETPLUGINSCONFIGDIR, MAX_PATH, reinterpret_cast<LPARAM>(configPath));
+ 	
+-	tstring my_zen_settings(configPath);
+-	my_zen_settings.append(_T("\\ZenCodingPython\\zencoding\\my_zen_settings.py"));
++	// Notepad++ RT: the scripts (Python 3) come with the plugin, in <plugin folder>\ZenCodingPython (Plugins Admin
++	// installs only the plugin folder); the user's my_zen_settings.py stays in <plugins config>\ZenCodingPython
++	TCHAR pluginPath[MAX_PATH];
++	::GetModuleFileName(reinterpret_cast<HMODULE>(g_hModule), pluginPath, MAX_PATH);
++	::PathRemoveFileSpec(pluginPath);
++	tstring userDir(configPath);
++	userDir.append(_T("\\ZenCodingPython"));
++	::CreateDirectory(configPath, NULL);
++	::CreateDirectory(userDir.c_str(), NULL);
++
++	tstring my_zen_settings(userDir);
++	my_zen_settings.append(_T("\\my_zen_settings.py"));
+ 
+ 		
+ 	if (!::PathFileExists(my_zen_settings.c_str()))
+@@ -89,9 +95,11 @@ void initialise()
+ 
+ 	}
+ 
+-	tstring zen_module(_T("sys.path.append(r'"));
+-	zen_module.append(configPath);
+-	zen_module.append(_T("\\ZenCodingPython')\nimport npp_zen_coding\n"));
++	tstring zen_module(_T("import sys\nsys.path.insert(0, r'"));
++	zen_module.append(pluginPath);
++	zen_module.append(_T("\\ZenCodingPython')\nsys.path.insert(1, r'"));
++	zen_module.append(userDir);
++	zen_module.append(_T("')\nimport npp_zen_coding\n"));
+ 
+ 	runString(zen_module.c_str());
+ 
+@@ -466,7 +474,7 @@ extern "C" __declspec(dllexport) void beNotified(SCNotification *notifyCode)
+ 						setProfile(_T("xml"), g_fiProfileXml);
+ 						break;
+ 
+-					case L_TXT:
++					case L_TEXT:
+ 						setProfile(_T("plain"), g_fiProfilePlain);
+ 						break;
+ 
+diff --git a/ZenCodingPython/npp_zen_coding.py b/ZenCodingPython/npp_zen_coding.py
+index 4c1ece4..77ac8fe 100644
+--- a/ZenCodingPython/npp_zen_coding.py
++++ b/ZenCodingPython/npp_zen_coding.py
+@@ -8,6 +8,12 @@ import zencoding.zen_editor
+ 
+ _npp_editor = zencoding.zen_editor.ZenEditor()
+ 
++
++def _run_action(name, editor, *args):
++	# Notepad++ RT: a fresh text snapshot for every action
++	editor.reset()
++	return zencoding.run_action(name, editor, *args)
++
+ _profile = 'xhtml'
+ _full_list = {}
+ 
+@@ -17,7 +23,7 @@ _initialAutoCompleteLength = 0
+ 
+ def expand_abbreviation(isTab):
+ 	global _profile
+-	result = zencoding.run_action('expand_abbreviation', _npp_editor, None, _profile)
++	result = _run_action('expand_abbreviation', _npp_editor, None, _profile)
+ 	if isTab and result == False:
+ 		Npp.editor.tab()
+ 
+@@ -25,60 +31,60 @@ def wrap_with_abbreviation():
+ 	global _profile
+ 	abbr = Npp.notepad.prompt("Wrap with abbreviation:", "Zen Coding - Python")
+ 	if abbr is not None:
+-		zencoding.run_action('wrap_with_abbreviation', _npp_editor, abbr, None, _profile)
++		_run_action('wrap_with_abbreviation', _npp_editor, abbr, None, _profile)
+ 
+ def next_edit_point():
+-	zencoding.run_action('next_edit_point', _npp_editor)
++	_run_action('next_edit_point', _npp_editor)
+ 
+ 
+ def prev_edit_point():
+-	zencoding.run_action('prev_edit_point', _npp_editor)
++	_run_action('prev_edit_point', _npp_editor)
+ 
+ def select_next_item():
+-	zencoding.run_action('select_next_item', _npp_editor)
++	_run_action('select_next_item', _npp_editor)
+ 
+ def select_previous_item():
+-	zencoding.run_action('select_previous_item', _npp_editor)
++	_run_action('select_previous_item', _npp_editor)
+ 	
+ 
+ def match_pair_inward():
+-	zencoding.run_action('match_pair_inward', _npp_editor)
++	_run_action('match_pair_inward', _npp_editor)
+ 
+ 
+ def match_pair_outward():
+-	zencoding.run_action('match_pair_outward', _npp_editor)
++	_run_action('match_pair_outward', _npp_editor)
+ 
+ 
+ def go_to_matching_pair():
+-	zencoding.run_action('go_to_matching_pair', _npp_editor)
++	_run_action('go_to_matching_pair', _npp_editor)
+ 
+ def merge_lines():
+-	zencoding.run_action('merge_lines', _npp_editor)
++	_run_action('merge_lines', _npp_editor)
+ 	
+ 
+ def toggle_comment():
+-	zencoding.run_action('toggle_comment', _npp_editor)
++	_run_action('toggle_comment', _npp_editor)
+ 
+ 
+ def split_join_tag():
+-	zencoding.run_action('split_join_tag', _npp_editor)
++	_run_action('split_join_tag', _npp_editor)
+ 
+ 
+ def remove_tag():
+-	zencoding.run_action('remove_tag', _npp_editor)
++	_run_action('remove_tag', _npp_editor)
+ 
+ 
+ def reflect_css_value():
+-	zencoding.run_action('reflect_css_value', _npp_editor)
++	_run_action('reflect_css_value', _npp_editor)
+ 
+ def evaluate_math_expression():
+-	zencoding.run_action('evaluate_math_expression', _npp_editor)
++	_run_action('evaluate_math_expression', _npp_editor)
+ 
+ def increment_number(step):
+-	zencoding.run_action('increment_number', _npp_editor, step)
++	_run_action('increment_number', _npp_editor, step)
+ 	
+ def update_image_size():
+-	zencoding.run_action('update_image_size', _npp_editor)
++	_run_action('update_image_size', _npp_editor)
+ 
+ def add_entry(type):
+ 	text = Npp.editor.getSelText()
+@@ -135,8 +141,9 @@ def _get_autocomplete_list_for_lang(lang):
+ 		if type(user_vocab[lang]['extends']).__name__ == 'str':
+ 			user_vocab[lang]['extends'] = user_vocab[lang]['extends'].split(',')
+ 			
++		sys_extends = system_vocab.get(lang, {}).get('extends') or []
+ 		for extendslang in user_vocab[lang]['extends']:
+-			if system_vocab[lang]['extends'] and extendslang not in system_vocab[lang]['extends'].split(','):
++			if extendslang not in sys_extends:
+ 				lang_list.extend(_get_autocomplete_list_for_lang(extendslang))
+ 	
+ 	return lang_list
+@@ -159,7 +166,8 @@ def _create_autocomplete_list():
+ 
+ 
+ def _get_user_file():
+-	return os.path.dirname(os.path.abspath( __file__ )) + '\\user_settings.pickle'
++	# Notepad++ RT: the user's entries go to the plugins config folder, not next to the scripts
++	return os.path.join(Npp.notepad.getPluginConfigDir(), 'ZenCodingPython', 'user_settings.pickle')
+ 	
+ 
+ def load_user_settings():
+@@ -178,6 +186,7 @@ def load_user_settings():
+ 	
+ def save_user_settings():
+ 	user_vocab = zencoding.resources.get_vocabulary('user')
++	os.makedirs(os.path.dirname(_get_user_file()), exist_ok=True)
+ 	f = open(_get_user_file(), 'wb')
+ 	pickle.dump(user_vocab, f)
+ 	f.close()
+@@ -192,7 +201,10 @@ def _get_autocomplete_leader():
+ 	lineStart = Npp.editor.positionFromLine(Npp.editor.lineFromPosition(pos))
+ 	begin = ''
+ 	for pos in range(pos - 1, lineStart - 1, -1):
+-		c = chr(Npp.editor.getCharAt(pos))
++		ch = Npp.editor.getCharAt(pos)
++		if ch < 0 or ch > 127:   # Notepad++ RT: a byte of a non-ASCII character (getCharAt is signed)
++			break
++		c = chr(ch)
+ 		if c in 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ:_-':
+ 			begin = c + begin
+ 		else:
+@@ -240,7 +252,7 @@ def set_profile(profile):
+ 	_profile = profile
+ 	
+ def reflect_css_value():
+-	zencoding.run_action('reflect_css_value', _npp_editor)
++	_run_action('reflect_css_value', _npp_editor)
+ 	
+ 
+ load_user_settings()
+diff --git a/ZenCodingPython/zencoding/__init__.py b/ZenCodingPython/zencoding/__init__.py
+index b394c6b..edffcc0 100644
+--- a/ZenCodingPython/zencoding/__init__.py
++++ b/ZenCodingPython/zencoding/__init__.py
+@@ -1,7 +1,6 @@
+-import utils
++from zencoding import utils
+ import re
+ import os
+-import imp
+ 
+ __actions = {}
+ __filters = {}
+@@ -26,7 +25,7 @@ def action(name=None, action_func=None):
+ 		__actions[name] = action_func
+ 		return action_func
+ 	else:
+-		raise "Unsupported arguments to Zen Action: (%r, %r)", (name, action_func)
++		raise TypeError("Unsupported arguments to Zen Action: (%r, %r)" % (name, action_func))
+ 
+ def action_function(func):
+ 	__actions[getattr(func, "_decorated_function", func).__name__] = func
+@@ -51,7 +50,7 @@ def filter(name=None, filter_func=None):
+ 		__filters[name] = filter_func
+ 		return filter_func
+ 	else:
+-		raise "Unsupported arguments to Zen Filter: (%r, %r)", (name, filter_func)
++		raise TypeError("Unsupported arguments to Zen Filter: (%r, %r)" % (name, filter_func))
+ 
+ def filter_function(func):
+ 	__filters[getattr(func, "_decorated_function", func).__name__] = func
+@@ -88,7 +87,7 @@ def run_filters(tree, profile, filter_list):
+ 	
+ 	profile = utils.process_profile(profile)
+ 		
+-	if isinstance(filter_list, basestring):
++	if isinstance(filter_list, str):
+ 		filter_list = re.split(r'[\|,]', filter_list)
+ 		
+ 	for name in filter_list:
+diff --git a/ZenCodingPython/zencoding/actions/__init__.py b/ZenCodingPython/zencoding/actions/__init__.py
+index a702306..09bdb2e 100644
+--- a/ZenCodingPython/zencoding/actions/__init__.py
++++ b/ZenCodingPython/zencoding/actions/__init__.py
+@@ -7,7 +7,7 @@ __sub_modules = []
+ 
+ for file in os.listdir(os.path.dirname(__file__)):
+ 	name, ext = os.path.splitext(file)
+-	if ext.lower() == '.py':
++	if ext.lower() == '.py' and name != '__init__':
+ 		__sub_modules.append(name)
+ 		
+ __import__(__name__, globals(), locals(), __sub_modules)
+diff --git a/ZenCodingPython/zencoding/actions/basic.py b/ZenCodingPython/zencoding/actions/basic.py
+index 2df28a0..5820272 100644
+--- a/ZenCodingPython/zencoding/actions/basic.py
++++ b/ZenCodingPython/zencoding/actions/basic.py
+@@ -748,7 +748,7 @@ def encode_to_base64(editor, img_path, pos):
+ 	if real_img_path is None:
+ 		raise zencoding.utils.ZenError("Can't find '%s' file" % img_path)
+ 	
+-	b64 = base64.b64encode(zen_file.read(real_img_path))
++	b64 = base64.b64encode(zen_file.read(real_img_path) or b'').decode('ascii')
+ 	if not b64:
+ 		raise zencoding.utils.ZenError("Can't encode file content to base64")
+ 	
+diff --git a/ZenCodingPython/zencoding/actions/token.py b/ZenCodingPython/zencoding/actions/token.py
+index ddfac63..14fa6f7 100644
+--- a/ZenCodingPython/zencoding/actions/token.py
++++ b/ZenCodingPython/zencoding/actions/token.py
+@@ -296,7 +296,7 @@ def learn_css_style(tokens, pos):
+ 	tokens = tokens.original
+ 	
+ 	# learn prefix
+-	for i in xrange(pos - 1, -1, -1):
++	for i in range(pos - 1, -1, -1):
+ 		if tokens[i]['type'] == 'white':
+ 			prefix = tokens[i]['content'] + prefix
+ 		elif tokens[i]['type'] == 'line':
+diff --git a/ZenCodingPython/zencoding/actions/traverse.py b/ZenCodingPython/zencoding/actions/traverse.py
+index fa31706..ba7fad9 100644
+--- a/ZenCodingPython/zencoding/actions/traverse.py
++++ b/ZenCodingPython/zencoding/actions/traverse.py
+@@ -11,7 +11,7 @@ import re
+ import zencoding
+ import zencoding.parser.utils as parser_utils
+ 
+-start_tag = re.compile('^<([\w\:\-]+)((?:\s+[\w\-:]+(?:\s*=\s*(?:(?:"[^"]*")|(?:\'[^\']*\')|[^>\s]+))?)*)\s*(\/?)>')
++start_tag = re.compile(r'^<([\w\:\-]+)((?:\s+[\w\-:]+(?:\s*=\s*(?:(?:"[^"]*")|(?:\'[^\']*\')|[^>\s]+))?)*)\s*(\/?)>')
+ known_xml_types = ['xml-tagname','xml-attname', 'xml-attribute']
+ known_css_types = ['selector', 'identifier', 'value']
+ 
+diff --git a/ZenCodingPython/zencoding/filters/__init__.py b/ZenCodingPython/zencoding/filters/__init__.py
+index f9f78c3..576984d 100644
+--- a/ZenCodingPython/zencoding/filters/__init__.py
++++ b/ZenCodingPython/zencoding/filters/__init__.py
+@@ -9,7 +9,7 @@ __sub_modules = []
+ 
+ for file in os.listdir(os.path.dirname(__file__)):
+ 	name, ext = os.path.splitext(file)
+-	if ext.lower() == '.py':
++	if ext.lower() == '.py' and name != '__init__':
+ 		__sub_modules.append(name)
+ 		
+ __import__(__name__, globals(), locals(), __sub_modules)
+diff --git a/ZenCodingPython/zencoding/parser/abbreviation.py b/ZenCodingPython/zencoding/parser/abbreviation.py
+index ee1d5c8..ff98a05 100644
+--- a/ZenCodingPython/zencoding/parser/abbreviation.py
++++ b/ZenCodingPython/zencoding/parser/abbreviation.py
+@@ -264,7 +264,7 @@ def parse(abbr):
+ 				if i < il - 1 and char_at(abbr, i + 1) == '*':
+ 					# group multiplication
+ 					group_mul = ''
+-					for j in xrange(i + 2, il):
++					for j in range(i + 2, il):
+ 						n_ch = abbr[j]
+ 						if n_ch.isdigit():
+ 							group_mul += n_ch
+diff --git a/ZenCodingPython/zencoding/parser/xml.py b/ZenCodingPython/zencoding/parser/xml.py
+index 403b128..d0b8ab5 100644
+--- a/ZenCodingPython/zencoding/parser/xml.py
++++ b/ZenCodingPython/zencoding/parser/xml.py
+@@ -28,7 +28,7 @@ class Tokenizer(object):
+ 		self.source = source
+ 
+ 	def take(self, type):
+-		if isinstance(type, basestring):
++		if isinstance(type, str):
+ 			type = {
+ 				'style' : type,
+ 				'type' : type
+@@ -107,7 +107,7 @@ class StringStream(object):
+ 		"Accumulator for strings that have been iterated over but not get()-ed yet."
+ 
+ 		# ZC fix: if we've passed a string, wrap it with traverseDOM-like interface
+-		if isinstance(source, basestring):
++		if isinstance(source, str):
+ 			self.source = TraverseDOM(source)
+ 
+ 	def ensure_chars(self):
+@@ -137,7 +137,7 @@ class StringStream(object):
+ 		"""
+ 		if not self.ensure_chars():
+ 			if len(self.accum) > 0:
+-				raise "End of stringstream reached without emptying buffer ('" + self.accum + "')."
++				raise ValueError("End of stringstream reached without emptying buffer ('" + self.accum + "').")
+ 			else:
+ 				raise StopIteration
+ 
+@@ -349,7 +349,7 @@ def tokenize_xml(source, start_state=None):
+ 
+ def parse(source):
+ 	"Parse HTML source"
+-	if isinstance(source, basestring):
++	if isinstance(source, str):
+ 		source = StringStream(source)
+ 	
+ 	tokens = tokenize_xml(source)
+diff --git a/ZenCodingPython/zencoding/resources.py b/ZenCodingPython/zencoding/resources.py
+index ad60c69..66d1308 100644
+--- a/ZenCodingPython/zencoding/resources.py
++++ b/ZenCodingPython/zencoding/resources.py
+@@ -7,7 +7,7 @@
+ import re
+ import types
+ from zencoding.zen_settings import zen_settings
+-import imp
++import importlib.util
+ import os.path
+ 
+ TYPE_ABBREVIATION = 'zen-tag'
+@@ -32,7 +32,7 @@ def is_parsed(obj):
+ 	Check if specified resource is parsed by Zen Coding
+ 	@return: bool
+ 	"""
+-	return obj and not isinstance(obj, types.StringTypes)
++	return obj and not isinstance(obj, str)
+ 
+ def get_vocabulary(name):
+ 	"""
+@@ -62,7 +62,7 @@ def has_deep_key(obj, key):
+ 	for v in key:
+ 		if hasattr(last_obj, v):
+ 			last_obj = getattr(last_obj, v)
+-		elif last_obj.has_key(v):
++		elif v in last_obj:
+ 			last_obj = last_obj[v]
+ 		else:
+ 			return False
+@@ -346,17 +346,15 @@ set_vocabulary(zen_settings, VOC_SYSTEM)
+ user_settings = None
+ 
+ # try to load settings from user's home folder
+-fp = None
+-
+ try:
+-	fp, pathname, description = imp.find_module('my_zen_settings', [os.path.expanduser('~')])
+-	module = imp.load_module('my_zen_settings', fp, pathname, description)
+-	user_settings = module.my_zen_settings
++	_home_settings = os.path.join(os.path.expanduser('~'), 'my_zen_settings.py')
++	if os.path.isfile(_home_settings):
++		_spec = importlib.util.spec_from_file_location('my_zen_settings', _home_settings)
++		module = importlib.util.module_from_spec(_spec)
++		_spec.loader.exec_module(module)
++		user_settings = module.my_zen_settings
+ except:
+ 	pass
+-finally:
+-	# Since we may exit via an exception, close fp explicitly.
+-	if fp: fp.close()
+ 
+ if not user_settings:
+ 	# try to load local module
+diff --git a/ZenCodingPython/zencoding/utils.py b/ZenCodingPython/zencoding/utils.py
+index 5961079..4dc9c65 100644
+--- a/ZenCodingPython/zencoding/utils.py
++++ b/ZenCodingPython/zencoding/utils.py
+@@ -139,7 +139,7 @@ def pad_string(text, pad):
+ 	"""
+ 	pad_str = ''
+ 	result = ''
+-	if isinstance(pad, basestring):
++	if isinstance(pad, str):
+ 		pad_str = pad
+ 	else:
+ 		pad_str = get_indentation() * pad
+@@ -287,7 +287,7 @@ def rollout_tree(tree, parent=None):
+ 		else:
+ 			tag_content = child.get_paste_content()
+ 		
+-		for j in xrange(how_many):
++		for j in range(how_many):
+ 			tag = ZenNode(child)
+ 			parent.add_child(tag)
+ 			tag.counter = j + 1
+@@ -296,7 +296,7 @@ def rollout_tree(tree, parent=None):
+ 				rollout_tree(child, tag)
+ 				
+ 			if tag_content:
+-				text = isinstance(tag_content, basestring) and tag_content or tag_content[j] or ''
++				text = isinstance(tag_content, str) and tag_content or tag_content[j] or ''
+ 				tag.paste_content(text.strip())
+ 					
+ 	return parent
+@@ -366,7 +366,7 @@ def preprocess_parsed_tree(tree, syntax):
+ def replace_unescaped_symbol(text, symbol, replace):
+ 	"""
+ 	Replaces unescaped symbols in <code>text</code>. For example, the '$' symbol
+-	will be replaced in 'item$count', but not in 'item\$count'.
++	will be replaced in 'item$count', but not in 'item\\$count'.
+ 	@param text: Original string
+ 	@type text: str
+ 	@param symbol: Symbol to replace
+@@ -415,7 +415,7 @@ def process_profile(profile):
+ 	Processes profile argument, returning, if possible, profile object
+ 	"""
+ 	_profile = profile
+-	if isinstance(profile, basestring) and profile in profiles:
++	if isinstance(profile, str) and profile in profiles:
+ 		_profile = profiles[profile]
+ 	
+ 	if not _profile:
+@@ -574,7 +574,7 @@ def apply_filters(tree, syntax, profile, additional_filters=None):
+ 	if additional_filters:
+ 		if additional_filters:
+ 			_filters += '|'
+-			if isinstance(additional_filters, basestring):
++			if isinstance(additional_filters, str):
+ 				_filters += additional_filters
+ 			else:
+ 				_filters += '|'.join(additional_filters)
+@@ -717,19 +717,22 @@ def get_image_size(stream):
+ 	@type stream: str
+ 	@return: dict with <code>width</code> and <code>height</code> properties
+ 	""" 
+-	png_magic_num = "\211PNG\r\n\032\n"
+-	jpg_magic_num = "\377\330"
+-	gif_magic_num = "GIF8"
++	png_magic_num = b"\211PNG\r\n\032\n"
++	jpg_magic_num = b"\377\330"
++	gif_magic_num = b"GIF8"
+ 	pos = [0]
++	if not stream:
++		return {'width': -1, 'height': -1}
+ 	
+ 	def next_byte():
+-		char = char_at(stream, pos[0])
++		# bytes: an index gives an int
++		b = stream[pos[0]] if pos[0] < len(stream) else 0
+ 		pos[0] += 1
+-		return ord(char)
++		return b
+ 
+ 	if stream.startswith(png_magic_num):
+ 		# PNG. Easy peasy.
+-		pos[0] = stream.find('IHDR') + 4
++		pos[0] = stream.find(b'IHDR') + 4
+ 	
+ 		return {
+ 			'width':  (next_byte() << 24) | (next_byte() << 16) | (next_byte() <<  8) | next_byte(),
+@@ -745,7 +748,7 @@ def get_image_size(stream):
+ 		}
+ 	
+ 	elif stream.startswith(jpg_magic_num):
+-		hex_list = ["%02X" % ord(ch) for ch in stream]
++		hex_list = ["%02X" % ch for ch in stream]
+ 		
+ 		for k in range(len(hex_list) - 1):
+ 			if hex_list[k] == 'FF' and (hex_list[k + 1] == 'C0' or hex_list[k + 1] == 'C2'):
+diff --git a/ZenCodingPython/zencoding/zen_editor.py b/ZenCodingPython/zencoding/zen_editor.py
+index 52581b0..3443212 100644
+--- a/ZenCodingPython/zencoding/zen_editor.py
++++ b/ZenCodingPython/zencoding/zen_editor.py
+@@ -19,72 +19,53 @@ zen_editor.get_selection_range();
+ 
+ import Npp
+ import re
+-import sys
+ import zencoding
+ import zencoding.utils
+ 
+-class ScintillaStr():
+-	"""Class to emulate a string efficiently 
+-	in Scintilla.  Zen Coding uses get_content() a lot,
+-	when actually it only needs a small section of the 
+-	content, so we emulate the slicing in this class.
+-	If a real string is requested, we return getText()
+-	In PythonScript 0.9.2.0 onwards, this could be 
+-	getCharacterPointer()
+-	"""
+-	
+-	def __init__(self):
+-		self._editor = Npp.editor
+-		
+-	def __str__(self):
+-		return self._editor.getText()
+-
+-	def __repr__(self):
+-		return self._editor.getText()
+-		
+-	def __getitem__(self, i):
+-		if i.__class__.__name__ == 'slice':
+-			stop = i.stop
+-			if stop == sys.maxint:
+-				stop = -1
+-			return self._editor.getTextRange(i.start, stop)
+-		else:
+-			ch = self._editor.getCharAt(i)
+-			return ch >= 0 and chr(ch) or chr(ch + 256)
+-		
+-	def __setitem__(self, i, c):
+-		if i.__class__.__name__ == 'slice':
+-			start, stop = (i.start, i.stop)
+-		else:
+-			start, stop = i, i
+-		if stop > self._editor.getLength():
+-			stop = self._editor.getLength()
+-		
+-		self._editor.setTarget(start, stop)
+-		self._editor.replaceTarget(c)
+-		
+-		
+-	def __len__(self):
+-		return self._editor.getLength()
+-	
+-	def find(self, search, start=0):
+-		found = self._editor.findText(0, start, self._editor.getLength(), search)
+-		if found:
+-			return found[0]
+-		else:
+-			return -1
+-			
++
+ class ZenEditor():
++	"""
++	Notepad++ RT: Zen Coding works with character indexes of a str (like the JavaScript original). PythonScript 3
++	gives str, but Scintilla positions count bytes (UTF-8). So the editor keeps one snapshot of the text per
++	action (reset() before an action and after every change) and converts positions at the edge.
++	"""
+ 	def __init__(self):
+-
+ 		self._editor = Npp.editor
+ 		self._notepad = Npp.notepad
+ 		self.padding_re = re.compile(r"^(\s+)")
+ 		self.syntax_map = { Npp.LANGTYPE.HTML : 'html',
+-		                    Npp.LANGTYPE.CSS  : 'css',
+-					        Npp.LANGTYPE.XML  : 'xml'
+-					      }
+-					   
++							Npp.LANGTYPE.CSS  : 'css',
++							Npp.LANGTYPE.XML  : 'xml'
++						  }
++		self.reset()
++
++	def reset(self):
++		"""Forget the text snapshot: before every action and after every change of the text"""
++		self._text = None
++		self._bytes = None
++		self._utf8 = True
++
++	def _snap(self):
++		if self._text is None:
++			self._text = self._editor.getText()
++			self._utf8 = self._editor.getCodePage() == 65001
++			self._bytes = self._text.encode('utf-8') if self._utf8 else None
++		return self._text
++
++	def _c(self, pos):
++		"""Scintilla position (bytes) -> character index"""
++		self._snap()
++		if not self._utf8:
++			return pos
++		return len(self._bytes[:pos].decode('utf-8', 'ignore'))
++
++	def _b(self, index):
++		"""character index -> Scintilla position (bytes)"""
++		text = self._snap()
++		if not self._utf8:
++			return index
++		return len(text[:max(index, 0)].encode('utf-8'))
++
+ 	def set_context(self, context):
+ 		"""
+ 		Setup underlying editor context. You should call this method
+@@ -93,71 +74,54 @@ class ZenEditor():
+ 		"""
+ 		self._context = context
+ 
+-
+ 	def get_selection_range(self):
+ 		"""
+ 		Returns character indexes of selected text
+ 		@return: list of start and end indexes
+-		@example
+-		start, end = zen_editor.get_selection_range();
+-		print('%s, %s' % (start, end))
+ 		"""
+-		return self._editor.getSelectionStart(), self._editor.getSelectionEnd()
+-
++		return self._c(self._editor.getSelectionStart()), self._c(self._editor.getSelectionEnd())
+ 
+ 	def create_selection(self, start, end=None):
+ 		"""
+ 		Creates selection from <code>start</code> to <code>end</code> character
+ 		indexes. If <code>end</code> is ommited, this method should place caret
+ 		and <code>start</code> index
+-		@type start: int
+-		@type end: int
+-		@example
+-		zen_editor.create_selection(10, 40)
+-		# move caret to 15th character
+-		zen_editor.create_selection(15)
+ 		"""
+ 		if end is None:
+-		    end = start
+-		self._editor.setSelection(start, end)
++			end = start
++		self._editor.setSelection(self._b(start), self._b(end))
+ 
+ 	def get_current_line_range(self):
+ 		"""
+-		Returns current line's start and end indexes
+-		@return: list of start and end indexes
+-		@example
+-		start, end = zen_editor.get_current_line_range();
+-		print('%s, %s' % (start, end))
++		Returns current line's start and end indexes (character indexes; the 2011 version returned
++		line numbers)
+ 		"""
+-		start = self._editor.lineFromPosition(self._editor.getSelectionStart())
+-		end = self._editor.lineFromPosition(self._editor.getSelectionEnd())
+-		return start,end
++		line = self._editor.lineFromPosition(self._editor.getCurrentPos())
++		return (self._c(self._editor.positionFromLine(line)),
++				self._c(self._editor.getLineEndPosition(line)))
+ 
+ 	def get_line_from_position(self, index):
+ 		"""
+-		Returns the line contents from the file offset 
++		Returns the line contents from the file offset
+ 		provided by index
+-		@return: string of the line
+-		@example
+-		linecontent = zen_editor.get_line_from_position(32)
+-		print(linecontent)
+ 		"""
+-		return self._editor.getLine(self._editor.lineFromPosition(index))
+-		
++		return self._editor.getLine(self._editor.lineFromPosition(self._b(index)))
++
+ 	def char_at(self, index):
+-		ch = self._editor.getCharAt(index)
+-		return ch >= 0 and chr(ch) or chr(ch + 256)
+-		
++		# outside the text: chr(0) like Scintilla's getCharAt gave (not '', which is "in" every string)
++		text = self._snap()
++		return text[index] if 0 <= index < len(text) else '\x00'
++
+ 	def get_caret_pos(self):
+ 		""" Returns current caret position """
+-		return self._editor.getCurrentPos()
++		return self._c(self._editor.getCurrentPos())
+ 
+ 	def set_caret_pos(self, pos):
+ 		"""
+ 		Set new caret position
+ 		@type pos: int
+ 		"""
+-		self._editor.gotoPos(pos)
++		self._editor.gotoPos(self._b(pos))
+ 
+ 	def get_current_line(self):
+ 		"""
+@@ -174,120 +138,106 @@ class ZenEditor():
+ 		this position. If you skip <code>start</code> and <code>end</code>
+ 		arguments, the whole target's content will be replaced with
+ 		<code>value</code>.
+-
+-		If you pass <code>start</code> argument only,
+-		the <code>value</code> will be placed at <code>start</code> string
+-		index of current content.
+-
+-		If you pass <code>start</code> and <code>end</code> arguments,
+-		the corresponding substring of current target's content will be
+-		replaced with <code>value</code>
+-		@param value: Content you want to paste
+-		@type value: str
+-		@param start: Start index of editor's content
+-		@type start: int
+-		@param end: End index of editor's content
+-		@type end: int
+ 		"""
+-		
+ 		caret_placeholder = zencoding.utils.get_caret_placeholder()
+-		realStart = start
+-		caret_pos = -1
+-		if realStart is None:
+-			realStart = 0
+-		
++		real_start = 0 if start is None else start
++
++		# tabstops of two actions (the 2011 version pasted them as text): increment_number gives
++		# '${0:<number>}' (the number gets selected), encode_to_base64 gives '$0<data>' (caret before the data)
++		select_len = None
++		m = re.match(r'^\$\{0:([^}]*)\}$', value)
++		if m:
++			value = m.group(1)
++			select_len = len(value)
++		elif value.startswith('$0'):
++			value = caret_placeholder + value[2:]
++
+ 		line_padding = self.padding_re.search(self._editor.getCurLine())
+-		if line_padding  and not no_indent:
++		if line_padding and not no_indent:
+ 			line_padding = line_padding.group(1)
+ 			value = zencoding.utils.pad_string(value, line_padding)
+-		
+-		
++
+ 		new_pos = value.find(caret_placeholder)
+ 		if new_pos != -1:
+-			caret_pos = realStart + new_pos
++			caret_pos = real_start + new_pos
+ 			value = value.replace(caret_placeholder, '')
+ 		else:
+-			caret_pos = realStart + len(value)
+-			
++			caret_pos = real_start + len(value)
+ 
+-			
+ 		if start is None:
+-		    self._editor.setText(value)
++			self._editor.setText(value)
+ 		else:
+-		    if end is None:
+-		        self._editor.insertText(start, value)
+-		    else:
+-		        self._editor.setTarget(start, end)
+-		        self._editor.replaceTarget(value)
+-
+-		if caret_pos != -1:
+-			self._editor.gotoPos(caret_pos)
+-		
+-	
++			b_start = self._b(start)
++			if end is None:
++				self._editor.insertText(b_start, value)
++			else:
++				self._editor.setTarget(b_start, self._b(end))
++				self._editor.replaceTarget(value)
++
++		self.reset()   # the text changed: the caret index is converted on the new text
++		if select_len is not None:
++			self.create_selection(real_start, real_start + select_len)
++		elif caret_pos != -1:
++			self._editor.gotoPos(self._b(caret_pos))
+ 
+ 	def get_content(self):
+ 		"""
+ 		Returns editor's content
+ 		@return: str
+ 		"""
+-		return ScintillaStr()
++		return self._snap()
+ 
+ 	def get_syntax(self):
+ 		"""
+ 		Returns current editor's syntax mode
+ 		@return: str
+ 		"""
+-		
+ 		syntax = self.syntax_map.get(self._notepad.getLangType(), 'html')
+-		
++
+ 		# Same language used for XML/XSL/XSD
+ 		if syntax == 'xml':
+ 			if self._notepad.getCurrentFilename()[-4:].lower() == '.xsl':
+ 				syntax = 'xsl'
+ 			elif self._notepad.getCurrentFilename()[-4:].lower() == '.xsd':
+ 				syntax = 'xsd'
+-				
++
+ 		return syntax
+-		
++
+ 	def get_profile_name(self):
+ 		"""
+ 		Returns current output profile name (@see zen_coding#setup_profile)
+ 		@return {String}
+ 		"""
+ 		return 'xhtml'
+-   
++
+ 	def prompt(self, title):
+ 		"""
+ 		Ask user to enter something
+ 		@param title: Dialog title
+ 		@type title: str
+ 		@return: Entered data
+-		@since: 0.65
+ 		"""
+-		return self._editor.prompt(title, "Zen Coding - Python")
++		return self._notepad.prompt(title, "Zen Coding - Python")
+ 
+-   
+ 	def get_selection(self):
+ 		"""
+ 		Returns current selection
+ 		@return: str
+-		@since: 0.65
+ 		"""
+ 		return self._editor.getSelText()
+-   
++
+ 	def get_file_path(self):
+ 		"""
+ 		Returns current editor's file path
+ 		@return: str
+-		@since: 0.65
+ 		"""
+ 		return self._notepad.getCurrentFilename()
+-	
++
+ 	def add_placeholders(self, text):
+ 		_ix = [1000]
+-		
++
+ 		def get_ix(m):
+ 			_ix[0] += 1
+ 			return '${%s}' % _ix[0]
+-		
++
+ 		return re.sub(zencoding.utils.get_caret_placeholder(), get_ix, text)

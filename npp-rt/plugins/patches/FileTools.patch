@@ -1,0 +1,13 @@
+diff --git a/filetools-1.3.1.7/src/settings.rc b/filetools-1.3.1.7/src/settings.rc
+index 4d28969..c139412 100644
+--- a/filetools-1.3.1.7/src/settings.rc
++++ b/filetools-1.3.1.7/src/settings.rc
+@@ -10,7 +10,7 @@
+ 
+ #include "resource.h"
+ 
+-2 RT_MANIFEST "src\\FileTools.manifest"
++2 RT_MANIFEST "FileTools.manifest"
+ 
+ // ─── version info (Notepad++ plugin list / update checks) ────────────────────
+ 

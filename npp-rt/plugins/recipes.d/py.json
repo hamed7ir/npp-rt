@@ -1,0 +1,102 @@
+{
+ "PythonScript": {
+  "src": "bruderstein__PythonScript-3",
+  "version": "3.0.27.0",
+  "src_tag": "v3.0.27",
+  "src_commit": "a67ca5c80ce89d113aad546f1b865a6136ff9711",
+  "list_note": "pythonscript 3 with python 3.14, not upstream's 2.1 with python 2.7 (there is no python 2.7 for arm32): python 2 scripts need changes",
+  "note": "pythonscript 3.0.27 (upstream's beta) with python 3.14 from kodi rt. there is no python 2.7 for arm32, so python 2 scripts need changes.",
+  "includes": [
+   "../../deps/python314-arm32/include",
+   "../../deps/boost-1.90.0",
+   "NppPlugin/include",
+   "NppPlugin"
+  ],
+  "defines": [
+   "BOOST_ALL_NO_LIB"
+  ],
+  "libs": [
+   "python314.lib",
+   "boost_python314-arm32-mt-s.lib",
+   "Htmlhelp.lib"
+  ],
+  "lflags": [
+   "/LIBPATH:F:/npp-rt/deps/python314-arm32/libs",
+   "/LIBPATH:F:/npp-rt/deps/boost-1.90.0/lib"
+  ],
+  "drop_libs": [
+   "NppPlugin.lib"
+  ],
+  "sources": [
+   "NppPlugin/src/dpiManagerV2.cpp",
+   "NppPlugin/src/NppDarkModeDummy.cpp",
+   "NppPlugin/src/StaticDialog.cpp",
+   "NppPlugin/stdafx.cpp"
+  ],
+  "copy": [
+   [
+    "../../deps/python314-arm32/python314.dll",
+    "python314.dll"
+   ],
+   [
+    "../../deps/pythonscript-lib",
+    "lib"
+   ],
+   [
+    "scripts",
+    "scripts"
+   ]
+  ],
+  "patches": [
+   "PythonScript.patch"
+  ]
+ },
+ "ZenCoding-Python": {
+  "list_note": "the zen coding scripts are ported to python 3 for pythonscript 3. needs the python script plugin",
+  "note": "its python 2 scripts (2011) ported to python 3 for pythonscript 3 (plugins\\python\\zencoding-test: 51 checks). needs pythonscript.",
+  "includes": [
+   "../bruderstein__PythonScript-3/NppPlugin/include",
+   "../bruderstein__PythonScript-3/NppPlugin",
+   "../bruderstein__PythonScript-3/PythonScript/include"
+  ],
+  "drop_libs": [
+   "NppPlugin.lib"
+  ],
+  "sources": [
+   "../bruderstein__PythonScript-3/NppPlugin/src/dpiManagerV2.cpp",
+   "../bruderstein__PythonScript-3/NppPlugin/src/NppDarkModeDummy.cpp",
+   "../bruderstein__PythonScript-3/NppPlugin/src/StaticDialog.cpp",
+   "../bruderstein__PythonScript-3/NppPlugin/stdafx.cpp"
+  ],
+  "copy": [
+   [
+    "ZenCodingPython",
+    "ZenCodingPython"
+   ]
+  ],
+  "patches": [
+   "ZenCoding-Python.patch"
+  ]
+ },
+ "pycalc": {
+  "note": "its own copy of python 3.14 (pycalc314.dll), so it runs next to pythonscript without sharing its interpreter.",
+  "cmake_args": [
+   "-DPython3_INCLUDE_DIR=F:/npp-rt/deps/python314-arm32/include",
+   "-DPython3_LIBRARY=F:/npp-rt/deps/python314-arm32/libs-pycalc314/python314.lib",
+   "-DPython3_ROOT_DIR=F:/npp-rt/deps/python314-arm32"
+  ],
+  "copy": [
+   [
+    "../../deps/python314-arm32/python314.dll",
+    "pycalc314.dll"
+   ],
+   [
+    "../../deps/pythonscript-lib",
+    "Lib"
+   ]
+  ],
+  "patches": [
+   "pycalc.patch"
+  ]
+ }
+}

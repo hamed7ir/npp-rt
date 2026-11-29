@@ -1,0 +1,13 @@
+diff --git a/formatsql-1.3.2.18/src/settings.rc b/formatsql-1.3.2.18/src/settings.rc
+index c933c7f..5187c87 100644
+--- a/formatsql-1.3.2.18/src/settings.rc
++++ b/formatsql-1.3.2.18/src/settings.rc
+@@ -14,7 +14,7 @@
+ 
+ #include "resource.h"
+ 
+-2 RT_MANIFEST "src\\FormatSQL.manifest"
++2 RT_MANIFEST "FormatSQL.manifest"
+ 
+ // ─── version info (required for the Notepad++ plugin list / update checks) ───
+ 

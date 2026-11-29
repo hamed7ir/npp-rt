@@ -1,0 +1,145 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index b2babb1..c902023 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -31,6 +31,11 @@ FetchContent_Declare(
+ 
+ FetchContent_MakeAvailable(cmark-gfm nlohmann_json)
+ 
++# Notepad++ RT: WebView2 does not exist for Windows ARM32; -DNMF_NO_WEBVIEW2=ON builds the plugin without the rendered view
++option(NMF_NO_WEBVIEW2 "Build without WebView2 (stub rendered view)" OFF)
++if(NMF_NO_WEBVIEW2)
++  add_compile_definitions(NMF_NO_WEBVIEW2)
++else()
+ set(WEBVIEW2_VERSION "1.0.4022.49" CACHE STRING "Microsoft.Web.WebView2 NuGet version")
+ set(WEBVIEW2_NUGET_DIR "${CMAKE_BINARY_DIR}/_deps/nuget")
+ set(WEBVIEW2_PACKAGE_DIR "${WEBVIEW2_NUGET_DIR}/Microsoft.Web.WebView2")
+@@ -58,6 +63,7 @@ endif()
+ 
+ add_library(WebView2LoaderStatic STATIC IMPORTED GLOBAL)
+ set_target_properties(WebView2LoaderStatic PROPERTIES IMPORTED_LOCATION "${WEBVIEW2_LOADER_LIB}")
++endif()
+ 
+ add_library(nmf_core
+   src/core/DocumentStats.cpp
+@@ -110,10 +116,13 @@ set_target_properties(NppMarkdownFeatures PROPERTIES
+   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+ )
+ configure_file(src/plugin/PluginVersion.h.in "${CMAKE_BINARY_DIR}/generated/PluginVersion.h" @ONLY)
+-target_include_directories(NppMarkdownFeatures PRIVATE src "${WEBVIEW2_INCLUDE_DIR}" "${CMAKE_BINARY_DIR}/generated")
++target_include_directories(NppMarkdownFeatures PRIVATE src "${CMAKE_BINARY_DIR}/generated")
++if(NOT NMF_NO_WEBVIEW2)
++  target_include_directories(NppMarkdownFeatures PRIVATE "${WEBVIEW2_INCLUDE_DIR}")
++  target_link_libraries(NppMarkdownFeatures PRIVATE WebView2LoaderStatic)
++endif()
+ target_link_libraries(NppMarkdownFeatures PRIVATE
+   nmf_core
+-  WebView2LoaderStatic
+   ole32
+   shell32
+   shlwapi
+diff --git a/src/rendering/WebViewHost.cpp b/src/rendering/WebViewHost.cpp
+index bd2468f..5434c58 100644
+--- a/src/rendering/WebViewHost.cpp
++++ b/src/rendering/WebViewHost.cpp
+@@ -1,3 +1,36 @@
++#ifdef NMF_NO_WEBVIEW2
++// Notepad++ RT: WebView2 does not exist for Windows ARM32 (no Edge/WebView2 runtime), so the rendered Markdown
++// view is unavailable; every other feature of the plugin (formatting, tables, lists, links, outline, export) works.
++#include "rendering/WebViewHost.h"
++
++namespace nmf {
++
++WebViewHost::WebViewHost() = default;
++WebViewHost::~WebViewHost() = default;
++
++bool WebViewHost::ShowHtml(HWND scintillaParent, const std::string&, const std::wstring&, const ScrollTarget&) {
++    if (!webViewErrorShown_) {
++        webViewErrorShown_ = true;
++        ::MessageBoxW(scintillaParent, L"The rendered Markdown view needs WebView2, which is not available on Windows ARM32. "
++                      L"The other Markdown features still work.", L"NppMarkdownFeatures", MB_OK | MB_ICONINFORMATION);
++    }
++    return false;
++}
++ScrollTarget WebViewHost::Hide() { return lastScrollTarget_; }
++ScrollTarget WebViewHost::LastScrollTarget() const { return lastScrollTarget_; }
++void WebViewHost::ScrollToSourceLine(double) {}
++void WebViewHost::PrintRendered() {}
++void WebViewHost::SetPrintPending() {}
++double WebViewHost::ZoomFactor() const { return zoomFactor_; }
++void WebViewHost::SetZoomFactor(double zoom) { zoomFactor_ = zoom; }
++void WebViewHost::Resize() {}
++void WebViewHost::Destroy() {}
++LRESULT CALLBACK WebViewHost::WindowProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam) {
++    return ::DefWindowProcW(hwnd, message, wParam, lParam);
++}
++
++}  // namespace nmf
++#else
+ #include "rendering/WebViewHost.h"
+ 
+ #include "core/Strings.h"
+@@ -456,3 +489,5 @@ LRESULT CALLBACK WebViewHost::WindowProc(HWND hwnd, UINT message, WPARAM wParam,
+ }
+ 
+ }  // namespace nmf
++
++#endif  // NMF_NO_WEBVIEW2
+diff --git a/src/rendering/WebViewHost.h b/src/rendering/WebViewHost.h
+index 8a0676e..bd34e56 100644
+--- a/src/rendering/WebViewHost.h
++++ b/src/rendering/WebViewHost.h
+@@ -5,8 +5,10 @@
+ #include <windows.h>
+ #include <unknwn.h>
+ #include <EventToken.h>
++#ifndef NMF_NO_WEBVIEW2
+ #include <WebView2.h>
+ #include <wrl.h>
++#endif
+ 
+ namespace nmf {
+ 
+@@ -50,9 +52,11 @@ private:
+     bool printPending_{false};
+     bool highlightPending_{false};
+     double zoomFactor_{1.0};
++#ifndef NMF_NO_WEBVIEW2
+     Microsoft::WRL::ComPtr<ICoreWebView2Environment> environment_;
+     Microsoft::WRL::ComPtr<ICoreWebView2Controller> controller_;
+     Microsoft::WRL::ComPtr<ICoreWebView2> webView_;
++#endif
+ };
+ 
+ }  // namespace nmf
+diff --git a/src/ui/OutlinePanel.cpp b/src/ui/OutlinePanel.cpp
+index 4dc4dad..31bb37c 100644
+--- a/src/ui/OutlinePanel.cpp
++++ b/src/ui/OutlinePanel.cpp
+@@ -8,6 +8,17 @@
+ #include <vector>
+ #include <windowsx.h>
+ 
++// Notepad++ RT: Windows 8.1 has no GetDpiForWindow; look it up at run time.
++static UINT RtGetDpiForWindow(HWND w) {
++    typedef UINT(WINAPI* F)(HWND);
++    static F f = reinterpret_cast<F>(::GetProcAddress(::GetModuleHandleW(L"user32.dll"), "GetDpiForWindow"));
++    if (f) return f(w);
++    HDC dc = ::GetDC(w);
++    UINT d = dc ? static_cast<UINT>(::GetDeviceCaps(dc, LOGPIXELSX)) : 96;
++    if (dc) ::ReleaseDC(w, dc);
++    return d;
++}
++
+ namespace nmf {
+ namespace {
+ 
+@@ -182,7 +193,7 @@ void OutlinePanel::Layout() {
+     }
+     RECT rect{};
+     ::GetClientRect(panel_, &rect);
+-    UINT dpi = ::GetDpiForWindow(panel_);
++    UINT dpi = RtGetDpiForWindow(panel_);
+     if (dpi == 0) {
+         dpi = 96;
+     }

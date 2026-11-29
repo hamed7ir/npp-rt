@@ -1,0 +1,13 @@
+diff --git a/HorizontalRuler.cpp b/HorizontalRuler.cpp
+index 44940e2..66c2a4f 100644
+--- a/HorizontalRuler.cpp
++++ b/HorizontalRuler.cpp
+@@ -177,7 +177,7 @@ void HorizontalRuler::Init( HWND npp, HWND scintilla, HWND tab )
+                                   &g_iEdgeModeOrig );
+ 
+     Ini::getInstance()->readDate( TEXT( "ColumnHighlight" ), TEXT( "Column" ),
+-                                  &static_cast<int>(g_iEdgeColOrig) );
++                                  reinterpret_cast<int*>(&g_iEdgeColOrig) );
+ 
+     Ini::getInstance()->readDate( TEXT( "ColumnHighlight" ), TEXT( "Enable" ),
+                                   buf, MAX_PATH );

@@ -1,0 +1,26 @@
+diff --git a/src/worker.cpp b/src/worker.cpp
+index 99e3d39..e5a46db 100644
+--- a/src/worker.cpp
++++ b/src/worker.cpp
+@@ -153,6 +153,7 @@ void Worker::process(const std::stop_token& stop_token) {
+ 
+     if (!Py_IsInitialized()) {
+         Py_Initialize();
++        PyEval_SaveThread();  // Notepad++ RT: every worker takes the GIL with PyGILState_Ensure
+     }
+ 
+     auto gstate = PyGILState_Ensure();
+@@ -230,11 +231,9 @@ repl.runcode(help)
+         captureStdoutStderr("interact()");
+     }
+ 
+-    PyThreadState_Clear(thread_state);
+-    PyThreadState_Delete(thread_state);
++    // Notepad++ RT: deleting the current thread state is a fatal Python error, and the next worker
++    // starts at once on the same interpreter: only give the GIL state back.
+     PyGILState_Release(gstate);
+-
+-    Py_Finalize();
+ }
+ 
+ unique_ptr<chrono::time_point<chrono::steady_clock>> steady_now() {

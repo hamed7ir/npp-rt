@@ -1,0 +1,11 @@
+diff --git a/src/version.h b/src/version.h
+new file mode 100644
+index 0000000..a52c526
+--- /dev/null
++++ b/src/version.h
+@@ -0,0 +1,5 @@
++#pragma once
++#define YP_VERSION_STRING "0.5.0"
++#define YP_VERSION_W L"0.5.0"
++#define YP_ARCH_W L"arm"
++#define YP_VERSION_NUMBERS 0,5,0,0

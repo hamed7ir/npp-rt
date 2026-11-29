@@ -1,0 +1,8 @@
+{
+  "MultiReplace": { "patches": ["MultiReplace.patch"] },
+  "NppExec": { "libs": ["htmlhelp.lib"] },
+  "nppcrypt": { "defines": ["CRYPTOPP_DISABLE_ASM=1", "CRYPTOPP_DISABLE_ARM_NEON=1"] },
+  "NppJavaPlugin": { "cflags": ["/FImemory"] },
+  "rustnpp": { "rust": true, "cargo_update": [["winapi@0.2.6", "0.2.8"], ["libc@0.2.10", "0.2.170"]],
+               "cargo_patch": { "winapi": "F:/npp-rt/deps/winapi-0.2.8-arm" } }
+}

@@ -1,0 +1,33 @@
+diff --git a/AndroidLogger-1.4.3.4/Source/AndroidShell.cpp b/AndroidLogger-1.4.3.4/Source/AndroidShell.cpp
+index 539038b..46f8e54 100644
+--- a/AndroidLogger-1.4.3.4/Source/AndroidShell.cpp
++++ b/AndroidLogger-1.4.3.4/Source/AndroidShell.cpp
+@@ -92,7 +92,7 @@ bool onShellStart(DeviceBase *device) {
+ 
+ void onShellExit(DeviceBase *device) {
+     AndroidShell *self = ((AndroidShell*)device);
+-    appendLogToNpp(std::string("\n---- exit ----"));
++    { std::string exitMsg("\n---- exit ----"); appendLogToNpp(exitMsg); }
+     self->release();
+     ::PostMessage(g_NppData._nppHandle, NPPM_SETMENUITEMCHECK, (WPARAM)g_menuFuncs[0]._cmdID, (LPARAM)false);
+     ::PostMessage(g_NppData._nppHandle, NPPM_SETMENUITEMCHECK, (WPARAM)g_menuFuncs[1]._cmdID, (LPARAM)false);
+diff --git a/AndroidLogger-1.4.3.4/Source/LogLexer.cpp b/AndroidLogger-1.4.3.4/Source/LogLexer.cpp
+index dbb4897..20a12d6 100644
+--- a/AndroidLogger-1.4.3.4/Source/LogLexer.cpp
++++ b/AndroidLogger-1.4.3.4/Source/LogLexer.cpp
+@@ -268,6 +268,7 @@ void LogLexer::getLine(Accessor styler, TCHAR* buffer, int start, int end) {
+ // Scintilla exports
+ //
+ 
++extern "C" {
+ int EXT_LEXER_DECL GetLexerCount() {
+     return 1;
+ }
+@@ -288,4 +289,6 @@ LexerFactoryFunction EXT_LEXER_DECL GetLexerFactory(unsigned int index)
+     return (index == 0) ? LogLexer::LexerFactory : nullptr;
+ }
+ 
++} // extern C
++
+ } // namespace LogLexer
+\ No newline at end of file

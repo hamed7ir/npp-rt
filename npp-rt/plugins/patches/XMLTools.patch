@@ -1,0 +1,134 @@
+diff --git a/InputDlg.cpp b/InputDlg.cpp
+index 477918d..3568ee7 100644
+--- a/InputDlg.cpp
++++ b/InputDlg.cpp
+@@ -37,7 +37,7 @@ void CInputDlg::DoDataExchange(CDataExchange* pDX)
+ 
+ BEGIN_MESSAGE_MAP(CInputDlg, CDialog)
+   //{{AFX_MSG_MAP(CInputDlg)
+-  ON_EN_SETFOCUS(IDC_EDIT_INPUT, OnSetfocusEditInput)
++  ON_EN_SETFOCUS(IDC_EDIT_INPUT, &CInputDlg::OnSetfocusEditInput)
+   //}}AFX_MSG_MAP
+ END_MESSAGE_MAP()
+ 
+diff --git a/Report.cpp b/Report.cpp
+index bcd77b7..6b7386d 100644
+--- a/Report.cpp
++++ b/Report.cpp
+@@ -311,7 +311,7 @@ void Report::strcpy(char* dest, const wchar_t* src) {
+     Report::strcpy(dest, std::wstring(src));
+ }
+ 
+-void Report::strcpy(char* dest, std::wstring& src) {
++void Report::strcpy(char* dest, const std::wstring& src) {
+     //strcpy(params[nbparams], key.c_str());
+     wcstombs(dest, src.c_str(), src.length());
+ }
+@@ -320,7 +320,7 @@ void Report::strcpy(wchar_t* dest, const wchar_t* src) {
+     Report::strcpy(dest, std::wstring(src));
+ }
+ 
+-void Report::strcpy(wchar_t* dest, std::wstring& src) {
++void Report::strcpy(wchar_t* dest, const std::wstring& src) {
+     //strcpy(params[nbparams], key.c_str());
+     wcscpy(dest, src.c_str());
+ }
+diff --git a/Report.h b/Report.h
+index 8fa69eb..64fcff9 100644
+--- a/Report.h
++++ b/Report.h
+@@ -56,9 +56,9 @@ public:
+   static CStringW cstring(const wchar_t* s, ...);
+ 
+   static void strcpy(char* dest, const wchar_t* src);
+-  static void strcpy(char* dest, std::wstring& src);
++  static void strcpy(char* dest, const std::wstring& src);
+   static void strcpy(wchar_t* dest, const wchar_t* src);
+-  static void strcpy(wchar_t* dest, std::wstring& src);
++  static void strcpy(wchar_t* dest, const std::wstring& src);
+ 
+   static std::string to_lowercase(std::string text);
+   static bool ends_with(std::string const& text, std::string const& suffix);
+diff --git a/SelectFileDlg.cpp b/SelectFileDlg.cpp
+index 7712801..26fa2ac 100644
+--- a/SelectFileDlg.cpp
++++ b/SelectFileDlg.cpp
+@@ -46,7 +46,7 @@ void CSelectFileDlg::DoDataExchange(CDataExchange* pDX)
+ 
+ BEGIN_MESSAGE_MAP(CSelectFileDlg, CDialog)
+   //{{AFX_MSG_MAP(CSelectFileDlg)
+-  ON_BN_CLICKED(IDC_BTN_EXPLORE_XSDFILE, OnBtnExploreXSDFile)
++  ON_BN_CLICKED(IDC_BTN_EXPLORE_XSDFILE, &CSelectFileDlg::OnBtnExploreXSDFile)
+   //}}AFX_MSG_MAP
+ END_MESSAGE_MAP()
+ 
+diff --git a/ToolsPrettyPrintFast.cpp b/ToolsPrettyPrintFast.cpp
+index e3c2786..d8685cb 100644
+--- a/ToolsPrettyPrintFast.cpp
++++ b/ToolsPrettyPrintFast.cpp
+@@ -79,7 +79,7 @@ void sciDocPrettyPrintSimpleXml(ScintillaDoc& doc) {
+     }
+ 
+     // Send formatted string to scintilla
+-    std::string& outText = prettyTextStream->str();
++    std::string outText = prettyTextStream->str();
+     doc.SetWorkText(outText.c_str());
+     outText.clear();
+     doc.SetScrollWidth(80); // 80 is arbitrary
+@@ -183,7 +183,7 @@ void sciDocPrettyPrintSimpleXmlAttr(ScintillaDoc& doc) {
+     }
+ 
+     // Send formatted string to scintilla
+-    std::string& outText = prettyTextStream->str();
++    std::string outText = prettyTextStream->str();
+     doc.SetWorkText(outText.c_str());
+     outText.clear();
+     doc.SetScrollWidth(80); // 80 is arbitrary
+@@ -287,7 +287,7 @@ void sciDocPrettyPrintSimpleXml_IndentOnly(ScintillaDoc& doc) {
+     }
+ 
+     // Send formatted string to scintilla
+-    std::string& outText = prettyTextStream->str();
++    std::string outText = prettyTextStream->str();
+     doc.SetWorkText(outText.c_str());
+     outText.clear();
+ }
+@@ -390,7 +390,7 @@ void sciDocLinearizeSimpleXml(ScintillaDoc& doc) {
+     }
+ 
+     // Send formatted string to scintilla
+-    std::string& outText = prettyTextStream->str();
++    std::string outText = prettyTextStream->str();
+     doc.SetWorkText(outText.c_str());
+     outText.clear();
+ }
+diff --git a/XPathEvalDlg.cpp b/XPathEvalDlg.cpp
+index 499e12e..04fb83c 100644
+--- a/XPathEvalDlg.cpp
++++ b/XPathEvalDlg.cpp
+@@ -46,8 +46,8 @@ void CXPathEvalDlg::DoDataExchange(CDataExchange* pDX)
+ 
+ BEGIN_MESSAGE_MAP(CXPathEvalDlg, CDialog)
+   //{{AFX_MSG_MAP(CXPathEvalDlg)
+-  ON_BN_CLICKED(IDC_BTN_EVALUATE, OnBtnEvaluate)
+-  ON_BN_CLICKED(IDC_BTN_COPY2CLIPBOARD, OnBnClickedBtnCopy2clipboard)
++  ON_BN_CLICKED(IDC_BTN_EVALUATE, &CXPathEvalDlg::OnBtnEvaluate)
++  ON_BN_CLICKED(IDC_BTN_COPY2CLIPBOARD, &CXPathEvalDlg::OnBnClickedBtnCopy2clipboard)
+   ON_WM_SIZE()
+   //}}AFX_MSG_MAP
+ //  ON_WM_DESTROY()
+diff --git a/XSLTransformDlg.cpp b/XSLTransformDlg.cpp
+index 6f517e2..8e14d48 100644
+--- a/XSLTransformDlg.cpp
++++ b/XSLTransformDlg.cpp
+@@ -43,8 +43,8 @@ void CXSLTransformDlg::DoDataExchange(CDataExchange* pDX) {
+ 
+ BEGIN_MESSAGE_MAP(CXSLTransformDlg, CDialog)
+   //{{AFX_MSG_MAP(CXSLTransformDlg)
+-  ON_BN_CLICKED(IDC_BTN_TRANSFORM, OnBtnTransform)
+-  ON_BN_CLICKED(IDC_BTN_BROWSEXSLTFILE, OnBtnBrowseXSLTFile)
++  ON_BN_CLICKED(IDC_BTN_TRANSFORM, &CXSLTransformDlg::OnBtnTransform)
++  ON_BN_CLICKED(IDC_BTN_BROWSEXSLTFILE, &CXSLTransformDlg::OnBtnBrowseXSLTFile)
+   //}}AFX_MSG_MAP
+ END_MESSAGE_MAP()
+ 

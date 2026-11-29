@@ -1,0 +1,3201 @@
+diff --git a/Interfaces.h b/Interfaces.h
+new file mode 100644
+index 0000000..4a37341
+--- /dev/null
++++ b/Interfaces.h
+@@ -0,0 +1,3020 @@
++
++
++/* this ALWAYS GENERATED file contains the definitions for the interfaces */
++
++
++ /* File created by MIDL compiler version 8.01.0628 */
++/* at Mon Jan 18 19:14:07 2038
++ */
++/* Compiler settings for editor\editor.idl:
++    Oicf, W1, Zp8, env=Win32 (32b run), target_arch=X86 8.01.0628 
++    protocol : dce , ms_ext, c_ext, robust
++    error checks: allocation ref bounds_check enum stub_data 
++    VC __declspec() decoration level: 
++         __declspec(uuid()), __declspec(selectany), __declspec(novtable)
++         DECLSPEC_UUID(), MIDL_INTERFACE()
++*/
++/* @@MIDL_FILE_HEADING(  ) */
++
++#pragma warning( disable: 4049 )  /* more than 64k source lines */
++
++
++/* verify that the <rpcndr.h> version is high enough to compile this file*/
++#ifndef __REQUIRED_RPCNDR_H_VERSION__
++#define __REQUIRED_RPCNDR_H_VERSION__ 475
++#endif
++
++#include "rpc.h"
++#include "rpcndr.h"
++
++#ifndef __RPCNDR_H_VERSION__
++#error this stub requires an updated version of <rpcndr.h>
++#endif /* __RPCNDR_H_VERSION__ */
++
++
++#ifndef __Interfaces_h__
++#define __Interfaces_h__
++
++#if defined(_MSC_VER) && (_MSC_VER >= 1020)
++#pragma once
++#endif
++
++#ifndef DECLSPEC_XFGVIRT
++#if defined(_CONTROL_FLOW_GUARD_XFG)
++#define DECLSPEC_XFGVIRT(base, func) __declspec(xfg_virtual(base, func))
++#else
++#define DECLSPEC_XFGVIRT(base, func)
++#endif
++#endif
++
++/* Forward Declarations */ 
++
++#ifndef __IMenuItem_FWD_DEFINED__
++#define __IMenuItem_FWD_DEFINED__
++typedef interface IMenuItem IMenuItem;
++
++#endif 	/* __IMenuItem_FWD_DEFINED__ */
++
++
++#ifndef __IMenu_FWD_DEFINED__
++#define __IMenu_FWD_DEFINED__
++typedef interface IMenu IMenu;
++
++#endif 	/* __IMenu_FWD_DEFINED__ */
++
++
++#ifndef __ICtxMenu_FWD_DEFINED__
++#define __ICtxMenu_FWD_DEFINED__
++typedef interface ICtxMenu ICtxMenu;
++
++#endif 	/* __ICtxMenu_FWD_DEFINED__ */
++
++
++#ifndef __IDialog_FWD_DEFINED__
++#define __IDialog_FWD_DEFINED__
++typedef interface IDialog IDialog;
++
++#endif 	/* __IDialog_FWD_DEFINED__ */
++
++
++#ifndef __ILibrary_FWD_DEFINED__
++#define __ILibrary_FWD_DEFINED__
++typedef interface ILibrary ILibrary;
++
++#endif 	/* __ILibrary_FWD_DEFINED__ */
++
++
++#ifndef __ICallBack_FWD_DEFINED__
++#define __ICallBack_FWD_DEFINED__
++typedef interface ICallBack ICallBack;
++
++#endif 	/* __ICallBack_FWD_DEFINED__ */
++
++
++#ifndef __ISystem_FWD_DEFINED__
++#define __ISystem_FWD_DEFINED__
++typedef interface ISystem ISystem;
++
++#endif 	/* __ISystem_FWD_DEFINED__ */
++
++
++#ifndef __IViewLine_FWD_DEFINED__
++#define __IViewLine_FWD_DEFINED__
++typedef interface IViewLine IViewLine;
++
++#endif 	/* __IViewLine_FWD_DEFINED__ */
++
++
++#ifndef __IViewLines_FWD_DEFINED__
++#define __IViewLines_FWD_DEFINED__
++typedef interface IViewLines IViewLines;
++
++#endif 	/* __IViewLines_FWD_DEFINED__ */
++
++
++#ifndef __IView_FWD_DEFINED__
++#define __IView_FWD_DEFINED__
++typedef interface IView IView;
++
++#endif 	/* __IView_FWD_DEFINED__ */
++
++
++#ifndef __IEditor_FWD_DEFINED__
++#define __IEditor_FWD_DEFINED__
++typedef interface IEditor IEditor;
++
++#endif 	/* __IEditor_FWD_DEFINED__ */
++
++
++#ifdef __cplusplus
++extern "C"{
++#endif 
++
++
++
++#ifndef __jN_LIBRARY_DEFINED__
++#define __jN_LIBRARY_DEFINED__
++
++/* library jN */
++/* [helpstring][version][uuid] */ 
++
++
++EXTERN_C const IID LIBID_jN;
++
++#ifndef __IMenuItem_INTERFACE_DEFINED__
++#define __IMenuItem_INTERFACE_DEFINED__
++
++/* interface IMenuItem */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IMenuItem;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC800")
++    IMenuItem : public IDispatch
++    {
++    public:
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_text( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_text( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_checked( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_checked( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_disabled( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_disabled( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE remove( void) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IMenuItemVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IMenuItem * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IMenuItem * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IMenuItem * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IMenuItem * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IMenuItem * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IMenuItem * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IMenuItem * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_text)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
++            IMenuItem * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_text)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
++            IMenuItem * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_checked)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_checked )( 
++            IMenuItem * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_checked)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_checked )( 
++            IMenuItem * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_disabled)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_disabled )( 
++            IMenuItem * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_disabled)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_disabled )( 
++            IMenuItem * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, remove)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *remove )( 
++            IMenuItem * This);
++        
++        END_INTERFACE
++    } IMenuItemVtbl;
++
++    interface IMenuItem
++    {
++        CONST_VTBL struct IMenuItemVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IMenuItem_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IMenuItem_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IMenuItem_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IMenuItem_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IMenuItem_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IMenuItem_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IMenuItem_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IMenuItem_get_text(This,result)	\
++    ( (This)->lpVtbl -> get_text(This,result) ) 
++
++#define IMenuItem_put_text(This,value)	\
++    ( (This)->lpVtbl -> put_text(This,value) ) 
++
++#define IMenuItem_get_checked(This,result)	\
++    ( (This)->lpVtbl -> get_checked(This,result) ) 
++
++#define IMenuItem_put_checked(This,value)	\
++    ( (This)->lpVtbl -> put_checked(This,value) ) 
++
++#define IMenuItem_get_disabled(This,result)	\
++    ( (This)->lpVtbl -> get_disabled(This,result) ) 
++
++#define IMenuItem_put_disabled(This,value)	\
++    ( (This)->lpVtbl -> put_disabled(This,value) ) 
++
++#define IMenuItem_remove(This)	\
++    ( (This)->lpVtbl -> remove(This) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IMenuItem_INTERFACE_DEFINED__ */
++
++
++#ifndef __IMenu_INTERFACE_DEFINED__
++#define __IMenu_INTERFACE_DEFINED__
++
++/* interface IMenu */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IMenu;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC801")
++    IMenu : public IMenuItem
++    {
++    public:
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addMenu( 
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addItem( 
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IMenuItem **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addSeparator( void) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IMenuVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IMenu * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IMenu * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IMenu * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IMenu * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IMenu * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IMenu * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IMenu * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_text)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
++            IMenu * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_text)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
++            IMenu * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_checked)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_checked )( 
++            IMenu * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_checked)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_checked )( 
++            IMenu * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, get_disabled)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_disabled )( 
++            IMenu * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, put_disabled)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_disabled )( 
++            IMenu * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IMenuItem, remove)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *remove )( 
++            IMenu * This);
++        
++        DECLSPEC_XFGVIRT(IMenu, addMenu)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addMenu )( 
++            IMenu * This,
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result);
++        
++        DECLSPEC_XFGVIRT(IMenu, addItem)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addItem )( 
++            IMenu * This,
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IMenuItem **result);
++        
++        DECLSPEC_XFGVIRT(IMenu, addSeparator)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addSeparator )( 
++            IMenu * This);
++        
++        END_INTERFACE
++    } IMenuVtbl;
++
++    interface IMenu
++    {
++        CONST_VTBL struct IMenuVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IMenu_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IMenu_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IMenu_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IMenu_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IMenu_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IMenu_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IMenu_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IMenu_get_text(This,result)	\
++    ( (This)->lpVtbl -> get_text(This,result) ) 
++
++#define IMenu_put_text(This,value)	\
++    ( (This)->lpVtbl -> put_text(This,value) ) 
++
++#define IMenu_get_checked(This,result)	\
++    ( (This)->lpVtbl -> get_checked(This,result) ) 
++
++#define IMenu_put_checked(This,value)	\
++    ( (This)->lpVtbl -> put_checked(This,value) ) 
++
++#define IMenu_get_disabled(This,result)	\
++    ( (This)->lpVtbl -> get_disabled(This,result) ) 
++
++#define IMenu_put_disabled(This,value)	\
++    ( (This)->lpVtbl -> put_disabled(This,value) ) 
++
++#define IMenu_remove(This)	\
++    ( (This)->lpVtbl -> remove(This) ) 
++
++
++#define IMenu_addMenu(This,cfg,result)	\
++    ( (This)->lpVtbl -> addMenu(This,cfg,result) ) 
++
++#define IMenu_addItem(This,cfg,result)	\
++    ( (This)->lpVtbl -> addItem(This,cfg,result) ) 
++
++#define IMenu_addSeparator(This)	\
++    ( (This)->lpVtbl -> addSeparator(This) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IMenu_INTERFACE_DEFINED__ */
++
++
++#ifndef __ICtxMenu_INTERFACE_DEFINED__
++#define __ICtxMenu_INTERFACE_DEFINED__
++
++/* interface ICtxMenu */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_ICtxMenu;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC802")
++    ICtxMenu : public IDispatch
++    {
++    public:
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addMenu( 
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addItem( 
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IMenuItem **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addSeparator( void) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE show( void) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct ICtxMenuVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            ICtxMenu * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            ICtxMenu * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            ICtxMenu * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            ICtxMenu * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            ICtxMenu * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            ICtxMenu * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            ICtxMenu * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(ICtxMenu, addMenu)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addMenu )( 
++            ICtxMenu * This,
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result);
++        
++        DECLSPEC_XFGVIRT(ICtxMenu, addItem)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addItem )( 
++            ICtxMenu * This,
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IMenuItem **result);
++        
++        DECLSPEC_XFGVIRT(ICtxMenu, addSeparator)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addSeparator )( 
++            ICtxMenu * This);
++        
++        DECLSPEC_XFGVIRT(ICtxMenu, show)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *show )( 
++            ICtxMenu * This);
++        
++        END_INTERFACE
++    } ICtxMenuVtbl;
++
++    interface ICtxMenu
++    {
++        CONST_VTBL struct ICtxMenuVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define ICtxMenu_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define ICtxMenu_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define ICtxMenu_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define ICtxMenu_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define ICtxMenu_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define ICtxMenu_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define ICtxMenu_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define ICtxMenu_addMenu(This,cfg,result)	\
++    ( (This)->lpVtbl -> addMenu(This,cfg,result) ) 
++
++#define ICtxMenu_addItem(This,cfg,result)	\
++    ( (This)->lpVtbl -> addItem(This,cfg,result) ) 
++
++#define ICtxMenu_addSeparator(This)	\
++    ( (This)->lpVtbl -> addSeparator(This) ) 
++
++#define ICtxMenu_show(This)	\
++    ( (This)->lpVtbl -> show(This) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __ICtxMenu_INTERFACE_DEFINED__ */
++
++
++#ifndef __IDialog_INTERFACE_DEFINED__
++#define __IDialog_INTERFACE_DEFINED__
++
++/* interface IDialog */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IDialog;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC905")
++    IDialog : public IDispatch
++    {
++    public:
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_visible( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_visible( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_height( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_height( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_width( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_width( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_clientHeight( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_clientHeight( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_clientWidth( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_clientWidth( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_top( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_top( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_left( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_left( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_title( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_title( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_document( 
++            /* [retval][out] */ IDispatch **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE close( void) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_handle( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE foreground( void) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IDialogVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IDialog * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IDialog * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IDialog * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IDialog * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IDialog * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IDialog * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IDialog * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_visible)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_visible )( 
++            IDialog * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_visible)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_visible )( 
++            IDialog * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_height)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_height )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_height)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_height )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_width)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_width )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_width)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_width )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_clientHeight)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_clientHeight )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_clientHeight)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_clientHeight )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_clientWidth)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_clientWidth )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_clientWidth)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_clientWidth )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_top)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_top )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_top)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_top )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_left)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_left )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_left)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_left )( 
++            IDialog * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_title)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_title )( 
++            IDialog * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, put_title)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_title )( 
++            IDialog * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_document)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_document )( 
++            IDialog * This,
++            /* [retval][out] */ IDispatch **result);
++        
++        DECLSPEC_XFGVIRT(IDialog, close)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *close )( 
++            IDialog * This);
++        
++        DECLSPEC_XFGVIRT(IDialog, get_handle)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_handle )( 
++            IDialog * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IDialog, foreground)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *foreground )( 
++            IDialog * This);
++        
++        END_INTERFACE
++    } IDialogVtbl;
++
++    interface IDialog
++    {
++        CONST_VTBL struct IDialogVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IDialog_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IDialog_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IDialog_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IDialog_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IDialog_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IDialog_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IDialog_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IDialog_get_visible(This,result)	\
++    ( (This)->lpVtbl -> get_visible(This,result) ) 
++
++#define IDialog_put_visible(This,value)	\
++    ( (This)->lpVtbl -> put_visible(This,value) ) 
++
++#define IDialog_get_height(This,result)	\
++    ( (This)->lpVtbl -> get_height(This,result) ) 
++
++#define IDialog_put_height(This,value)	\
++    ( (This)->lpVtbl -> put_height(This,value) ) 
++
++#define IDialog_get_width(This,result)	\
++    ( (This)->lpVtbl -> get_width(This,result) ) 
++
++#define IDialog_put_width(This,value)	\
++    ( (This)->lpVtbl -> put_width(This,value) ) 
++
++#define IDialog_get_clientHeight(This,result)	\
++    ( (This)->lpVtbl -> get_clientHeight(This,result) ) 
++
++#define IDialog_put_clientHeight(This,value)	\
++    ( (This)->lpVtbl -> put_clientHeight(This,value) ) 
++
++#define IDialog_get_clientWidth(This,result)	\
++    ( (This)->lpVtbl -> get_clientWidth(This,result) ) 
++
++#define IDialog_put_clientWidth(This,value)	\
++    ( (This)->lpVtbl -> put_clientWidth(This,value) ) 
++
++#define IDialog_get_top(This,result)	\
++    ( (This)->lpVtbl -> get_top(This,result) ) 
++
++#define IDialog_put_top(This,value)	\
++    ( (This)->lpVtbl -> put_top(This,value) ) 
++
++#define IDialog_get_left(This,result)	\
++    ( (This)->lpVtbl -> get_left(This,result) ) 
++
++#define IDialog_put_left(This,value)	\
++    ( (This)->lpVtbl -> put_left(This,value) ) 
++
++#define IDialog_get_title(This,result)	\
++    ( (This)->lpVtbl -> get_title(This,result) ) 
++
++#define IDialog_put_title(This,value)	\
++    ( (This)->lpVtbl -> put_title(This,value) ) 
++
++#define IDialog_get_document(This,result)	\
++    ( (This)->lpVtbl -> get_document(This,result) ) 
++
++#define IDialog_close(This)	\
++    ( (This)->lpVtbl -> close(This) ) 
++
++#define IDialog_get_handle(This,result)	\
++    ( (This)->lpVtbl -> get_handle(This,result) ) 
++
++#define IDialog_foreground(This)	\
++    ( (This)->lpVtbl -> foreground(This) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IDialog_INTERFACE_DEFINED__ */
++
++
++#ifndef __ILibrary_INTERFACE_DEFINED__
++#define __ILibrary_INTERFACE_DEFINED__
++
++/* interface ILibrary */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_ILibrary;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC907")
++    ILibrary : public IDispatch
++    {
++    public:
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE alloc( 
++            /* [in] */ unsigned int number,
++            /* [retval][out] */ BSTR *dest) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE call( 
++            /* [in] */ BSTR functionName,
++            /* [in] */ BSTR params,
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE writeByte( 
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE writeWord( 
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE writeDWord( 
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE writeInt64( 
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE readByte( 
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE readWord( 
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE readDWord( 
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE readInt64( 
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE readBSTR( 
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE copy( 
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int destPos,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int srcPos,
++            /* [in] */ unsigned int size) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct ILibraryVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            ILibrary * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            ILibrary * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            ILibrary * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            ILibrary * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            ILibrary * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            ILibrary * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            ILibrary * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(ILibrary, alloc)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *alloc )( 
++            ILibrary * This,
++            /* [in] */ unsigned int number,
++            /* [retval][out] */ BSTR *dest);
++        
++        DECLSPEC_XFGVIRT(ILibrary, call)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *call )( 
++            ILibrary * This,
++            /* [in] */ BSTR functionName,
++            /* [in] */ BSTR params,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, writeByte)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *writeByte )( 
++            ILibrary * This,
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value);
++        
++        DECLSPEC_XFGVIRT(ILibrary, writeWord)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *writeWord )( 
++            ILibrary * This,
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value);
++        
++        DECLSPEC_XFGVIRT(ILibrary, writeDWord)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *writeDWord )( 
++            ILibrary * This,
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value);
++        
++        DECLSPEC_XFGVIRT(ILibrary, writeInt64)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *writeInt64 )( 
++            ILibrary * This,
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int pos,
++            /* [in] */ VARIANT value);
++        
++        DECLSPEC_XFGVIRT(ILibrary, readByte)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *readByte )( 
++            ILibrary * This,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, readWord)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *readWord )( 
++            ILibrary * This,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, readDWord)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *readDWord )( 
++            ILibrary * This,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, readInt64)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *readInt64 )( 
++            ILibrary * This,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ VARIANT *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, readBSTR)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *readBSTR )( 
++            ILibrary * This,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int pos,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(ILibrary, copy)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *copy )( 
++            ILibrary * This,
++            /* [in] */ BSTR dest,
++            /* [in] */ unsigned int destPos,
++            /* [in] */ BSTR src,
++            /* [in] */ unsigned int srcPos,
++            /* [in] */ unsigned int size);
++        
++        END_INTERFACE
++    } ILibraryVtbl;
++
++    interface ILibrary
++    {
++        CONST_VTBL struct ILibraryVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define ILibrary_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define ILibrary_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define ILibrary_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define ILibrary_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define ILibrary_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define ILibrary_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define ILibrary_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define ILibrary_alloc(This,number,dest)	\
++    ( (This)->lpVtbl -> alloc(This,number,dest) ) 
++
++#define ILibrary_call(This,functionName,params,result)	\
++    ( (This)->lpVtbl -> call(This,functionName,params,result) ) 
++
++#define ILibrary_writeByte(This,dest,pos,value)	\
++    ( (This)->lpVtbl -> writeByte(This,dest,pos,value) ) 
++
++#define ILibrary_writeWord(This,dest,pos,value)	\
++    ( (This)->lpVtbl -> writeWord(This,dest,pos,value) ) 
++
++#define ILibrary_writeDWord(This,dest,pos,value)	\
++    ( (This)->lpVtbl -> writeDWord(This,dest,pos,value) ) 
++
++#define ILibrary_writeInt64(This,dest,pos,value)	\
++    ( (This)->lpVtbl -> writeInt64(This,dest,pos,value) ) 
++
++#define ILibrary_readByte(This,src,pos,result)	\
++    ( (This)->lpVtbl -> readByte(This,src,pos,result) ) 
++
++#define ILibrary_readWord(This,src,pos,result)	\
++    ( (This)->lpVtbl -> readWord(This,src,pos,result) ) 
++
++#define ILibrary_readDWord(This,src,pos,result)	\
++    ( (This)->lpVtbl -> readDWord(This,src,pos,result) ) 
++
++#define ILibrary_readInt64(This,src,pos,result)	\
++    ( (This)->lpVtbl -> readInt64(This,src,pos,result) ) 
++
++#define ILibrary_readBSTR(This,src,pos,result)	\
++    ( (This)->lpVtbl -> readBSTR(This,src,pos,result) ) 
++
++#define ILibrary_copy(This,dest,destPos,src,srcPos,size)	\
++    ( (This)->lpVtbl -> copy(This,dest,destPos,src,srcPos,size) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __ILibrary_INTERFACE_DEFINED__ */
++
++
++#ifndef __ICallBack_INTERFACE_DEFINED__
++#define __ICallBack_INTERFACE_DEFINED__
++
++/* interface ICallBack */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_ICallBack;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC908")
++    ICallBack : public IDispatch
++    {
++    public:
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct ICallBackVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            ICallBack * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            ICallBack * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            ICallBack * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            ICallBack * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            ICallBack * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            ICallBack * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            ICallBack * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        END_INTERFACE
++    } ICallBackVtbl;
++
++    interface ICallBack
++    {
++        CONST_VTBL struct ICallBackVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define ICallBack_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define ICallBack_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define ICallBack_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define ICallBack_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define ICallBack_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define ICallBack_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define ICallBack_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __ICallBack_INTERFACE_DEFINED__ */
++
++
++#ifndef __ISystem_INTERFACE_DEFINED__
++#define __ISystem_INTERFACE_DEFINED__
++
++/* interface ISystem */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_ISystem;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC909")
++    ISystem : public IDispatch
++    {
++    public:
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE decodeFrom( 
++            /* [in] */ int codepage,
++            /* [in] */ BSTR *src,
++            /* [retval][out] */ BSTR *dest) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE encodeTo( 
++            /* [in] */ int codepage,
++            /* [in] */ BSTR *src,
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addSystemHotKey( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE createDialog( 
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IDialog **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addIdleHandler( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addScript( 
++            /* [in] */ BSTR *value,
++            /* [optional][in] */ VARIANT *name) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE setTimeout( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_clipBoard( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_clipBoard( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE loadLibrary( 
++            /* [in] */ BSTR *libraryPath,
++            /* [retval][out] */ ILibrary **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE registerCallBack( 
++            /* [in] */ IDispatch *cfg,
++            /* [in] */ unsigned int stacksize,
++            /* [retval][out] */ ICallBack **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_scriptFullName( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE showNotification( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct ISystemVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            ISystem * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            ISystem * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            ISystem * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            ISystem * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            ISystem * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            ISystem * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            ISystem * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(ISystem, decodeFrom)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *decodeFrom )( 
++            ISystem * This,
++            /* [in] */ int codepage,
++            /* [in] */ BSTR *src,
++            /* [retval][out] */ BSTR *dest);
++        
++        DECLSPEC_XFGVIRT(ISystem, encodeTo)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *encodeTo )( 
++            ISystem * This,
++            /* [in] */ int codepage,
++            /* [in] */ BSTR *src,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(ISystem, addSystemHotKey)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addSystemHotKey )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg);
++        
++        DECLSPEC_XFGVIRT(ISystem, createDialog)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *createDialog )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IDialog **result);
++        
++        DECLSPEC_XFGVIRT(ISystem, addIdleHandler)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addIdleHandler )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg);
++        
++        DECLSPEC_XFGVIRT(ISystem, addScript)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addScript )( 
++            ISystem * This,
++            /* [in] */ BSTR *value,
++            /* [optional][in] */ VARIANT *name);
++        
++        DECLSPEC_XFGVIRT(ISystem, setTimeout)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *setTimeout )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg);
++        
++        DECLSPEC_XFGVIRT(ISystem, get_clipBoard)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_clipBoard )( 
++            ISystem * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(ISystem, put_clipBoard)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_clipBoard )( 
++            ISystem * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(ISystem, loadLibrary)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *loadLibrary )( 
++            ISystem * This,
++            /* [in] */ BSTR *libraryPath,
++            /* [retval][out] */ ILibrary **result);
++        
++        DECLSPEC_XFGVIRT(ISystem, registerCallBack)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *registerCallBack )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg,
++            /* [in] */ unsigned int stacksize,
++            /* [retval][out] */ ICallBack **result);
++        
++        DECLSPEC_XFGVIRT(ISystem, get_scriptFullName)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_scriptFullName )( 
++            ISystem * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(ISystem, showNotification)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *showNotification )( 
++            ISystem * This,
++            /* [in] */ IDispatch *cfg);
++        
++        END_INTERFACE
++    } ISystemVtbl;
++
++    interface ISystem
++    {
++        CONST_VTBL struct ISystemVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define ISystem_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define ISystem_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define ISystem_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define ISystem_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define ISystem_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define ISystem_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define ISystem_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define ISystem_decodeFrom(This,codepage,src,dest)	\
++    ( (This)->lpVtbl -> decodeFrom(This,codepage,src,dest) ) 
++
++#define ISystem_encodeTo(This,codepage,src,result)	\
++    ( (This)->lpVtbl -> encodeTo(This,codepage,src,result) ) 
++
++#define ISystem_addSystemHotKey(This,cfg)	\
++    ( (This)->lpVtbl -> addSystemHotKey(This,cfg) ) 
++
++#define ISystem_createDialog(This,cfg,result)	\
++    ( (This)->lpVtbl -> createDialog(This,cfg,result) ) 
++
++#define ISystem_addIdleHandler(This,cfg)	\
++    ( (This)->lpVtbl -> addIdleHandler(This,cfg) ) 
++
++#define ISystem_addScript(This,value,name)	\
++    ( (This)->lpVtbl -> addScript(This,value,name) ) 
++
++#define ISystem_setTimeout(This,cfg)	\
++    ( (This)->lpVtbl -> setTimeout(This,cfg) ) 
++
++#define ISystem_get_clipBoard(This,result)	\
++    ( (This)->lpVtbl -> get_clipBoard(This,result) ) 
++
++#define ISystem_put_clipBoard(This,value)	\
++    ( (This)->lpVtbl -> put_clipBoard(This,value) ) 
++
++#define ISystem_loadLibrary(This,libraryPath,result)	\
++    ( (This)->lpVtbl -> loadLibrary(This,libraryPath,result) ) 
++
++#define ISystem_registerCallBack(This,cfg,stacksize,result)	\
++    ( (This)->lpVtbl -> registerCallBack(This,cfg,stacksize,result) ) 
++
++#define ISystem_get_scriptFullName(This,result)	\
++    ( (This)->lpVtbl -> get_scriptFullName(This,result) ) 
++
++#define ISystem_showNotification(This,cfg)	\
++    ( (This)->lpVtbl -> showNotification(This,cfg) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __ISystem_INTERFACE_DEFINED__ */
++
++
++#ifndef __IViewLine_INTERFACE_DEFINED__
++#define __IViewLine_INTERFACE_DEFINED__
++
++/* interface IViewLine */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IViewLine;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC900")
++    IViewLine : public IDispatch
++    {
++    public:
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_number( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_start( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_end( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_byteStart( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_byteEnd( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [propget][helpstring] */ HRESULT STDMETHODCALLTYPE get_text( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_text( 
++            /* [in] */ BSTR *value) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IViewLineVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IViewLine * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IViewLine * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IViewLine * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IViewLine * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IViewLine * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IViewLine * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IViewLine * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_number)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_number )( 
++            IViewLine * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_start)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_start )( 
++            IViewLine * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_end)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_end )( 
++            IViewLine * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_byteStart)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_byteStart )( 
++            IViewLine * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_byteEnd)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_byteEnd )( 
++            IViewLine * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IViewLine, get_text)
++        /* [propget][helpstring] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
++            IViewLine * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IViewLine, put_text)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
++            IViewLine * This,
++            /* [in] */ BSTR *value);
++        
++        END_INTERFACE
++    } IViewLineVtbl;
++
++    interface IViewLine
++    {
++        CONST_VTBL struct IViewLineVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IViewLine_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IViewLine_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IViewLine_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IViewLine_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IViewLine_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IViewLine_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IViewLine_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IViewLine_get_number(This,value)	\
++    ( (This)->lpVtbl -> get_number(This,value) ) 
++
++#define IViewLine_get_start(This,value)	\
++    ( (This)->lpVtbl -> get_start(This,value) ) 
++
++#define IViewLine_get_end(This,value)	\
++    ( (This)->lpVtbl -> get_end(This,value) ) 
++
++#define IViewLine_get_byteStart(This,value)	\
++    ( (This)->lpVtbl -> get_byteStart(This,value) ) 
++
++#define IViewLine_get_byteEnd(This,value)	\
++    ( (This)->lpVtbl -> get_byteEnd(This,value) ) 
++
++#define IViewLine_get_text(This,result)	\
++    ( (This)->lpVtbl -> get_text(This,result) ) 
++
++#define IViewLine_put_text(This,value)	\
++    ( (This)->lpVtbl -> put_text(This,value) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IViewLine_INTERFACE_DEFINED__ */
++
++
++#ifndef __IViewLines_INTERFACE_DEFINED__
++#define __IViewLines_INTERFACE_DEFINED__
++
++/* interface IViewLines */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IViewLines;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC901")
++    IViewLines : public IDispatch
++    {
++    public:
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE get( 
++            /* [in] */ int line,
++            /* [retval][out] */ IViewLine **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_count( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propget][helpstring] */ HRESULT STDMETHODCALLTYPE get_current( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_current( 
++            /* [in] */ int value) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IViewLinesVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IViewLines * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IViewLines * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IViewLines * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IViewLines * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IViewLines * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IViewLines * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IViewLines * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IViewLines, get)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *get )( 
++            IViewLines * This,
++            /* [in] */ int line,
++            /* [retval][out] */ IViewLine **result);
++        
++        DECLSPEC_XFGVIRT(IViewLines, get_count)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_count )( 
++            IViewLines * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IViewLines, get_current)
++        /* [propget][helpstring] */ HRESULT ( STDMETHODCALLTYPE *get_current )( 
++            IViewLines * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IViewLines, put_current)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_current )( 
++            IViewLines * This,
++            /* [in] */ int value);
++        
++        END_INTERFACE
++    } IViewLinesVtbl;
++
++    interface IViewLines
++    {
++        CONST_VTBL struct IViewLinesVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IViewLines_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IViewLines_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IViewLines_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IViewLines_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IViewLines_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IViewLines_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IViewLines_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IViewLines_get(This,line,result)	\
++    ( (This)->lpVtbl -> get(This,line,result) ) 
++
++#define IViewLines_get_count(This,result)	\
++    ( (This)->lpVtbl -> get_count(This,result) ) 
++
++#define IViewLines_get_current(This,result)	\
++    ( (This)->lpVtbl -> get_current(This,result) ) 
++
++#define IViewLines_put_current(This,value)	\
++    ( (This)->lpVtbl -> put_current(This,value) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IViewLines_INTERFACE_DEFINED__ */
++
++
++#ifndef __IView_INTERFACE_DEFINED__
++#define __IView_INTERFACE_DEFINED__
++
++/* interface IView */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IView;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC902")
++    IView : public IDispatch
++    {
++    public:
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_text( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_text( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_files( 
++            /* [retval][out] */ IDispatch **array) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_file( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_file( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_selection( 
++            /* [retval][out] */ BSTR *value) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_selection( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_codepage( 
++            /* [retval][out] */ int *value) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_codepage( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_lang( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_lang( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_line( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_line( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_lines( 
++            /* [retval][out] */ IViewLines **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_pos( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_pos( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_bytePos( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_bytePos( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_column( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_anchor( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_anchor( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_byteAnchor( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_byteAnchor( 
++            /* [in] */ int value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_navBarHidden( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_navBarHidden( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_navBarIndicatorMask( 
++            /* [retval][out] */ DWORD *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_navBarIndicatorMask( 
++            /* [in] */ DWORD value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_handle( 
++            /* [retval][out] */ int *result) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IViewVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IView * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IView * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IView * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IView * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IView * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IView * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IView * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IView, get_text)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_text )( 
++            IView * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_text)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_text )( 
++            IView * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IView, get_files)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_files )( 
++            IView * This,
++            /* [retval][out] */ IDispatch **array);
++        
++        DECLSPEC_XFGVIRT(IView, get_file)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_file )( 
++            IView * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IView, put_file)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_file )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_selection)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_selection )( 
++            IView * This,
++            /* [retval][out] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IView, put_selection)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_selection )( 
++            IView * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IView, get_codepage)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_codepage )( 
++            IView * This,
++            /* [retval][out] */ int *value);
++        
++        DECLSPEC_XFGVIRT(IView, put_codepage)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_codepage )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_lang)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lang )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_lang)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_lang )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_line)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_line )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_line)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_line )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_lines)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_lines )( 
++            IView * This,
++            /* [retval][out] */ IViewLines **result);
++        
++        DECLSPEC_XFGVIRT(IView, get_pos)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_pos )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_pos)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_pos )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_bytePos)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_bytePos )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_bytePos)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_bytePos )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_column)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_column )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, get_anchor)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_anchor )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_anchor)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_anchor )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_byteAnchor)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_byteAnchor )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_byteAnchor)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_byteAnchor )( 
++            IView * This,
++            /* [in] */ int value);
++        
++        DECLSPEC_XFGVIRT(IView, get_navBarHidden)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_navBarHidden )( 
++            IView * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_navBarHidden)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_navBarHidden )( 
++            IView * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IView, get_navBarIndicatorMask)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_navBarIndicatorMask )( 
++            IView * This,
++            /* [retval][out] */ DWORD *result);
++        
++        DECLSPEC_XFGVIRT(IView, put_navBarIndicatorMask)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_navBarIndicatorMask )( 
++            IView * This,
++            /* [in] */ DWORD value);
++        
++        DECLSPEC_XFGVIRT(IView, get_handle)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_handle )( 
++            IView * This,
++            /* [retval][out] */ int *result);
++        
++        END_INTERFACE
++    } IViewVtbl;
++
++    interface IView
++    {
++        CONST_VTBL struct IViewVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IView_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IView_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IView_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IView_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IView_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IView_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IView_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IView_get_text(This,result)	\
++    ( (This)->lpVtbl -> get_text(This,result) ) 
++
++#define IView_put_text(This,value)	\
++    ( (This)->lpVtbl -> put_text(This,value) ) 
++
++#define IView_get_files(This,array)	\
++    ( (This)->lpVtbl -> get_files(This,array) ) 
++
++#define IView_get_file(This,value)	\
++    ( (This)->lpVtbl -> get_file(This,value) ) 
++
++#define IView_put_file(This,value)	\
++    ( (This)->lpVtbl -> put_file(This,value) ) 
++
++#define IView_get_selection(This,value)	\
++    ( (This)->lpVtbl -> get_selection(This,value) ) 
++
++#define IView_put_selection(This,value)	\
++    ( (This)->lpVtbl -> put_selection(This,value) ) 
++
++#define IView_get_codepage(This,value)	\
++    ( (This)->lpVtbl -> get_codepage(This,value) ) 
++
++#define IView_put_codepage(This,value)	\
++    ( (This)->lpVtbl -> put_codepage(This,value) ) 
++
++#define IView_get_lang(This,result)	\
++    ( (This)->lpVtbl -> get_lang(This,result) ) 
++
++#define IView_put_lang(This,value)	\
++    ( (This)->lpVtbl -> put_lang(This,value) ) 
++
++#define IView_get_line(This,result)	\
++    ( (This)->lpVtbl -> get_line(This,result) ) 
++
++#define IView_put_line(This,value)	\
++    ( (This)->lpVtbl -> put_line(This,value) ) 
++
++#define IView_get_lines(This,result)	\
++    ( (This)->lpVtbl -> get_lines(This,result) ) 
++
++#define IView_get_pos(This,result)	\
++    ( (This)->lpVtbl -> get_pos(This,result) ) 
++
++#define IView_put_pos(This,value)	\
++    ( (This)->lpVtbl -> put_pos(This,value) ) 
++
++#define IView_get_bytePos(This,result)	\
++    ( (This)->lpVtbl -> get_bytePos(This,result) ) 
++
++#define IView_put_bytePos(This,value)	\
++    ( (This)->lpVtbl -> put_bytePos(This,value) ) 
++
++#define IView_get_column(This,result)	\
++    ( (This)->lpVtbl -> get_column(This,result) ) 
++
++#define IView_get_anchor(This,result)	\
++    ( (This)->lpVtbl -> get_anchor(This,result) ) 
++
++#define IView_put_anchor(This,value)	\
++    ( (This)->lpVtbl -> put_anchor(This,value) ) 
++
++#define IView_get_byteAnchor(This,result)	\
++    ( (This)->lpVtbl -> get_byteAnchor(This,result) ) 
++
++#define IView_put_byteAnchor(This,value)	\
++    ( (This)->lpVtbl -> put_byteAnchor(This,value) ) 
++
++#define IView_get_navBarHidden(This,result)	\
++    ( (This)->lpVtbl -> get_navBarHidden(This,result) ) 
++
++#define IView_put_navBarHidden(This,value)	\
++    ( (This)->lpVtbl -> put_navBarHidden(This,value) ) 
++
++#define IView_get_navBarIndicatorMask(This,result)	\
++    ( (This)->lpVtbl -> get_navBarIndicatorMask(This,result) ) 
++
++#define IView_put_navBarIndicatorMask(This,value)	\
++    ( (This)->lpVtbl -> put_navBarIndicatorMask(This,value) ) 
++
++#define IView_get_handle(This,result)	\
++    ( (This)->lpVtbl -> get_handle(This,result) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IView_INTERFACE_DEFINED__ */
++
++
++#ifndef __IEditor_INTERFACE_DEFINED__
++#define __IEditor_INTERFACE_DEFINED__
++
++/* interface IEditor */
++/* [object][helpstring][oleautomation][uuid] */ 
++
++
++EXTERN_C const IID IID_IEditor;
++
++#if defined(__cplusplus) && !defined(CINTERFACE)
++    
++    MIDL_INTERFACE("0614FB00-6702-11d4-B0B7-0050BABFC906")
++    IEditor : public IDispatch
++    {
++    public:
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_firstView( 
++            /* [retval][out] */ IView **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_currentView( 
++            /* [retval][out] */ IView **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_secondView( 
++            /* [retval][out] */ IView **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE alert( 
++            /* [in] */ BSTR *value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE saveAll( void) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_langs( 
++            /* [retval][out] */ IDispatch **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_pluginConfigDir( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_nppDir( 
++            /* [retval][out] */ BSTR *result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_tabBarHidden( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_tabBarHidden( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_toolBarHidden( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_toolBarHidden( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_menuHidden( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_menuHidden( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_statusBarHidden( 
++            /* [retval][out] */ VARIANT_BOOL *result) = 0;
++        
++        virtual /* [propput] */ HRESULT STDMETHODCALLTYPE put_statusBarHidden( 
++            /* [in] */ VARIANT_BOOL value) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE open( 
++            /* [in] */ BSTR *filePath) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addMenu( 
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE runMenuCmd( 
++            /* [in] */ int cmd) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE setListener( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE createDockable( 
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IDialog **result) = 0;
++        
++        virtual /* [helpstring][propget] */ HRESULT STDMETHODCALLTYPE get_handle( 
++            /* [retval][out] */ int *result) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE addHotKey( 
++            /* [in] */ IDispatch *cfg) = 0;
++        
++        virtual /* [helpstring] */ HRESULT STDMETHODCALLTYPE createContextMenu( 
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ ICtxMenu **result) = 0;
++        
++    };
++    
++    
++#else 	/* C style interface */
++
++    typedef struct IEditorVtbl
++    {
++        BEGIN_INTERFACE
++        
++        DECLSPEC_XFGVIRT(IUnknown, QueryInterface)
++        HRESULT ( STDMETHODCALLTYPE *QueryInterface )( 
++            IEditor * This,
++            /* [in] */ REFIID riid,
++            /* [annotation][iid_is][out] */ 
++            _COM_Outptr_  void **ppvObject);
++        
++        DECLSPEC_XFGVIRT(IUnknown, AddRef)
++        ULONG ( STDMETHODCALLTYPE *AddRef )( 
++            IEditor * This);
++        
++        DECLSPEC_XFGVIRT(IUnknown, Release)
++        ULONG ( STDMETHODCALLTYPE *Release )( 
++            IEditor * This);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfoCount)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfoCount )( 
++            IEditor * This,
++            /* [out] */ UINT *pctinfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetTypeInfo)
++        HRESULT ( STDMETHODCALLTYPE *GetTypeInfo )( 
++            IEditor * This,
++            /* [in] */ UINT iTInfo,
++            /* [in] */ LCID lcid,
++            /* [out] */ ITypeInfo **ppTInfo);
++        
++        DECLSPEC_XFGVIRT(IDispatch, GetIDsOfNames)
++        HRESULT ( STDMETHODCALLTYPE *GetIDsOfNames )( 
++            IEditor * This,
++            /* [in] */ REFIID riid,
++            /* [size_is][in] */ LPOLESTR *rgszNames,
++            /* [range][in] */ UINT cNames,
++            /* [in] */ LCID lcid,
++            /* [size_is][out] */ DISPID *rgDispId);
++        
++        DECLSPEC_XFGVIRT(IDispatch, Invoke)
++        /* [local] */ HRESULT ( STDMETHODCALLTYPE *Invoke )( 
++            IEditor * This,
++            /* [annotation][in] */ 
++            _In_  DISPID dispIdMember,
++            /* [annotation][in] */ 
++            _In_  REFIID riid,
++            /* [annotation][in] */ 
++            _In_  LCID lcid,
++            /* [annotation][in] */ 
++            _In_  WORD wFlags,
++            /* [annotation][out][in] */ 
++            _In_  DISPPARAMS *pDispParams,
++            /* [annotation][out] */ 
++            _Out_opt_  VARIANT *pVarResult,
++            /* [annotation][out] */ 
++            _Out_opt_  EXCEPINFO *pExcepInfo,
++            /* [annotation][out] */ 
++            _Out_opt_  UINT *puArgErr);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_firstView)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_firstView )( 
++            IEditor * This,
++            /* [retval][out] */ IView **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_currentView)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_currentView )( 
++            IEditor * This,
++            /* [retval][out] */ IView **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_secondView)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_secondView )( 
++            IEditor * This,
++            /* [retval][out] */ IView **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, alert)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *alert )( 
++            IEditor * This,
++            /* [in] */ BSTR *value);
++        
++        DECLSPEC_XFGVIRT(IEditor, saveAll)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *saveAll )( 
++            IEditor * This);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_langs)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_langs )( 
++            IEditor * This,
++            /* [retval][out] */ IDispatch **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_pluginConfigDir)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_pluginConfigDir )( 
++            IEditor * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_nppDir)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_nppDir )( 
++            IEditor * This,
++            /* [retval][out] */ BSTR *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_tabBarHidden)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_tabBarHidden )( 
++            IEditor * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, put_tabBarHidden)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_tabBarHidden )( 
++            IEditor * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_toolBarHidden)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_toolBarHidden )( 
++            IEditor * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, put_toolBarHidden)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_toolBarHidden )( 
++            IEditor * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_menuHidden)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_menuHidden )( 
++            IEditor * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, put_menuHidden)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_menuHidden )( 
++            IEditor * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_statusBarHidden)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_statusBarHidden )( 
++            IEditor * This,
++            /* [retval][out] */ VARIANT_BOOL *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, put_statusBarHidden)
++        /* [propput] */ HRESULT ( STDMETHODCALLTYPE *put_statusBarHidden )( 
++            IEditor * This,
++            /* [in] */ VARIANT_BOOL value);
++        
++        DECLSPEC_XFGVIRT(IEditor, open)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *open )( 
++            IEditor * This,
++            /* [in] */ BSTR *filePath);
++        
++        DECLSPEC_XFGVIRT(IEditor, addMenu)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addMenu )( 
++            IEditor * This,
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ IMenu **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, runMenuCmd)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *runMenuCmd )( 
++            IEditor * This,
++            /* [in] */ int cmd);
++        
++        DECLSPEC_XFGVIRT(IEditor, setListener)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *setListener )( 
++            IEditor * This,
++            /* [in] */ IDispatch *cfg);
++        
++        DECLSPEC_XFGVIRT(IEditor, createDockable)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *createDockable )( 
++            IEditor * This,
++            /* [in] */ IDispatch *cfg,
++            /* [retval][out] */ IDialog **result);
++        
++        DECLSPEC_XFGVIRT(IEditor, get_handle)
++        /* [helpstring][propget] */ HRESULT ( STDMETHODCALLTYPE *get_handle )( 
++            IEditor * This,
++            /* [retval][out] */ int *result);
++        
++        DECLSPEC_XFGVIRT(IEditor, addHotKey)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *addHotKey )( 
++            IEditor * This,
++            /* [in] */ IDispatch *cfg);
++        
++        DECLSPEC_XFGVIRT(IEditor, createContextMenu)
++        /* [helpstring] */ HRESULT ( STDMETHODCALLTYPE *createContextMenu )( 
++            IEditor * This,
++            /* [in] */ VARIANT cfg,
++            /* [retval][out] */ ICtxMenu **result);
++        
++        END_INTERFACE
++    } IEditorVtbl;
++
++    interface IEditor
++    {
++        CONST_VTBL struct IEditorVtbl *lpVtbl;
++    };
++
++    
++
++#ifdef COBJMACROS
++
++
++#define IEditor_QueryInterface(This,riid,ppvObject)	\
++    ( (This)->lpVtbl -> QueryInterface(This,riid,ppvObject) ) 
++
++#define IEditor_AddRef(This)	\
++    ( (This)->lpVtbl -> AddRef(This) ) 
++
++#define IEditor_Release(This)	\
++    ( (This)->lpVtbl -> Release(This) ) 
++
++
++#define IEditor_GetTypeInfoCount(This,pctinfo)	\
++    ( (This)->lpVtbl -> GetTypeInfoCount(This,pctinfo) ) 
++
++#define IEditor_GetTypeInfo(This,iTInfo,lcid,ppTInfo)	\
++    ( (This)->lpVtbl -> GetTypeInfo(This,iTInfo,lcid,ppTInfo) ) 
++
++#define IEditor_GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId)	\
++    ( (This)->lpVtbl -> GetIDsOfNames(This,riid,rgszNames,cNames,lcid,rgDispId) ) 
++
++#define IEditor_Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr)	\
++    ( (This)->lpVtbl -> Invoke(This,dispIdMember,riid,lcid,wFlags,pDispParams,pVarResult,pExcepInfo,puArgErr) ) 
++
++
++#define IEditor_get_firstView(This,result)	\
++    ( (This)->lpVtbl -> get_firstView(This,result) ) 
++
++#define IEditor_get_currentView(This,result)	\
++    ( (This)->lpVtbl -> get_currentView(This,result) ) 
++
++#define IEditor_get_secondView(This,result)	\
++    ( (This)->lpVtbl -> get_secondView(This,result) ) 
++
++#define IEditor_alert(This,value)	\
++    ( (This)->lpVtbl -> alert(This,value) ) 
++
++#define IEditor_saveAll(This)	\
++    ( (This)->lpVtbl -> saveAll(This) ) 
++
++#define IEditor_get_langs(This,result)	\
++    ( (This)->lpVtbl -> get_langs(This,result) ) 
++
++#define IEditor_get_pluginConfigDir(This,result)	\
++    ( (This)->lpVtbl -> get_pluginConfigDir(This,result) ) 
++
++#define IEditor_get_nppDir(This,result)	\
++    ( (This)->lpVtbl -> get_nppDir(This,result) ) 
++
++#define IEditor_get_tabBarHidden(This,result)	\
++    ( (This)->lpVtbl -> get_tabBarHidden(This,result) ) 
++
++#define IEditor_put_tabBarHidden(This,value)	\
++    ( (This)->lpVtbl -> put_tabBarHidden(This,value) ) 
++
++#define IEditor_get_toolBarHidden(This,result)	\
++    ( (This)->lpVtbl -> get_toolBarHidden(This,result) ) 
++
++#define IEditor_put_toolBarHidden(This,value)	\
++    ( (This)->lpVtbl -> put_toolBarHidden(This,value) ) 
++
++#define IEditor_get_menuHidden(This,result)	\
++    ( (This)->lpVtbl -> get_menuHidden(This,result) ) 
++
++#define IEditor_put_menuHidden(This,value)	\
++    ( (This)->lpVtbl -> put_menuHidden(This,value) ) 
++
++#define IEditor_get_statusBarHidden(This,result)	\
++    ( (This)->lpVtbl -> get_statusBarHidden(This,result) ) 
++
++#define IEditor_put_statusBarHidden(This,value)	\
++    ( (This)->lpVtbl -> put_statusBarHidden(This,value) ) 
++
++#define IEditor_open(This,filePath)	\
++    ( (This)->lpVtbl -> open(This,filePath) ) 
++
++#define IEditor_addMenu(This,cfg,result)	\
++    ( (This)->lpVtbl -> addMenu(This,cfg,result) ) 
++
++#define IEditor_runMenuCmd(This,cmd)	\
++    ( (This)->lpVtbl -> runMenuCmd(This,cmd) ) 
++
++#define IEditor_setListener(This,cfg)	\
++    ( (This)->lpVtbl -> setListener(This,cfg) ) 
++
++#define IEditor_createDockable(This,cfg,result)	\
++    ( (This)->lpVtbl -> createDockable(This,cfg,result) ) 
++
++#define IEditor_get_handle(This,result)	\
++    ( (This)->lpVtbl -> get_handle(This,result) ) 
++
++#define IEditor_addHotKey(This,cfg)	\
++    ( (This)->lpVtbl -> addHotKey(This,cfg) ) 
++
++#define IEditor_createContextMenu(This,cfg,result)	\
++    ( (This)->lpVtbl -> createContextMenu(This,cfg,result) ) 
++
++#endif /* COBJMACROS */
++
++
++#endif 	/* C style interface */
++
++
++
++
++#endif 	/* __IEditor_INTERFACE_DEFINED__ */
++
++#endif /* __jN_LIBRARY_DEFINED__ */
++
++/* Additional Prototypes for ALL interfaces */
++
++/* end of Additional Prototypes */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif
++
++
+diff --git a/common/Library.cpp b/common/Library.cpp
+index 701be8f..67a8db5 100644
+--- a/common/Library.cpp
++++ b/common/Library.cpp
+@@ -58,7 +58,7 @@ FARPROC Library::GetProc(BSTR functionName) const {
+ }
+ 
+ HRESULT STDMETHODCALLTYPE Library::call(BSTR functionName, BSTR params, int* result){
+-#ifndef _M_X64
++#if !defined(_M_X64) && !defined(_M_ARM) && !defined(_M_ARM64)
+ 	FARPROC proc = GetProc(functionName);
+ 
+ 	if (proc == NULL){
+diff --git a/common/System.h b/common/System.h
+index 185e69e..403feb9 100644
+--- a/common/System.h
++++ b/common/System.h
+@@ -54,7 +54,7 @@ public:
+ 
+ 	template<int NUM>
+ 	static DWORD WINAPI CallBackProc(){
+-#ifndef _M_X64
++#if !defined(_M_X64) && !defined(_M_ARM) && !defined(_M_ARM64)
+ 		void* v_ebp;	// base pointer, points to actual parameters of called callback function
+ 
+ 		__asm {
+diff --git a/project.tlb b/project.tlb
+new file mode 100644
+index 0000000000000000000000000000000000000000..d6b7eca36da8b2efdc0a29442523fae349c8d2fb
+GIT binary patch
+literal 18376
+zcmcIs4Qw3Oaefm2?kHNOEXk5(#aSgxNZZtjl9lA5$Sx(F6*8t|#v*b|pa5LnEy=a^
+zZZCIxq}WJ_iYloJ3#gm8sf!pbn+k<n8;yb*jT;z=5D2M)Dv8r5t>C(aipqsrxPcJ3
+zt<X40zwiC*&)rcH0(61l-p<aOnKy4{-n_TFJaB0L#7eP3@JP4Ilh}ik!U(ZSp~Alv
+z{F-l5m%qfZ5kD=!2>{!ec18TY02l<~X~0{6$(2I90<h5jB;XpL0{j@{lGmM}ztkl}
+z56<TL3a&TDu8GHGc>k3SCEL*N?iAu#@HE$NqrHI4@H#ETVSu@wTq{IzLv;Ph145)?
+z?MWAxcm6>kCSvk84hqp1yKba!yngq)gxHNX=Fp}TRI~AzB4UjYz52#ceddXLSBR{D
+z>7>n9Y7WG|`&}!<nXM7Akzvl!9U-3Q1!SDk$P?(hIh2f?ltEmZSS@cU87sx%jG^Q`
+zbx@zi;~Wu?@ut3U660YGC1Y@zezb|<ZH6+Eu`WV|zb^9^ZKd^pu}OxvjEr_M_E5+s
+z><4|Y@wiR|WNg&DbMQTLsD6wsBcnrX{(zy3`VnEGU-Ui7U~KSUJeWht*u0F4&XzLn
+zFpXnpOUsaqfKR2On@Yy`GBUcv;aw4}8S|Km;mxd;@vOGd(U>Ai#&W)!5?4MHvI)nd
+zm0yjUejw&~v@?O|L&;dquhQbeZbKQ32lGthF{forX&EP*WSm~cR^8(C-iVvA74v1|
+zA!80>9%w^ez;AP?ejIBl;~a?C_Gz3+cdLUuThTDDw8D=7Pkme68v?%i#^l=64)-H}
+zG*f!)sgw8p%P%yc^NodnKK9WcuKCJqLflx`{qLrIVHtdJ8NB$}y3Uoem)4y9x)}e)
+zw=O`U(q*V!1>iY}5&L;X8KMEtp_BL|pA|*mrvMH7S5m_BP5AG2a1Lwc^W84aYclU7
+z_<uLWxlZPaBtFggPsVo=ujWK5o5ZiM;50IhlK7RJJEiX@@tw>W(qF|2{8E0wvE@M<
+zZ56ek=zGqNOyEuD^Lh3urRTy^@NZtPL!d2z_#Eh&=ZG`MRovt6LB_PUiMeOaXCe6p
+z{McN-t=k+!oAX-6CH&_7w{ab48NFx|pzU+O?M_AQd+>V%_{)&@QVjnx=(C_brTJgL
+zy{o`+O!@$)pyKP`&6v8R<r<yNYWcjT%{Joxpyor|5^xN-3AE)k59TqR&+Bsl5?-6*
+zG}=r+2Obr)J%!&WtR&5g;LrR)+BajeP1^x|uMhIZ^zSohKZbr(a30ZZIDcNp^<~In
+z+dholZopa48D3e?Tmel0K7E>Qoo-KGBHaM)zZ&b?O7Y`QK6x;or|!I;&R*{wJ>Zn<
+zqk&U`pBQ|*_|F#t=V(A09-X3Itva>37eq8&V(5j!oKraB6vK8Yab|VVt=ZF_Q#8Cf
+z#Sgw#bxQuclg|@LejVAb3n>>e4X#Uk`I=oUQXA>7q-zuZeY`L;8>9Ix3p7$&)2>Hs
+z{ycDpoQhqw1HXDf%SdHCYjj_5lnf27UEKL!wK;#m#Ccb?;|rrX*Y^C`e25c&^`m*W
+z=AsWFu2UR)YR++I=g@yc*CFN(F1W>D4t+4V9`R?#3!dwggAqw>@T<ht0fo=Y76#uY
+z-uGJISHkw~;*C#x&P-tLcZi>UCU66263Ix3Cx2A*3-uDDM07876g<Bcr|T5I*E?sI
+zi)?J@y2W?CI^$QJ*{WYJ7xQ_>5bd1Grk)xdbEm6zb<yBDMEQrd=lKQ5W-U*;PVpyO
+z%k|Q<Q&l;IxOOo)UUX`KY1b|u3kqn+dpvr?mY>hm%Z0%8%Lna}L);X`s8jTPk3&|f
+zMS7&g=RdkobpvPbV!*yI|B=2;TsmLzYtk={Lgx-~^|5)|tCPmaO^cVmBHQNuD!LZp
+zyT$D9OMFh<F!bHxzE4Q}XgPTQ&WJuGZcJ7kyGRu%n@5{?<j1vYA>^475Bxc4$dUX8
+z(4Vv@JxZJwBWX{=ZfVh%B3_G$@i=r)$~iRg1bHxVw~Oz5tKe4_Df3O>y2Sc_qix4^
+z-+QIqt{;OgL`i!L%632bS<U@*hw~BJrn7rikM6@D?6nI=U<=Mi#CK)?=Hlp~#TuiX
+zxL(kAi_g7QbP9ga*<baM1dPp7VqXWb6?@hpZ5CsZ5|2FMl!=}24bMBp*WO_KNv<P)
+z@R+k0%Igt-|Lp=g88|A)*k+<#V0E#5m~jl}9FZ;xe=_{iV&paQD^%SI!cF$^JY=_v
+z>pv~Se+*r>_{Cq>oM6H&Ies042A>wE7ZGcfy}m8|z~EPjKlr5Q+ePi>VUAfP{`c#i
+za{X}|(QN2@#p*I5#f7n|#+0<-dDtv1{^RLd0Nc{&G5f9-fBEy8RD6Hk^XTnLujeps
+zz2eLB%smJFz@2dmHsgVDRRpB7fBUbaA9J0BF}F;9#1F$x9pamvkW-}{OboV(@BOxe
+z;N^7>?2;Du{a_ltdZ>Y}OMLQ+#6JpJ))!}?Lw9!mo1q-|5Ap0%o7nrsStkg`zFkaz
+z!GkKiKZbT4VragAltDd+Tav!%e67G~0a)WR9oc{ElKepz;>5z_jO#fN7uvi-{O0f4
+z)vCQ1qiYxMxlTIME-gOs7d6LoWa7|tm!M0#cy89S%d>{ALww`=)Rp{+y8yd%iQ@O!
+zcLs@}>l90F!T0K=vZ5OXU8i_=)h-w2eE1*fu3;|i7FYj}ZTH0Rv{8@vhi{kd`Mq{^
+z#4Q$`GU?A?jMj>ge^U6-a*^ZeR}a{=BYD;vY}b|jVE^c&MHl!Gmlj_-G~-rl0mmGA
+z8`@Q3#T(kD@{YlGi*0Yz5ToUyYGCjk;<GQ>o+JIk;JU<4QM2crJ)S4|p2Ga!A-?p-
+zv>9zgx+#p`o#OtHidUa?%lrKDj60iim3|k|r%v&iv*k*Ks8F{a@uxcjdphht`MeAp
+z-XSJ>1K&rg(T0ijr(3vxhk2^5ET(wvhCX+S`~&dopk9kwk>6Y3*Dhwe{EAbi?Rccb
+zi;vSU7@Sgf)HvPZp$}H;Wlrt;N=WvkgVF-^!e<IVknS*Gl_>oTIbw`KT*jnD{1W7^
+z7QZp9^O9dU!g59F_6qu*7S|s`{?VB%>i-(?sWqw%?8V}U($UwNc=Dj-)-2mXWFuP^
+zAAHbKcFkC$fi>rNm72Ba*R8;}RBqr^)ta&AeNJ`O1bA7FbP#L74dxndSE~LjX33IU
+zp0zlJb>!nMklQDoa4IOu5PuX-Gh1L+QalQNsf5g$$>-MyDZrnJNb=+2W1KxLS9vU1
+zFU&c?oKpoSS=3o2yL!a3D;3AC)~qsBg#Mtg*mVos_&XE|IUio0XM)r!*kucPSK!U$
+zS+7B=3yW558R}q_??>NQG1ih&tQpKu=wyG*Lgj#tlXiX54z>C;waVlt#2#p0F48z<
+zXF=%-lR$P*ua;}zQ_EPWF0F^HPqS0I`b&$Fs(;Y(%Wl~XDt@J2*=35Cf%`vw{CGZp
+zq!nLjcx@ml-g-hy2}Mg1fBH!zv<9&U7OewN8DinPjpFiFOkT|txn?j_SM!^aHbA0~
+zqa^Qki$j=oYO-hVP121_92m2v?V3}xin0iX@05%FLT1~|$5Io+>2;yZao8wS%}d`%
+za?9s82wC^Gx`nZh+Nm1ZvQaX$q<wG1=cc5e5IKZAGP^Sf*Rm?^QOBzdTGLLj;5cRF
+z#(o7sH|rQzPN;0rPo%TQs1UqpoH=}J-Yns7gL#5XbI<4R6%(xZTk1tSkBHpk2dtc4
+z0YFPTVEUo9Rg(~8aX}6@wNgI+K7q`PC}Ve#OBhs&Q_>o6>}khhAzJkp9VC^F7za9v
+zr4|^`SV6(<;*f)kq&$g%t<pxc?2ytJ>+`4!8HSnsVX@Em^i)q~CFCL>k&Ct^`-p>-
+z;dwRQaE?~|Y5;#VK`F7dic>&MMK@kViRc!#q98b8>8cJo^$E;|KIUe~i-^@qhHN?C
+z*FblVV5JwQF>*5bA(3agu339OKJlo^L~;p2C21O%2y-d&#;k=A!D<Ek!Z!KGpUB;2
+zo9#wU?)DpnZAK4HynpBI33?B5fejl+-NCA&MJEhhq)lr&<`(jcsoj#$(8W}3Nte_7
+z26kF|IXw5PZndJ79wny`I5B+B4J;cS!@>$<unoRdaWQUkkRv8H88(btY;N^Y2g66U
+z@8F=yeF5o@(<uKVH_Ye1(BQ*0xgd%tGDz~utHCUoL&!>vXY7K*glElq{xqC#(X!`l
+z*JDj0>xYtKW3FQTz<JXzp>Ic=#RV)pt$wxU>Zb?Vg@RL)0fTAH#82h{k&`Pscr;25
+z2towYLDd?r2$NW5iI;hocvP<J8foJ+|0DJkF~pqHboa0W;#hOOR0_OG({5QNpKyvR
+z1XXWWP^}{q*XG=rVAqW8)o@{ZfkvY{yZUWC`-S$Bvu(zjKw85bodFRt6zali0G(k8
+zBqWw9*gz<tbg=xYrNTL5eH^x$L3*+fo^Da2Yu3QLTMg>Ax0S5eYj~7jwszarT-BL*
+zxPLAPD!aCAoAv$7tha4)Vt;L}|B(ZSatC*BvmZg;eL?J#D_Pb3WP$`Utoo*rfM_k0
+z6b<vdU!HcD0OcM{e1=!Gh(-H+$lA7z-H`UNK+SFz9M3w=a-^x{@#7imkb|r&C+^IX
+zHQB^DYL_bT9O(PiXsleUvvsPjYLk|V%}z`&r}7J~=h42*y66&wqf%4_9|}TGuU)|q
+zrtsm(a3}_opRx90P!{0KgD5AF1nIR!pEEFwj5)^RbR5Xx^N=f~-y(O~Mdaoq)cLe{
+zq7HB8TsG^@W2Sx*!Jvy~q<+j!HLRL5);LBCgD#`UWN31W$WbCX7=IZ;=mrZQY6BXq
+zbEN>y7BTH|DNZd5D23!KQ?2?{=I;;3YA-r{fXxPoRWsVB>P{Uosw>D6jONyMZQt?G
+z&enAt=5<!iMLR%kqiT?S*ru4~HU<0ME5@)pQPUkSdLEF!gFK{mAZkWVqC`ZEQ#dkR
+zpMf!0oHFalQk^50$WIxpM38a91cok{y$vXXq=W3%)ChHfHWfB9WZ$XhI|cVPP=I5l
+z0*8SL)xa!lxK1O@R2VC)EV%1YQ*}Q4CEWa=#dQ`5uoVzmQf_!Y+>feQ7D7l2rP}Pn
+z{hkj$E5QS>{^>^@z9F8Y<z@x6(d+3|VvM^NW~&nUd|#L;!T|@lY!=PiP{{18=JOBS
+ztPR!`RNqiPA~;3SyvmoFSZA#LHaC*sdB|P;(rEo*Ld#4p(_V=wc=e(zE6R&XW1_><
+zheb?+H*Ur_=kvC*g<KH0$RoGl#e|C`b3lQn8?r3~mS-`IGB_n7+?-)O7@IF?R9Tj(
+z!N}mAT5z$Y8YsC6QVZ3_axAk}PzAZ$WE5a1qBfIwwd17u%wPfHEMywiKV`F;mN&8f
+zH5#KoivB^dhr3VYPo?O#7WWpRHkORYc^F&XP}H(6)N&<h;_fEYyDVMNO4~SUx(PJ_
+z=0|R!QkLG@k@7O5Voa~*jT-tkO8{2K$nCnwmst$q3)jKC<{YJZYDX!fc6HXvF^2Za
+zuwg&n*~*7weoMP<YVf`I?OxV2*f9$|8x7vkiYFwheKh()Q!JQU`48NDU5RZpcUG-k
+zrfqBrB-WR?R&CvaOhOOspkdVJ8_a}iiaAH-^dwK{e|PiRMGiCO9<zK>P9ARO{6AD~
+zYV>YWx#eLi`mOCP*o&bZq(jnO)OL~a3%aUYOd5Y3kZpOTf^2!uGI3Sq!>va4`C+bg
+zD;_nl&7ywVKZ@uq2R3#{kR#xev7%sW(Lw2jP|%4Q_P$pf!fqrOVA7zXI>H!8GOo8r
+zv1qop!V;8ank*Mkjqq6wcJVOKnf!fXT<%;#ClpoKS(Tw24cG?g-SP(f{T6#0*y6;N
+zh;+U=xzEcO8EWNwYQKzK;`V1#qwP0uQ-b|qC2rc)EF)>h&D&twz?Nx)q#^M*a+Y#g
+znVq7Hiei-NsZvVb<E)JiMSED`_LMGaq*{6x$TEprrxk1vsQpG+@qw{vtSV9YKsSS}
+zQ*LHi_B5W#uxO$EcB;D0jxD~Y>#kSaYHXmlE9u(NDCYCiYA=CuP+ZA9T$AJEPN{8q
+zSbCsQi`pfjt%G6`d$F<xMG4HpS<b<zn|~74Dinj1EBAxV{>7~-d(IlW`X}Ht{DoSD
+z3}ByK{R4Qgdu-Yd0>5;O!Ff!E*s&QrgW}|RKWJ}zS)kSgTj?iy23A9aEiD)s8_6yT
+zM=tzu8+$YypJi7KE%t8oT$0Z}5v>_wK@D3hx5(SiWeS!IH5il+?P3oB^&&L$YoUFS
+zDx6Y<>$mv+q$zA~vgL|7Dm9!EsS}&Ts^L{))rohAUw*cTXF;2A<}*>A`Ti2|ILT{1
+zlO=vgp4*1+7HuasiS%$<q;c*U?h!qb51);bZc@`v;Y>b!CQE!p<N1CK@qETg{3(rp
+zTI2aVj`$^we_rGHyo~slHU6ADuN_`1)=K$&j>P+y_5CY2Q_cl_eO;e#;Ed<5_^Z~T
+za;<q_G&g3=J5?@=tZZgzduHhUJF=|X4*>BISbTfd+Wx^^+js67`hc}#=%H-)T0WKf
+zY(BphZ{(~<ao<)Qe1<|><@EIk&V2UA_aph7co64%#62f)!h5=7Voh!ZUk#GSl0Ii~
+z?gsSXj-j<cy9Lix3@zpG_aGj48=5}JuPvl`3HMWgh+kVsI{*#0;QcT1pf5!H+C!Q_
+z$*&{i$9J)k{5nF~A<3`3iJyfBN=Cn(c&3(a#{(vPOvuixoWeu<sg)YqaVB&E20%xk
+z{RmSU_%0C-+HxFl46p>a2;ewB4Pc**+^i^yGzJ8&C68wzmwtN|S5(0Q7#n4QG3|EC
+zb}Pbm*Fj9bH|^NQw6kL4Ff99Nq(N`_vu$dHXv5F8DL%(O2jFv99^_F0kS~85`I~=5
+zy{%tS@4gm#TX-61^cj%%5or2YlKonVeyQ<m!#UA68W)G@-_!WL5zRSnhG%08TmsLe
+zk458QNgq>Vmh{=>V;}{2!&(OwQ}O;pF~GcbJ2BAL#IJP>B>BZ-fHB`Cv}wd}6Thy|
+zHd)!<PDz{OmkMci%NR|E{JbW9>5vw6C}KX<f?sz?lau`L1RXZx@k|rHRUs{&p@3g^
+z3w}Kz&6wnON67Db6Tdq`+HuLRrv<;&A<cy3cW20N966DPiNiiT6*s;$3EC~~t3%po
+ze0xKh!;)WbNW*s#M`HXeyj*VhO-cWcUN+`)?m=-^c)uul-4*hB3-^Z;yw--abCMT6
+zrqD+(p2sr}5?bX#=EIbRZk!1{8dl>>=mo3++yz(*;Cr0}zQ;%y(=dfIf$xA3I7btf
+zG@Qkmz;|>m1NaV=kg>je&fN@}VSoo9uU7z906l0o1UL*h0pNEA7Xdc_yWtDTe0MmJ
+zr_aD98!*2QgBGmh!FNO%$2nlkxLCqNJ7iZ)a}n)W=LEVPf1lRBhe2a}C5KKK9(~N2
+zm=6t)Ynlh;Q8xA9dm8-Bxr6V=@OKU^437cHqb=mI8B-l)-<n5!&ZQphA&>Ff<`K_B
+z<k1oGIC<MV;(3ZT?F@Omta<SLwMKi4Cu|zeU*yph^0;!_JmUF{JW?T#6y7_bO>eD7
+zJnxZ5I^;2Q+dSfVkvzIX9+NlW0ds^tb{N%_@sAO4663N8?-8kk@6a^*2j2&$eH;6D
+zK4$mJ`Zse$eC}o4)B#|w=mIcbqyfwos{n)WS-vN?1b7|r7J%=*aZVcn@LeCiQ_gp@
+zmjFB%E3B{10otM12;el}Rlqv5=X-w70j>bZHwQY?-_0U`&7$u`p2Nh>d5rIlqq#iH
+zIP!vV(j4355ydv&TfZ3(6WhtUI45J<$b1t#l671|4CheEDD}iOye}T7odZ6S5szES
+zQ1vgHK8udT+hs*_e46hF$Mi>oCZ{l-IJa=785HrDqzqLLP{!+M7nd<8;<3j%L(TQ1
+z9q8fTNcTQ?m>DP55L?=#n#9bLS#UQr!!pOhn-m){qWSS%dD`_vjCT&BXxinZ4@7Zu
+z813RZGq3V}ee!rV#$zxMH|$GPlU#4;%OEnckv9epOt-5V0_?;(d`A_RcdM9T+{9ys
+zbL={d#V~;H+{$kia6SXzJAPL+yp1!z^Oyqg+YKH$z$pONVQ&I9qLbr*V}R!Y7Xg@Z
+z#0Ve&4B~nabfzz=HjZND8T4fs_vt5$lR;R`&~kkkUrU~8qK(gWq&41$IlhTD9uK6A
+z)|4ox8gz)q0BNHb$TiW%V}P`gFE6Q2CBxY2OZYwgGg^ll|6Fb?nFEJmBYwBS?@##s
+z48J28fXxUzXy-}5NdVVfuLHQg<ybMkja?hpU>3e-WB%bcC?F5lY_}SZakLxOycKQZ
+zctkdyYoP7JtYh?vuiN8mg19YMKk^$Le(%HYV+cIhuOfi!F#2(`uf_Hv^mlt~Lw)-i
+zeC_u3A|fAq3H(ODhu=-9{>S^2^qZ@?|HjYzMBK-?=1{hZ_kS>vUz5INJ_wHZ#dB(F
+z-?~{Y-Q1gufn+YFekzwH^^50H>ZjICFp0=&evz%?`IG$A`Yy>YURRJ`l=GVXCz&6&
+zpa!AuCi%tJVH4mNt=UdOzYEk8pvG?b_1JSweTlEf*cY`POUiCskFAmVL7X_(#4o-c
+zBR{ovOY&QOP4;>Nzd^itZenXr=FoMa?CTA*ePUfm>mj>uX<ysIj_X63isW~9$gdX@
+z`Y`%r?AV79FtP*5Z+#1X8$z0+lHbOV-yry<68tuXw8tdB4U#swR|1K8|M7(6w<+W|
+z2Y#<6_-zVlPfC9GNLuc>njAbR?hR>9Nq+Z+{LVJ?mpO{S{KUN?0&_Ki^RAhDIsdX=
+zCENjsuWz}=HS1fhao20ufHUD94fo>ATu<P)ef&<6z;6o)tU(Fq@teSWPT;qXT;~z4
+z;Wy!J0Kc~+^l9Mx_XK|PNO+S0g@ZYD9Kf3SdB8=$4FK22teri;vjDD-uK{`>CktR*
+zehTms;4%OyP7DDi04D%v0Ivex0$9)+)2!IYK7h9w&&~Kx3u|&wy)bzfWZ=H>w`9FQ
+z+9=;Y(?lDepGX_!@^ekJ$y}b+`5B_c>!9Vq+>7oCE0N2&AB;}u!@_n*a~_Z8eQfq8
+z_GXf`aWdxzdTS->dt+@J)w|C$(I#u-HCQ`RcOGX!o5I=f?Mu|i%n7RIPR3k3pHt7M
+zmc81<FP_)QPt6lae(`)xeo?O8xUNyZcwQ$zHBTh@EuYWFn)tQO=ShCae4f@hn)W*Z
+zemwYXGHseo?5`EE*24~#qyP<Qm)oaL?z^$(kM`aA)~mVgik6Yg@uXFGn_>=wHoiW{
+zCUQLWSr_Vau7P$=>Tl-6#=Ng`Ic1!^JDK+f8}fd-J(?pff;Op7JpWT4WH~a$VQom-
+zhXyr%8LtPKXIt$JaDU)-_Yz?RnQQOHnR%AqLoEULT{*vvz6#)X?EL<m-%InGbOOKe
+zCh)s#0>ASnoB{Az0oU{VMw{Q&Gl!aQwAnxAwn@NAz*zw2rndnDpyRWn6M!=S?nUr<
+eq6NbsO^FKN8NfNf4L~1q<~ZOK;3dEn!2bcT+}~FK
+
+literal 0
+HcmV?d00001
+

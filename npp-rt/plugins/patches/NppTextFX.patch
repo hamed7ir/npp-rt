@@ -1,0 +1,18 @@
+diff --git a/SRC/Poppad/Popfind.cpp b/SRC/Poppad/Popfind.cpp
+index a1970fc..8cd648c 100644
+--- a/SRC/Poppad/Popfind.cpp
++++ b/SRC/Poppad/Popfind.cpp
+@@ -49,7 +49,13 @@
+ extern "C" {
+ #endif
+ 
++#ifdef __cplusplus
++}
++#endif
+ extern BOOL g_fOnNT;
++#ifdef __cplusplus
++extern "C" {
++#endif
+ //extern HINSTANCE g_hInstance;
+ 
+ #if NPPDEBUG && 0 /* 1=test Win9x functions, 0=normal usage */

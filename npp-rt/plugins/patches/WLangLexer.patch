@@ -1,0 +1,13 @@
+diff --git a/src/WLang.cpp b/src/WLang.cpp
+index ec9454b..87692a5 100644
+--- a/src/WLang.cpp
++++ b/src/WLang.cpp
+@@ -23,7 +23,7 @@
+ #include "LexerBase.h"
+ 
+ using namespace std;
+-static struct NppData nppData;
++// (RT) was: static struct NppData nppData;  -- duplicate of the extern in WLang.h/NppFunctions.cpp
+ 
+ using namespace WLang;
+ 

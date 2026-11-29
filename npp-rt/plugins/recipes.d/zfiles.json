@@ -1,0 +1,1913 @@
+{
+ "AnalysePlugin": {
+  "copy": [
+   [
+    "changes.txt",
+    "changes.txt"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "manual.txt",
+    "manual.txt"
+   ],
+   [
+    "readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "BigFiles": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ]
+  ]
+ },
+ "CollectionInterface": {
+  "copy": [
+   [
+    "README.md",
+    "doc/README.md"
+   ],
+   [
+    "license.txt",
+    "doc/license.txt"
+   ]
+  ],
+  "patches": [
+   "CollectionInterface.patch"
+  ],
+  "note": "rt: its modal dialogs closed with EndDialog + DestroyWindow, and About's commands fell through into WM_DESTROY (it destroyed itself while starting): About ended notepad++ on the surface 2"
+ },
+ "ColumnsPlusPlus": {
+  "copy": [
+   [
+    "CHANGELOG.md",
+    "CHANGELOG.md"
+   ],
+   [
+    "LICENSE.txt",
+    "LICENSE.txt"
+   ],
+   [
+    "help.htm",
+    "help.htm"
+   ],
+   [
+    "source.txt",
+    "source.txt"
+   ]
+  ]
+ },
+ "ComparePlus": {
+  "copy": [
+   [
+    "res/localization/bulgarian.json",
+    "localization/bulgarian.json"
+   ],
+   [
+    "res/localization/chineseSimplified.json",
+    "localization/chineseSimplified.json"
+   ],
+   [
+    "res/localization/english.json",
+    "localization/english.json"
+   ],
+   [
+    "res/localization/french.json",
+    "localization/french.json"
+   ],
+   [
+    "res/localization/german.json",
+    "localization/german.json"
+   ],
+   [
+    "res/localization/korean.json",
+    "localization/korean.json"
+   ]
+  ]
+ },
+ "Compose": {
+  "copy": [
+   [
+    "CHANGELOG.md",
+    "CHANGELOG.md"
+   ],
+   [
+    "LICENSE.txt",
+    "LICENSE.txt"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "compose-default.jsonc",
+    "compose-default.jsonc"
+   ],
+   [
+    "help.htm",
+    "help.htm"
+   ],
+   [
+    "userdefinitions-model.jsonc",
+    "userdefinitions-model.jsonc"
+   ]
+  ]
+ },
+ "FWDataViz": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "src/Resources/Sample Data Files/AYM00089664.dly",
+    "Samples/AYM00089664.dly"
+   ],
+   [
+    "src/Resources/Sample Data Files/IPAC_ANSI.txt",
+    "Samples/IPAC_ANSI.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/IPAC_Unicode.txt",
+    "Samples/IPAC_Unicode.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/MultiGSN.txt",
+    "Samples/MultiGSN.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/MultiLineGSN.txt",
+    "Samples/MultiLineGSN.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/Ouroboros.txt",
+    "Samples/Ouroboros.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/ghcnd-stations.txt",
+    "Samples/ghcnd-stations.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/icd10cm_codes_2021.txt",
+    "Samples/icd10cm_codes_2021.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/icd10cm_order_2021.txt",
+    "Samples/icd10cm_order_2021.txt"
+   ],
+   [
+    "src/Resources/Sample Data Files/icd10pcs_codes_2021.txt",
+    "Samples/icd10pcs_codes_2021.txt"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_FieldTypes.ini",
+    "default_FieldTypes.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_FoldStructs.ini",
+    "default_FoldStructs.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Preferences.ini",
+    "default_Preferences.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Themes.ini",
+    "default_Themes.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Visualizer.ini",
+    "default_Visualizer.ini"
+   ]
+  ]
+ },
+ "FallingBricks": {
+  "copy": [
+   [
+    "change.log",
+    "change.log"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "FileTools": {
+  "copy": [
+   [
+    "filetools-1.3.1.7/src/help.txt",
+    "help.txt"
+   ]
+  ]
+ },
+ "FixParser": {
+  "copy": [
+   [
+    "THIRD_PARTY_NOTICES.md",
+    "THIRD_PARTY_NOTICES.md"
+   ],
+   [
+    "third_party/quickfix-spec/FIX40.xml",
+    "dictionaries/FIX40.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX41.xml",
+    "dictionaries/FIX41.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX42.xml",
+    "dictionaries/FIX42.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX43.xml",
+    "dictionaries/FIX43.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX44.xml",
+    "dictionaries/FIX44.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX50.xml",
+    "dictionaries/FIX50.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX50SP1.xml",
+    "dictionaries/FIX50SP1.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIX50SP2.xml",
+    "dictionaries/FIX50SP2.xml"
+   ],
+   [
+    "third_party/quickfix-spec/FIXT11.xml",
+    "dictionaries/FIXT11.xml"
+   ],
+   [
+    "resources/dictionaries/NOTICE.txt",
+    "dictionaries/NOTICE.txt"
+   ]
+  ]
+ },
+ "ForeLexer": {
+  "copy": [
+   [
+    "docs/AUTODETECTION.md",
+    "doc/AUTODETECTION.md"
+   ],
+   [
+    "docs/AUTODETECTION.ru.md",
+    "doc/AUTODETECTION.ru.md"
+   ],
+   [
+    "docs/AUTOMATIC-THEMES.md",
+    "doc/AUTOMATIC-THEMES.md"
+   ],
+   [
+    "docs/AUTOMATIC-THEMES.ru.md",
+    "doc/AUTOMATIC-THEMES.ru.md"
+   ],
+   [
+    "docs/BYTE-STABILITY.md",
+    "doc/BYTE-STABILITY.md"
+   ],
+   [
+    "docs/BYTE-STABILITY.ru.md",
+    "doc/BYTE-STABILITY.ru.md"
+   ],
+   [
+    "CHANGELOG.md",
+    "doc/CHANGELOG.md"
+   ],
+   [
+    "CHANGELOG.ru.md",
+    "doc/CHANGELOG.ru.md"
+   ],
+   [
+    "docs/INSTALLATION.md",
+    "doc/INSTALLATION.md"
+   ],
+   [
+    "docs/INSTALLATION.ru.md",
+    "doc/INSTALLATION.ru.md"
+   ],
+   [
+    "LICENSE",
+    "doc/LICENSE"
+   ],
+   [
+    "docs/PLATFORM-COLORS.md",
+    "doc/PLATFORM-COLORS.md"
+   ],
+   [
+    "docs/PLATFORM-COLORS.ru.md",
+    "doc/PLATFORM-COLORS.ru.md"
+   ],
+   [
+    "docs/PLUGINS-ADMIN-INSTALLATION.md",
+    "doc/PLUGINS-ADMIN-INSTALLATION.md"
+   ],
+   [
+    "docs/PLUGINS-ADMIN-INSTALLATION.ru.md",
+    "doc/PLUGINS-ADMIN-INSTALLATION.ru.md"
+   ],
+   [
+    "docs/PLUGINS-ADMIN-READINESS.md",
+    "doc/PLUGINS-ADMIN-READINESS.md"
+   ],
+   [
+    "docs/PLUGINS-ADMIN-READINESS.ru.md",
+    "doc/PLUGINS-ADMIN-READINESS.ru.md"
+   ],
+   [
+    "README.md",
+    "doc/README.md"
+   ],
+   [
+    "README.ru.md",
+    "doc/README.ru.md"
+   ],
+   [
+    "docs/RELEASE-NOTES.md",
+    "doc/RELEASE-NOTES.md"
+   ],
+   [
+    "docs/RELEASE-NOTES.ru.md",
+    "doc/RELEASE-NOTES.ru.md"
+   ],
+   [
+    "docs/RELEASING.md",
+    "doc/RELEASING.md"
+   ],
+   [
+    "docs/RELEASING.ru.md",
+    "doc/RELEASING.ru.md"
+   ],
+   [
+    "docs/TESTING.md",
+    "doc/TESTING.md"
+   ],
+   [
+    "docs/TESTING.ru.md",
+    "doc/TESTING.ru.md"
+   ],
+   [
+    "THIRD_PARTY_NOTICES.md",
+    "doc/THIRD_PARTY_NOTICES.md"
+   ],
+   [
+    "THIRD_PARTY_NOTICES.ru.md",
+    "doc/THIRD_PARTY_NOTICES.ru.md"
+   ],
+   [
+    "docs/UB-MODE-REVIEW.md",
+    "doc/UB-MODE-REVIEW.md"
+   ],
+   [
+    "docs/UB-MODE-REVIEW.ru.md",
+    "doc/UB-MODE-REVIEW.ru.md"
+   ],
+   [
+    "docs/USER-GUIDE.md",
+    "doc/USER-GUIDE.md"
+   ],
+   [
+    "docs/USER-GUIDE.ru.md",
+    "doc/USER-GUIDE.ru.md"
+   ],
+   [
+    "vendor/LICENSE.Lexilla.txt",
+    "doc/licenses/LICENSE.Lexilla.txt"
+   ],
+   [
+    "vendor/LICENSE.Notepad++.txt",
+    "doc/licenses/LICENSE.Notepad++.txt"
+   ],
+   [
+    "vendor/LICENSE.Scintilla.txt",
+    "doc/licenses/LICENSE.Scintilla.txt"
+   ],
+   [
+    "vendor/LICENSE.libcxx.txt",
+    "doc/licenses/LICENSE.libcxx.txt"
+   ],
+   [
+    "vendor/LICENSE.libcxxabi.txt",
+    "doc/licenses/LICENSE.libcxxabi.txt"
+   ],
+   [
+    "vendor/LICENSE.libunwind.txt",
+    "doc/licenses/LICENSE.libunwind.txt"
+   ],
+   [
+    "examples/Folding-edge-cases.fore",
+    "examples/Folding-edge-cases.fore"
+   ],
+   [
+    "examples/Fore-autodetect-demo.txt",
+    "examples/Fore-autodetect-demo.txt"
+   ],
+   [
+    "examples/Fore-demo.fore",
+    "examples/Fore-demo.fore"
+   ],
+   [
+    "styles/ForeLexer-Dark.xml",
+    "presets/ForeLexer-Dark.xml"
+   ],
+   [
+    "styles/ForeLexer-Light.xml",
+    "presets/ForeLexer-Light.xml"
+   ],
+   [
+    "qa/autodetect-validation.json",
+    "qa/autodetect-validation.json"
+   ],
+   [
+    "qa/core-validation.json",
+    "qa/core-validation.json"
+   ],
+   [
+    "qa/detection-validation.json",
+    "qa/detection-validation.json"
+   ],
+   [
+    "qa/theme-validation.json",
+    "qa/theme-validation.json"
+   ],
+   [
+    "validation.json",
+    "validation.json"
+   ]
+  ]
+ },
+ "FormatSQL": {
+  "copy": [
+   [
+    "formatsql-1.3.2.18/src/help.txt",
+    "help.txt"
+   ]
+  ]
+ },
+ "GedcomLexer": {
+  "copy": [
+   [
+    "Config/GedcomLexer.xml",
+    "Config/GedcomLexer.xml"
+   ],
+   [
+    "Samples/functionList.xml",
+    "Samples/functionList.xml"
+   ],
+   [
+    "Doc/install.txt",
+    "install.txt"
+   ],
+   [
+    "Doc/license.txt",
+    "license.txt"
+   ]
+  ]
+ },
+ "GotoLineCol": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "src/UnicodeData/UnicodeBlocks.csv",
+    "UnicodeBlocks.csv"
+   ],
+   [
+    "src/UnicodeData/UnicodeData.ini",
+    "UnicodeData.ini"
+   ]
+  ]
+ },
+ "HTMLTag": {
+  "copy": [
+   [
+    "CONTRIBUTING.textile",
+    "Doc/CONTRIBUTING.textile"
+   ],
+   [
+    "NEWS.textile",
+    "Doc/NEWS.textile"
+   ],
+   [
+    "README.textile",
+    "Doc/README.textile"
+   ],
+   [
+    "dat/HTMLTag-dialogs.ini",
+    "HTMLTag-dialogs.ini"
+   ],
+   [
+    "dat/HTMLTag-entities.ini",
+    "HTMLTag-entities.ini"
+   ],
+   [
+    "dat/HTMLTag-localizations.ini",
+    "HTMLTag-localizations.ini"
+   ]
+  ]
+ },
+ "HiddenLexers": {
+  "copy": [
+   [
+    "README.md",
+    "doc/README.md"
+   ],
+   [
+    "license.txt",
+    "doc/license.txt"
+   ]
+  ]
+ },
+ "Linter++": {
+  "copy": [
+   [
+    "src/Linter++.xsd",
+    "Linter++.xsd"
+   ],
+   [
+    "tools/markdown-linter.ps1",
+    "markdown-linter.ps1"
+   ],
+   [
+    "tools/powershell-linter.ps1",
+    "powershell-linter.ps1"
+   ],
+   [
+    "tools/remark-linter.ps1",
+    "remark-linter.ps1"
+   ]
+  ]
+ },
+ "MarkdownTableEditor": {
+  "copy": [
+   [
+    "LICENSES/GPL-3.0-or-later.txt",
+    "LICENSES/GPL-3.0-or-later.txt"
+   ],
+   [
+    "LICENSES/LGPL-3.0-or-later.txt",
+    "LICENSES/LGPL-3.0-or-later.txt"
+   ],
+   [
+    "LICENSES/Scintilla.txt",
+    "LICENSES/Scintilla.txt"
+   ],
+   [
+    "NOTICE.md",
+    "NOTICE.md"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.FIRST",
+    "readme.FIRST"
+   ]
+  ]
+ },
+ "MultiReplace": {
+  "copy": [
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "help_formula_support_dark.html",
+    "help_formula_support_dark.html"
+   ],
+   [
+    "help_formula_support_light.html",
+    "help_formula_support_light.html"
+   ],
+   [
+    "languages.ini",
+    "languages.ini"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ]
+  ]
+ },
+ "NWScript-Npp": {
+  "copy": [
+   [
+    "src/Lexers/Config/NWScript-Npp.xml",
+    "NWScript-Npp.xml"
+   ],
+   [
+    "src/Lexers/Config/overrideMap.xml",
+    "functionList/overrideMap.xml"
+   ],
+   [
+    "src/Lexers/Config/autoComplete.xml",
+    "autoCompletion/nwscript.xml"
+   ],
+   [
+    "src/Lexers/Config/functionList.xml",
+    "functionList/nwscript.xml"
+   ]
+  ]
+ },
+ "NestedDSV": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_FieldTypes.ini",
+    "default_FieldTypes.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_FoldStructs.ini",
+    "default_FoldStructs.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Preferences.ini",
+    "default_Preferences.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Themes.ini",
+    "default_Themes.ini"
+   ],
+   [
+    "src/Resources/Default Ini Files/default_Viewer.ini",
+    "default_Viewer.ini"
+   ]
+  ]
+ },
+ "NppAIAssistant": {
+  "copy": [
+   [
+    "docs/DEVELOPMENT_LOG.md",
+    "doc/NppAIAssistant/DEVELOPMENT_LOG.md"
+   ],
+   [
+    "LICENSE",
+    "doc/NppAIAssistant/LICENSE"
+   ],
+   [
+    "README.md",
+    "doc/NppAIAssistant/README.md"
+   ],
+   [
+    "README_zh-TW.md",
+    "doc/NppAIAssistant/README_zh-TW.md"
+   ],
+   [
+    "docs/SECURITY_REMEDIATION.md",
+    "doc/NppAIAssistant/SECURITY_REMEDIATION.md"
+   ],
+   [
+    "docs/SECURITY_VERIFICATION.md",
+    "doc/NppAIAssistant/SECURITY_VERIFICATION.md"
+   ],
+   [
+    "docs/USAGE.md",
+    "doc/NppAIAssistant/USAGE.md"
+   ]
+  ]
+ },
+ "NppExec": {
+  "copy": [
+   [
+    "NppExec/src/npp_files/Notepad_plus_msgs.h",
+    "NppExec/Notepad_plus_msgs.h"
+   ],
+   [
+    "NppExec/src/npp_files/Scintilla.h",
+    "NppExec/Scintilla.h"
+   ],
+   [
+    "NppExec/src/npp_files/menuCmdID.h",
+    "NppExec/menuCmdID.h"
+   ],
+   [
+    "docs/NppExec.txt",
+    "doc/NppExec/NppExec.txt"
+   ],
+   [
+    "docs/NppExec_HelpAll.txt",
+    "doc/NppExec/NppExec_HelpAll.txt"
+   ],
+   [
+    "docs/NppExec_Manual/0. Title Page.html",
+    "doc/NppExec/NppExec_Manual/0. Title Page.html"
+   ],
+   [
+    "docs/NppExec_Manual/1.1.html",
+    "doc/NppExec/NppExec_Manual/1.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/1.2.html",
+    "doc/NppExec/NppExec_Manual/1.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/1.3.html",
+    "doc/NppExec/NppExec_Manual/1.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/1.html",
+    "doc/NppExec/NppExec_Manual/1.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.1.html",
+    "doc/NppExec/NppExec_Manual/2.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.2.html",
+    "doc/NppExec/NppExec_Manual/2.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.3.html",
+    "doc/NppExec/NppExec_Manual/2.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.4.html",
+    "doc/NppExec/NppExec_Manual/2.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.5.html",
+    "doc/NppExec/NppExec_Manual/2.5.html"
+   ],
+   [
+    "docs/NppExec_Manual/2.html",
+    "doc/NppExec/NppExec_Manual/2.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.1.html",
+    "doc/NppExec/NppExec_Manual/3.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.2.html",
+    "doc/NppExec/NppExec_Manual/3.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.3.html",
+    "doc/NppExec/NppExec_Manual/3.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.4.html",
+    "doc/NppExec/NppExec_Manual/3.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.5.html",
+    "doc/NppExec/NppExec_Manual/3.5.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.6.html",
+    "doc/NppExec/NppExec_Manual/3.6.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.7.html",
+    "doc/NppExec/NppExec_Manual/3.7.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.1.html",
+    "doc/NppExec/NppExec_Manual/3.8.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.2.html",
+    "doc/NppExec/NppExec_Manual/3.8.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.3.html",
+    "doc/NppExec/NppExec_Manual/3.8.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.4.html",
+    "doc/NppExec/NppExec_Manual/3.8.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.5.html",
+    "doc/NppExec/NppExec_Manual/3.8.5.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.8.html",
+    "doc/NppExec/NppExec_Manual/3.8.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.9.html",
+    "doc/NppExec/NppExec_Manual/3.9.html"
+   ],
+   [
+    "docs/NppExec_Manual/3.html",
+    "doc/NppExec/NppExec_Manual/3.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.0.html",
+    "doc/NppExec/NppExec_Manual/4.0.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.1.html",
+    "doc/NppExec/NppExec_Manual/4.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.2.html",
+    "doc/NppExec/NppExec_Manual/4.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.3.html",
+    "doc/NppExec/NppExec_Manual/4.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.4.html",
+    "doc/NppExec/NppExec_Manual/4.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.5.html",
+    "doc/NppExec/NppExec_Manual/4.5.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.1.html",
+    "doc/NppExec/NppExec_Manual/4.6.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.10.html",
+    "doc/NppExec/NppExec_Manual/4.6.10.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.11.html",
+    "doc/NppExec/NppExec_Manual/4.6.11.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.12.html",
+    "doc/NppExec/NppExec_Manual/4.6.12.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.13.html",
+    "doc/NppExec/NppExec_Manual/4.6.13.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.14.html",
+    "doc/NppExec/NppExec_Manual/4.6.14.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.15.html",
+    "doc/NppExec/NppExec_Manual/4.6.15.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.16.html",
+    "doc/NppExec/NppExec_Manual/4.6.16.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.17.html",
+    "doc/NppExec/NppExec_Manual/4.6.17.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.18.html",
+    "doc/NppExec/NppExec_Manual/4.6.18.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.19.html",
+    "doc/NppExec/NppExec_Manual/4.6.19.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.2.html",
+    "doc/NppExec/NppExec_Manual/4.6.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.20.html",
+    "doc/NppExec/NppExec_Manual/4.6.20.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.3.html",
+    "doc/NppExec/NppExec_Manual/4.6.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.4.html",
+    "doc/NppExec/NppExec_Manual/4.6.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.5.html",
+    "doc/NppExec/NppExec_Manual/4.6.5.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.6.html",
+    "doc/NppExec/NppExec_Manual/4.6.6.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.7.html",
+    "doc/NppExec/NppExec_Manual/4.6.7.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.8.html",
+    "doc/NppExec/NppExec_Manual/4.6.8.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.9.html",
+    "doc/NppExec/NppExec_Manual/4.6.9.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.6.html",
+    "doc/NppExec/NppExec_Manual/4.6.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.7.1.html",
+    "doc/NppExec/NppExec_Manual/4.7.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.7.2.html",
+    "doc/NppExec/NppExec_Manual/4.7.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.7.3.html",
+    "doc/NppExec/NppExec_Manual/4.7.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.7.4.html",
+    "doc/NppExec/NppExec_Manual/4.7.4.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.7.html",
+    "doc/NppExec/NppExec_Manual/4.7.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.8.1.html",
+    "doc/NppExec/NppExec_Manual/4.8.1.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.8.2.html",
+    "doc/NppExec/NppExec_Manual/4.8.2.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.8.3.html",
+    "doc/NppExec/NppExec_Manual/4.8.3.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.8.html",
+    "doc/NppExec/NppExec_Manual/4.8.html"
+   ],
+   [
+    "docs/NppExec_Manual/4.html",
+    "doc/NppExec/NppExec_Manual/4.html"
+   ],
+   [
+    "docs/NppExec_Manual/5.html",
+    "doc/NppExec/NppExec_Manual/5.html"
+   ],
+   [
+    "docs/NppExec_Manual/About.html",
+    "doc/NppExec/NppExec_Manual/About.html"
+   ],
+   [
+    "docs/NppExec_Manual/Acknowledgment.html",
+    "doc/NppExec/NppExec_Manual/Acknowledgment.html"
+   ],
+   [
+    "docs/NppExec_Manual/FAQ.html",
+    "doc/NppExec/NppExec_Manual/FAQ.html"
+   ],
+   [
+    "docs/NppExec_Manual/NppExec Manual.html",
+    "doc/NppExec/NppExec_Manual/NppExec Manual.html"
+   ],
+   [
+    "docs/NppExec_Manual/NppExec_Guide.html",
+    "doc/NppExec/NppExec_Manual/NppExec_Guide.html"
+   ],
+   [
+    "docs/NppExec_Manual/Questions_suggestions.html",
+    "doc/NppExec/NppExec_Manual/Questions_suggestions.html"
+   ],
+   [
+    "docs/NppExec_Manual/images/4_6_18_Console_Highlight_Filters.png",
+    "doc/NppExec/NppExec_Manual/images/4_6_18_Console_Highlight_Filters.png"
+   ],
+   [
+    "docs/NppExec_Manual/images/4_6_18_NppExec_Console.png",
+    "doc/NppExec/NppExec_Manual/images/4_6_18_NppExec_Console.png"
+   ],
+   [
+    "NppExec/ConsoleIcon.ico",
+    "doc/NppExec/NppExec_Manual/images/ConsoleIcon.ico"
+   ],
+   [
+    "docs/index.html",
+    "doc/NppExec/NppExec_Manual/index.html"
+   ],
+   [
+    "docs/NppExec_Manual/main_layout.css",
+    "doc/NppExec/NppExec_Manual/main_layout.css"
+   ],
+   [
+    "docs/NppExec_Manual/main_ui.js",
+    "doc/NppExec/NppExec_Manual/main_ui.js"
+   ],
+   [
+    "docs/NppExec_Manual/search.js",
+    "doc/NppExec/NppExec_Manual/search.js"
+   ],
+   [
+    "docs/NppExec_Manual/show_matches.js",
+    "doc/NppExec/NppExec_Manual/show_matches.js"
+   ],
+   [
+    "docs/NppExec_Manual/style.css",
+    "doc/NppExec/NppExec_Manual/style.css"
+   ],
+   [
+    "docs/NppExec_Manual/toc.html",
+    "doc/NppExec/NppExec_Manual/toc.html"
+   ],
+   [
+    "docs/NppExec_Manual/topics.js",
+    "doc/NppExec/NppExec_Manual/topics.js"
+   ],
+   [
+    "docs/NppExec_TechInfo.txt",
+    "doc/NppExec/NppExec_TechInfo.txt"
+   ],
+   [
+    "docs/fparser-style.css",
+    "doc/NppExec/fparser-style.css"
+   ],
+   [
+    "docs/fparser.html",
+    "doc/NppExec/fparser.html"
+   ],
+   [
+    "docs/index-local.html",
+    "doc/NppExec/index-local.html"
+   ],
+   [
+    "docs/index.html",
+    "doc/NppExec/index.html"
+   ]
+  ]
+ },
+ "NppFTP": {
+  "copy": [
+   [
+    "docs/_layouts/default.html",
+    "doc/_layouts/default.html"
+   ],
+   [
+    "docs/css/stylesheet.css",
+    "doc/css/stylesheet.css"
+   ],
+   [
+    "docs/images/bg_hr.png",
+    "doc/images/bg_hr.png"
+   ],
+   [
+    "docs/images/blacktocat.png",
+    "doc/images/blacktocat.png"
+   ],
+   [
+    "docs/images/icon_download.png",
+    "doc/images/icon_download.png"
+   ],
+   [
+    "docs/images/sprite_download.png",
+    "doc/images/sprite_download.png"
+   ],
+   [
+    "docs/index.md",
+    "doc/index.md"
+   ],
+   [
+    "docs/license_NppFTP.txt",
+    "doc/license_NppFTP.txt"
+   ],
+   [
+    "docs/license_OpenSSL.txt",
+    "doc/license_OpenSSL.txt"
+   ],
+   [
+    "docs/license_TiXML.txt",
+    "doc/license_TiXML.txt"
+   ],
+   [
+    "docs/license_UTCP.htm",
+    "doc/license_UTCP.htm"
+   ],
+   [
+    "docs/license_ZLIB.txt",
+    "doc/license_ZLIB.txt"
+   ],
+   [
+    "docs/license_libssh.txt",
+    "doc/license_libssh.txt"
+   ]
+  ]
+ },
+ "NppJavaPlugin": {
+  "copy": [
+   [
+    "license.txt",
+    "license.txt"
+   ]
+  ]
+ },
+ "NppJumpList": {
+  "copy": [
+   [
+    "JumpList-1.2.2.10/readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "NppMarkdownFeatures": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "NppMarkdownNext": {
+  "copy": [
+   [
+    "License.txt",
+    "License.txt"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "NppMenuScripts": {
+  "copy": [
+   [
+    "support/i18n.json",
+    "i18n.json"
+   ],
+   [
+    "support/menu-helper.js",
+    "menu-helper.js"
+   ],
+   [
+    "support/MenuHelper.pm",
+    "MenuHelper.pm"
+   ],
+   [
+    "support/menu_helper.py",
+    "menu_helper.py"
+   ],
+   [
+    "support/package.json",
+    "package.json"
+   ],
+   [
+    "workspace-template",
+    "workspace-template"
+   ]
+  ]
+ },
+ "NppOpenAI": {
+  "copy": [
+   [
+    "vs.proj/helper_files_x64/cacert.pem",
+    "cacert.pem"
+   ]
+  ]
+ },
+ "NppPluginDemo": {
+  "copy": [
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.FIRST",
+    "readme.FIRST"
+   ]
+  ]
+ },
+ "NppPluginTemplate": {
+  "copy": [
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.FIRST",
+    "readme.FIRST"
+   ]
+  ]
+ },
+ "NppPrintPreview": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ]
+  ]
+ },
+ "NppQCP": {
+  "copy": [
+   [
+    "misc/nppqcp_readme.txt",
+    "nppqcp_readme.txt"
+   ]
+  ]
+ },
+ "NppRgaIsaPlugin": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "NppSaveAsAdmin": {
+  "copy": [
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "NppSaveAsAdmin/license.txt",
+    "license.txt"
+   ]
+  ],
+  "helpers": [
+   {
+    "project": "NppAdminAccess/NppAdminAccess.vcxproj",
+    "exe": "NppAdminAccess.exe"
+   }
+  ]
+ },
+ "NppSnippets": {
+  "copy": [
+   [
+    "misc/Languages.sql",
+    "Languages.sql"
+   ],
+   [
+    "misc/NppSnippets.sql",
+    "NppSnippets.sql"
+   ],
+   [
+    "misc/Template.sqlite",
+    "Template.sqlite"
+   ]
+  ]
+ },
+ "NppTags": {
+  "copy": [
+   [
+    "F:/npp-rt/out/ctags-{arch}/ctags.exe",
+    "ctags.exe"
+   ],
+   [
+    "F:/npp-rt/out/ctags-{arch}/COPYING",
+    "ctags-COPYING.txt"
+   ]
+  ]
+ },
+ "NppTaskList": {
+  "copy": [
+   [
+    "config/npp_task_list.cfg",
+    "config/npp_task_list.cfg"
+   ]
+  ]
+ },
+ "NppTextFX": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "NppVim": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "Readme.md",
+    "Readme.md"
+   ],
+   [
+    "docs/help.md",
+    "docs/help.md"
+   ],
+   [
+    "docs/help.txt",
+    "docs/help.txt"
+   ],
+   [
+    "docs/nppvim.rc",
+    "docs/nppvim.rc"
+   ]
+  ]
+ },
+ "Papyrus": {
+  "copy": [
+   [
+    "dist/Papyrus.xml",
+    "Papyrus.xml"
+   ],
+   [
+    "dist/extras/autoCompletion/Papyrus Script.xml",
+    "extras/autoCompletion/Papyrus Script.xml"
+   ],
+   [
+    "dist/extras/functionList/Papyrus Script.xml",
+    "extras/functionList/Papyrus Script.xml"
+   ],
+   [
+    "dist/extras/functionList/overrideMap.xml",
+    "extras/functionList/overrideMap.xml"
+   ],
+   [
+    "dist/extras/userDefineLangs/Papyrus.udl.xml",
+    "extras/userDefineLangs/Papyrus.udl.xml"
+   ],
+   [
+    "dist/themes/DarkModeDefault/Papyrus.xml",
+    "themes/DarkModeDefault/Papyrus.xml"
+   ]
+  ]
+ },
+ "PersianKit": {
+  "copy": [
+   [
+    "packaging/README.txt",
+    "README.txt"
+   ]
+  ]
+ },
+ "PipeHat": {
+  "copy": [
+   [
+    "CHANGELOG.md",
+    "CHANGELOG.md"
+   ],
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "QuickText": {
+  "copy": [
+   [
+    "Config/QuickText.default.ini",
+    "QuickText.default.ini"
+   ]
+  ]
+ },
+ "RegexViewer": {
+  "copy": [
+   [
+    "regexviewer-1.3.1.1/src/help.txt",
+    "help.txt"
+   ]
+  ]
+ },
+ "ScrollMarks": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ]
+  ]
+ },
+ "SelectToClipboard": {
+  "copy": [
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ]
+  ]
+ },
+ "SessionMgr": {
+  "copy": [
+   [
+    "npp-session-manager-1.4.4/doc/SessionMgr.css",
+    "doc/SessionMgr.css"
+   ],
+   [
+    "npp-session-manager-1.4.4/doc/SessionMgr.html",
+    "doc/SessionMgr.html"
+   ]
+  ]
+ },
+ "StayAwake_NPP": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ]
+  ]
+ },
+ "TCSyslogFinder": {
+  "copy": [
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ]
+  ]
+ },
+ "TagsView": {
+  "copy": [
+   [
+    "Plugin/TagsView/COPYING",
+    "TagsView/COPYING"
+   ],
+   [
+    "Plugin/TagsView/EXTENDING.html",
+    "TagsView/EXTENDING.html"
+   ],
+   [
+    "Plugin/TagsView/README",
+    "TagsView/README"
+   ],
+   [
+    "Plugin/TagsView/ctags.html",
+    "TagsView/ctags.html"
+   ],
+   [
+    "Plugin/TagsView/ctags.opt",
+    "TagsView/ctags.opt"
+   ],
+   [
+    "F:/npp-rt/out/ctags-{arch}/ctags.exe",
+    "TagsView/ctags.exe"
+   ],
+   [
+    "F:/npp-rt/out/ctags-{arch}/COPYING",
+    "TagsView/ctags-COPYING.txt"
+   ]
+  ]
+ },
+ "Tidy2": {
+  "copy": [
+   [
+    "npp-tidy2/LICENSE",
+    "doc/Tidy2/LICENSE"
+   ]
+  ]
+ },
+ "VSCodeKeymapNpp": {
+  "copy": [
+   [
+    "README.MD",
+    "doc/README.MD"
+   ],
+   [
+    "docs/VSCodeKeybindingCoverage.MD",
+    "doc/VSCodeKeybindingCoverage.MD"
+   ]
+  ]
+ },
+ "VirtualFolders": {
+  "copy": [
+   [
+    "CHANGELOG.md",
+    "CHANGELOG.md"
+   ],
+   [
+    "LICENSE.txt",
+    "LICENSE.txt"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ],
+   [
+    "localization/english.xml",
+    "localization/english.xml"
+   ],
+   [
+    "localization/serbian.xml",
+    "localization/serbian.xml"
+   ],
+   [
+    "localization/serbianCyrillic.xml",
+    "localization/serbianCyrillic.xml"
+   ],
+   [
+    "localization/turkish.xml",
+    "localization/turkish.xml"
+   ]
+  ]
+ },
+ "XBrackets": {
+  "copy": [
+   [
+    "XBrackets/XBrackets.txt",
+    "XBrackets.txt"
+   ],
+   [
+    "XBrackets/XBrackets_Config.json",
+    "XBrackets_Config.json"
+   ]
+  ]
+ },
+ "YamlProperties": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "THIRD_PARTY.md",
+    "THIRD_PARTY.md"
+   ]
+  ]
+ },
+ "YangTreeView": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ]
+  ]
+ },
+ "exec++": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "folderpad++": {
+  "copy": [
+   [
+    "LICENSE",
+    "LICENSE"
+   ],
+   [
+    "README.md",
+    "README.md"
+   ]
+  ]
+ },
+ "jN": {
+  "copy": [
+   [
+    "deploy/jN/API/api.xml",
+    "jN/API/api.xml"
+   ],
+   [
+    "deploy/jN/API/static/typelib2xml.16.png",
+    "jN/API/static/typelib2xml.16.png"
+   ],
+   [
+    "deploy/jN/API/static/typelib2xml.24.png",
+    "jN/API/static/typelib2xml.24.png"
+   ],
+   [
+    "deploy/jN/API/static/typelib2xml.css",
+    "jN/API/static/typelib2xml.css"
+   ],
+   [
+    "deploy/jN/API/static/typelib2xml.xsl",
+    "jN/API/static/typelib2xml.xsl"
+   ],
+   [
+    "deploy/jN/includes/CSSLint.js",
+    "jN/includes/CSSLint.js"
+   ],
+   [
+    "deploy/jN/includes/Dialog.js",
+    "jN/includes/Dialog.js"
+   ],
+   [
+    "deploy/jN/includes/Grep.js",
+    "jN/includes/Grep.js"
+   ],
+   [
+    "deploy/jN/includes/JSHint.js",
+    "jN/includes/JSHint.js"
+   ],
+   [
+    "deploy/jN/includes/MenuCmds.js",
+    "jN/includes/MenuCmds.js"
+   ],
+   [
+    "deploy/jN/includes/SmartHighlighter.js",
+    "jN/includes/SmartHighlighter.js"
+   ],
+   [
+    "deploy/jN/includes/XML.js",
+    "jN/includes/XML.js"
+   ],
+   [
+    "deploy/jN/includes/Zen Coding.js",
+    "jN/includes/Zen Coding.js"
+   ],
+   [
+    "deploy/jN/includes/csslint/csslint.js",
+    "jN/includes/csslint/csslint.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/MediaPlayer.js",
+    "jN/includes/disabled/MediaPlayer.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/ado.sample.js",
+    "jN/includes/disabled/ado.sample.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/clearcase.js",
+    "jN/includes/disabled/clearcase.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/decode.js",
+    "jN/includes/disabled/decode.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/gTranslate.js",
+    "jN/includes/disabled/gTranslate.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/habrRSS.js",
+    "jN/includes/disabled/habrRSS.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/s.langs.detection.js",
+    "jN/includes/disabled/s.langs.detection.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/shell.objects.js",
+    "jN/includes/disabled/shell.objects.js"
+   ],
+   [
+    "deploy/jN/includes/disabled/svn.js",
+    "jN/includes/disabled/svn.js"
+   ],
+   [
+    "deploy/jN/includes/includes.js",
+    "jN/includes/includes.js"
+   ],
+   [
+    "deploy/jN/includes/jshint/jshint.js",
+    "jN/includes/jshint/jshint.js"
+   ],
+   [
+    "deploy/jN/includes/jshint/jshint.options.js",
+    "jN/includes/jshint/jshint.options.js"
+   ],
+   [
+    "deploy/jN/includes/run.js",
+    "jN/includes/run.js"
+   ],
+   [
+    "deploy/jN/includes/tests.menu.js",
+    "jN/includes/tests.menu.js"
+   ],
+   [
+    "deploy/jN/lib/ECMA262.js",
+    "jN/lib/ECMA262.js"
+   ],
+   [
+    "deploy/jN/lib/Editor.js",
+    "jN/lib/Editor.js"
+   ],
+   [
+    "deploy/jN/lib/Kernel32.dll.js",
+    "jN/lib/Kernel32.dll.js"
+   ],
+   [
+    "deploy/jN/lib/Library.js",
+    "jN/lib/Library.js"
+   ],
+   [
+    "deploy/jN/lib/Scintilla.js",
+    "jN/lib/Scintilla.js"
+   ],
+   [
+    "deploy/jN/lib/User32.dll.js",
+    "jN/lib/User32.dll.js"
+   ],
+   [
+    "deploy/jN/lib/Window.js",
+    "jN/lib/Window.js"
+   ],
+   [
+    "deploy/jN/start.js",
+    "jN/start.js"
+   ],
+   [
+    "deploy/readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "mimeTools": {
+  "copy": [
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "nppplugin_ofis2": {
+  "copy": [
+   [
+    "nppplugins-3.0.1/nppplugin_ofis2/resources/config/nppplugin_ofis2.config",
+    "config/nppplugin_ofis2.config"
+   ],
+   [
+    "nppplugins-3.0.1/nppplugin_ofis2/resources/doc/nppplugin_ofis2_help.txt",
+    "doc/nppplugin_ofis2_help.txt"
+   ]
+  ]
+ },
+ "nppplugin_solutionhub": {
+  "copy": [
+   [
+    "nppplugins-3.0.1/nppplugin_solutionhub/resources/config/nppplugin_solutionhub.settings",
+    "config/nppplugin_solutionhub.settings"
+   ],
+   [
+    "nppplugins-3.0.1/nppplugin_solutionhub/resources/config/nppplugin_solutionhub_plugin_connections.settings",
+    "config/nppplugin_solutionhub_plugin_connections.settings"
+   ],
+   [
+    "nppplugins-3.0.1/nppplugin_solutionhub/resources/config/nppplugin_solutionhub_template_defs.settings",
+    "config/nppplugin_solutionhub_template_defs.settings"
+   ]
+  ]
+ },
+ "nppplugin_solutiontools": {
+  "copy": [
+   [
+    "nppplugins-3.0.1/nppplugin_solutiontools/resources/config/nppplugin_solutiontools.config",
+    "config/nppplugin_solutiontools.config"
+   ],
+   [
+    "nppplugins-3.0.1/nppplugin_solutiontools/resources/doc/nppplugin_solutiontools_help.txt",
+    "doc/nppplugin_solutiontools_help.txt"
+   ]
+  ]
+ },
+ "nppplugin_svn": {
+  "copy": [
+   [
+    "nppplugins-3.0.1/nppplugin_svn/resources/config/nppplugin_tsvn.config",
+    "config/nppplugin_tsvn.config"
+   ],
+   [
+    "nppplugins-3.0.1/nppplugin_svn/resources/doc/nppplugin_tsvn_help.txt",
+    "doc/nppplugin_tsvn_help.txt"
+   ]
+  ]
+ },
+ "pork2sausage": {
+  "copy": [
+   [
+    "Config/pork2Sausage.ini",
+    "Config/pork2Sausage.ini"
+   ],
+   [
+    "demo/zip.base64/commons-codec-1.4.jar",
+    "demo/zip.base64/commons-codec-1.4.jar"
+   ],
+   [
+    "demo/zip.base64/readme.txt",
+    "demo/zip.base64/readme.txt"
+   ],
+   [
+    "demo/zip.base64/zipB64.class",
+    "demo/zip.base64/zipB64.class"
+   ],
+   [
+    "demo/zip.base64/zipB64.java",
+    "demo/zip.base64/zipB64.java"
+   ],
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "selectNLaunch": {
+  "copy": [
+   [
+    "license.txt",
+    "license.txt"
+   ],
+   [
+    "readme.txt",
+    "readme.txt"
+   ]
+  ]
+ },
+ "xsvViewer": {
+  "copy": [
+   [
+    "LICENSE",
+    "doc/LICENSE"
+   ],
+   [
+    "docs/USER_GUIDE.md",
+    "doc/USER_GUIDE.md"
+   ],
+   [
+    "docs/images/dark.png",
+    "doc/images/dark.png"
+   ],
+   [
+    "docs/images/filter.png",
+    "doc/images/filter.png"
+   ],
+   [
+    "docs/images/heatmap.png",
+    "doc/images/heatmap.png"
+   ],
+   [
+    "docs/images/options.png",
+    "doc/images/options.png"
+   ],
+   [
+    "docs/images/panel.png",
+    "doc/images/panel.png"
+   ],
+   [
+    "docs/images/table.png",
+    "doc/images/table.png"
+   ]
+  ]
+ },
+ "NotepadStarterPlugin": {
+  "list": false,
+  "why": "it replaces windows' notepad.exe for the official notepad++ (an image file execution options entry in hklm, written by its own NotepadStarter.exe on every start). notepad++ rt's setup has \"open with\" instead."
+ },
+ "TreeSitterLexer": {
+  "list": false,
+  "why": "its languages are about 60 separate tree-sitter grammar projects that upstream compiles into dlls. none are built for arm32 yet, so it would highlight nothing."
+ },
+ "MZC8051": {
+  "list": false,
+  "why": "it runs MZC8051.exe, the author's 8051 compiler and simulator, whose source is not published."
+ },
+ "ActiveX": {
+  "helpers": [
+   {
+    "project": "ActiveX/RegisterActiveX/RegisterActiveX.vcxproj",
+    "exe": "RegisterActiveX.exe",
+    "to": "ActiveX/RegisterActiveX.exe"
+   }
+  ],
+  "patches": [
+   "ActiveX.patch",
+   "ActiveX-RegisterActiveX.patch"
+  ]
+ }
+}

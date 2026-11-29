@@ -1,0 +1,29 @@
+diff --git a/src/LuaConsole.cpp b/src/LuaConsole.cpp
+index ff5d700..373d77c 100644
+--- a/src/LuaConsole.cpp
++++ b/src/LuaConsole.cpp
+@@ -86,6 +86,11 @@ static std::vector<std::string> &sortCaseInsensitive(std::vector<std::string> &s
+ 	return strings;
+ }
+ 
++static std::vector<std::string> sortCaseInsensitive(std::vector<std::string> &&strings) {
++	std::sort(strings.begin(), strings.end(), Sorter(true));
++	return std::move(strings);
++}
++
+ static bool inline isBrace(int ch) {
+ 	return strchr("[]{}()", ch) != NULL;
+ }
+diff --git a/src/SciTE/IFaceTable.cpp b/src/SciTE/IFaceTable.cpp
+index 3ee3ac1..ced0b23 100644
+--- a/src/SciTE/IFaceTable.cpp
++++ b/src/SciTE/IFaceTable.cpp
+@@ -24,7 +24,7 @@
+ #include <iterator>
+ 
+ template<typename Iter>
+-static typename const std::iterator_traits<Iter>::value_type *binary_find(Iter begin, Iter end, const char *name) {
++static const typename std::iterator_traits<Iter>::value_type *binary_find(Iter begin, Iter end, const char *name) {
+ 	auto it = std::lower_bound(begin, end, name, [](const auto &lhs, const char *rhs) {
+ 		return strcmp(lhs.name, rhs) < 0;
+ 	});

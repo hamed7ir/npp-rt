@@ -1,0 +1,52 @@
+diff --git a/src/Common.cpp b/src/Common.cpp
+index 72b9cdd..1803b14 100644
+--- a/src/Common.cpp
++++ b/src/Common.cpp
+@@ -511,10 +511,21 @@ namespace NWScriptPluginCommons {
+         size_t _size = SizeofResource(module, hResource);
+         auto hMemory = LoadResource(module, hResource);
+         LPVOID ptr = LockResource(hMemory);
+-        if (!hMemory)
++        if (!hResource || !hMemory || !ptr || _size == 0)
++        {
++            Gdiplus::GdiplusShutdown(token);
+             return NULL;
++        }
+ 
+-        auto svgDocument = lunasvg::Document::loadFromData(reinterpret_cast<char*>(ptr));
++        // Notepad++ RT: a resource is not zero-terminated, so lunasvg gets its size. The char* overload ran strlen
++        // into the next icon when no padding byte followed, the parse failed and the null document crashed
++        // Notepad++. A resource that does not parse now gives no icon.
++        auto svgDocument = lunasvg::Document::loadFromData(reinterpret_cast<const char*>(ptr), _size);
++        if (!svgDocument)
++        {
++            Gdiplus::GdiplusShutdown(token);
++            return NULL;
++        }
+         lunasvg::Bitmap bmpResult = svgDocument->renderToBitmap(width, height);
+         if (invertLuminosity)
+             convertWithInverseLuminosity(&bmpResult, 2, 1, 0, 3, true);
+@@ -562,10 +573,21 @@ namespace NWScriptPluginCommons {
+         size_t _size = SizeofResource(module, hResource);
+         auto hMemory = LoadResource(module, hResource);
+         LPVOID ptr = LockResource(hMemory);
+-        if (!hMemory)
++        if (!hResource || !hMemory || !ptr || _size == 0)
++        {
++            Gdiplus::GdiplusShutdown(token);
+             return NULL;
++        }
+ 
+-        auto svgDocument = lunasvg::Document::loadFromData(reinterpret_cast<char*>(ptr));
++        // Notepad++ RT: a resource is not zero-terminated, so lunasvg gets its size. The char* overload ran strlen
++        // into the next icon when no padding byte followed, the parse failed and the null document crashed
++        // Notepad++. A resource that does not parse now gives no icon.
++        auto svgDocument = lunasvg::Document::loadFromData(reinterpret_cast<const char*>(ptr), _size);
++        if (!svgDocument)
++        {
++            Gdiplus::GdiplusShutdown(token);
++            return NULL;
++        }
+         lunasvg::Bitmap bmpResult = svgDocument->renderToBitmap(width, height);
+         if (invertLuminosity)
+             convertWithInverseLuminosity(&bmpResult, 2, 1, 0, 3, true);

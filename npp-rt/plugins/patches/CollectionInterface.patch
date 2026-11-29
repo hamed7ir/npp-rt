@@ -1,0 +1,78 @@
+diff --git a/src/Dialogs/AboutDialog.cpp b/src/Dialogs/AboutDialog.cpp
+index 24fc9b2..7e60358 100644
+--- a/src/Dialogs/AboutDialog.cpp
++++ b/src/Dialogs/AboutDialog.cpp
+@@ -93,8 +93,7 @@ INT_PTR CALLBACK abtDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
+ 			switch (LOWORD(wParam)) {
+ 				case IDCANCEL:
+ 				case IDOK:
+-					EndDialog(hwndDlg, 0);
+-					DestroyWindow(hwndDlg);
++					EndDialog(hwndDlg, 0);	// a modal dialog (showAboutModal): EndDialog alone, not DestroyWindow
+ 					g_hwndAboutDlg = nullptr;
+ 					return true;
+ 				case IDC_GITHUB:
+@@ -104,11 +103,11 @@ INT_PTR CALLBACK abtDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lPara
+ 					ShellExecute(hwndDlg, TEXT("open"), TEXT("https://github.com/leethomason/tinyxml2"), NULL, NULL, SW_SHOWNORMAL);
+ 					return true;
+ 			}
++			return false;	// other commands (EN_CHANGE of IDC_VERSION) must not fall through into WM_DESTROY
+ 		}
+ 		case WM_DESTROY:
+ 		{
+-			g_hwndAboutDlg = nullptr;
+-			DestroyWindow(hwndDlg);
++			g_hwndAboutDlg = nullptr;	// no DestroyWindow on the window being destroyed
+ 			return true;
+ 		}
+ 	}
+diff --git a/src/Dialogs/CollectionInterfaceDialog.cpp b/src/Dialogs/CollectionInterfaceDialog.cpp
+index 8068fd1..8b7fa35 100644
+--- a/src/Dialogs/CollectionInterfaceDialog.cpp
++++ b/src/Dialogs/CollectionInterfaceDialog.cpp
+@@ -101,8 +101,7 @@ INT_PTR CALLBACK ciDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
+ 
+ 			pobjCI = new CollectionInterface(hParent);
+ 			if (!pobjCI->areListsPopulated()) {
+-				EndDialog(hwndDlg, 0);
+-				DestroyWindow(hwndDlg);
++				EndDialog(hwndDlg, 0);	// modal (DialogBoxParam): EndDialog alone
+ 				g_hwndCIDlg = nullptr;
+ 				delete pobjCI;
+ 				pobjCI = NULL;
+@@ -200,8 +199,7 @@ INT_PTR CALLBACK ciDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
+ 				}
+ 				case IDCANCEL:
+ 				{
+-					EndDialog(hwndDlg, 0);
+-					DestroyWindow(hwndDlg);
++					EndDialog(hwndDlg, 0);	// modal (DialogBoxParam): EndDialog alone
+ 					g_hwndCIDlg = nullptr;
+ 					delete pobjCI;
+ 					pobjCI = NULL;
+@@ -581,8 +579,7 @@ INT_PTR CALLBACK ciDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM lParam
+ 		}
+ 		case WM_DESTROY:
+ 			//DestroyWindow(hwndTab);
+-			DestroyWindow(hwndDlg);
+-			g_hwndCIDlg = nullptr;
++			g_hwndCIDlg = nullptr;	// no DestroyWindow on the window being destroyed
+ 			return true;
+ 	}
+ 	return false;
+@@ -691,14 +688,12 @@ INT_PTR CALLBACK cidlHelpDlgProc(HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM
+ 			{
+ 				case IDCANCEL:
+ 				case IDOK:
+-					EndDialog(hwndDlg, 0);
+-					DestroyWindow(hwndDlg);
++					EndDialog(hwndDlg, 0);	// modal (DialogBoxParam): EndDialog alone
+ 					return true;
+ 			}
+ 			return false;
+ 		case WM_CLOSE:
+ 			EndDialog(hwndDlg, 0);
+-			DestroyWindow(hwndDlg);
+ 			return true;
+ 		case WM_SIZE:
+ 		{

@@ -1,0 +1,559 @@
+{
+ "AnalysePlugin": {
+  "cflags": [
+   "/FIstring",
+   "/FIstring_view"
+  ],
+  "patches": [
+   "AnalysePlugin.patch"
+  ]
+ },
+ "AndroidLogger": {
+  "codepage": "cp936",
+  "patches": [
+   "AndroidLogger.patch"
+  ]
+ },
+ "FallingBricks": {
+  "auto": true,
+  "includes": [
+   "F:/npp-rt/deps/loonychewy-common-ccpp"
+  ],
+  "sources": [
+   "F:/npp-rt/deps/loonychewy-common-ccpp/StaticDialog.cpp",
+   "F:/npp-rt/deps/loonychewy-common-ccpp/SysMsg.cpp",
+   "F:/npp-rt/deps/loonychewy-common-ccpp/URLCtrl.cpp",
+   "F:/npp-rt/deps/loonychewy-common-ccpp/stdafx.cpp"
+  ],
+  "auto_dirs": [
+   "src",
+   "res"
+  ],
+  "patches": [
+   "FallingBricks.patch"
+  ]
+ },
+ "FileTools": {
+  "auto": true,
+  "codepage": "cp1252",
+  "includes": [
+   "filetools-1.3.1.7/vendor",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/include"
+  ],
+  "defines": [
+   "HAVE_CONFIG_H",
+   "YAML_DECLARE_STATIC",
+   "HAVE_LIBYAML"
+  ],
+  "exclude": [
+   "filetools-1.3.1.7/src/test_harness.cpp"
+  ],
+  "auto_dirs": [
+   "filetools-1.3.1.7/src"
+  ],
+  "sources": [
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/api.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/reader.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/scanner.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/parser.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/loader.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/writer.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/emitter.c",
+   "F:/npp-rt/deps/libyaml-0.2.5/libyaml-0.2.5/src/dumper.c"
+  ],
+  "patches": [
+   "FileTools.patch"
+  ]
+ },
+ "FormatSQL": {
+  "auto": true,
+  "auto_dirs": [
+   "formatsql-1.3.2.18/src"
+  ],
+  "exclude": [
+   "formatsql-1.3.2.18/src/cli_main.cpp",
+   "formatsql-1.3.2.18/src/test_dialects.cpp",
+   "formatsql-1.3.2.18/src/test_harness.cpp",
+   "formatsql-1.3.2.18/src/wasm_bindings.cpp"
+  ],
+  "patches": [
+   "FormatSQL.patch"
+  ]
+ },
+ "QueryFiles": {
+  "auto": true,
+  "auto_dirs": [
+   "queryfiles-1.3.1.4/src"
+  ],
+  "exclude": [
+   "queryfiles-1.3.1.4/src/test_harness.cpp"
+  ],
+  "patches": [
+   "QueryFiles.patch"
+  ]
+ },
+ "RegexViewer": {
+  "auto": true,
+  "auto_dirs": [
+   "regexviewer-1.3.1.1/src"
+  ],
+  "exclude": [
+   "regexviewer-1.3.1.1/src/test_harness.cpp"
+  ],
+  "includes": [
+   "F:/npp-rt/deps/boost-regex-1.89.0/regex-boost-1.89.0/include"
+  ],
+  "patches": [
+   "RegexViewer.patch"
+  ]
+ },
+ "LightExplorer": {
+  "auto": true,
+  "auto_dirs": [
+   "NppLightExplorer"
+  ],
+  "exclude": [
+   "NppLightExplorer/FileTreeCtrl.cpp"
+  ],
+  "cflags": [
+   "/FIF:/npp-rt/plugins-sf/LightExplorer/NppLightExplorer/rt_shim.h"
+  ],
+  "libs": [
+   "mpr.lib"
+  ],
+  "patches": [
+   "LightExplorer.patch"
+  ]
+ },
+ "LocationNavigate": {
+  "project": "src/LocationNavigate/LocationNavigate.vcxproj",
+  "config": "Uni Realeas"
+ },
+ "MultiClipboard": {
+  "drop_libs": [
+   "tinyxml.lib"
+  ],
+  "sources": [
+   "NppPlugins/MultiClipboard/src/TinyXML/tinystr.cpp",
+   "NppPlugins/MultiClipboard/src/TinyXML/tinyxml.cpp",
+   "NppPlugins/MultiClipboard/src/TinyXML/tinyxmlerror.cpp",
+   "NppPlugins/MultiClipboard/src/TinyXML/tinyxmlparser.cpp"
+  ],
+  "patches": [
+   "MultiClipboard.patch"
+  ]
+ },
+ "NativeLang": {
+  "auto": true,
+  "auto_dirs": [
+   "NativeLang/src"
+  ],
+  "includes": [
+   "Common/Ccpp"
+  ],
+  "sources": [
+   "Common/Ccpp/StaticDialog.cpp",
+   "Common/Ccpp/SysMsg.cpp",
+   "Common/Ccpp/stdafx.cpp"
+  ],
+  "defines": [
+   "_HAS_STD_BYTE=0"
+  ],
+  "patches": [
+   "NativeLang.patch"
+  ]
+ },
+ "NewFileBrowser": {
+  "auto": true,
+  "patches": [
+   "NewFileBrowser.patch"
+  ]
+ },
+ "NppAutoIndent": {
+  "auto": true,
+  "auto_dirs": [
+   "src"
+  ],
+  "includes": [
+   "F:/npp-rt/deps/loonychewy-common-ccpp"
+  ],
+  "patches": [
+   "NppAutoIndent.patch"
+  ]
+ },
+ "PyNPP": {
+  "auto": true,
+  "patches": [
+   "PyNPP.patch"
+  ]
+ },
+ "SessionMgr": {
+  "auto": true,
+  "patches": [
+   "SessionMgr.patch"
+  ]
+ },
+ "SpellChecker": {
+  "auto": true,
+  "auto_dirs": [
+   "SpellChecker/src"
+  ],
+  "includes": [
+   "Common/Ccpp",
+   "NativeLang/src"
+  ],
+  "sources": [
+   "Common/Ccpp/StaticDialog.cpp",
+   "Common/Ccpp/SysMsg.cpp",
+   "Common/Ccpp/stdafx.cpp"
+  ],
+  "defines": [
+   "_HAS_STD_BYTE=0"
+  ],
+  "patches": [
+   "SpellChecker.patch"
+  ]
+ },
+ "TagsView": {
+  "auto": true,
+  "auto_dirs": [
+   "src/NppTags",
+   "src/TagsViewBase"
+  ],
+  "rc": [
+   "src/NppTags/Tags.rc"
+  ],
+  "defines": [
+   "_NPP_TAGSVIEW",
+   "NPPTAGS_EXPORTS",
+   "_HAS_STD_BYTE=0"
+  ]
+ },
+ "Tidy2": {
+  "sources": [
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/access.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/alloc.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/attrdict.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/attrs.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/buffio.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/charsets.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/clean.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/config.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/entities.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/fileio.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/gdoc.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/istack.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/language.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/lexer.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/mappedio.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/message.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/messageobj.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/parser.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/pprint.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/streamio.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/tagask.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/tags.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/tidylib.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/tmbstr.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/utf8.c",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src/sprtf.c"
+  ],
+  "includes": [
+   "npp-tidy2/Tidy2",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/include",
+   "F:/npp-rt/deps/tidy-html5-5.8.0/tidy-html5-5.8.0/src"
+  ],
+  "defines": [
+   "_HAS_STD_BYTE=0",
+   "TIDY_STATIC"
+  ],
+  "drop_libs": [
+   "libtidy.lib"
+  ],
+  "patches": [
+   "Tidy2.patch"
+  ]
+ },
+ "VisualStudioLineCopy": {
+  "cflags": [
+   "-U__STDC_WANT_SECURE_LIB__"
+  ]
+ },
+ "WindowManager": {
+  "auto": true,
+  "auto_dirs": [
+   "WndMgr/src"
+  ],
+  "includes": [
+   "Common/Ccpp",
+   "NativeLang/src"
+  ],
+  "sources": [
+   "Common/Ccpp/StaticDialog.cpp",
+   "Common/Ccpp/SysMsg.cpp",
+   "Common/Ccpp/stdafx.cpp"
+  ],
+  "defines": [
+   "USE_HIDE_TAB",
+   "_HAS_STD_BYTE=0"
+  ],
+  "patches": [
+   "WindowManager.patch"
+  ]
+ },
+ "_CustomizeToolbar": {
+  "auto": true,
+  "auto_dirs": [
+   "src",
+   "inc"
+  ],
+  "codepage": "cp1252",
+  "patches": [
+   "_CustomizeToolbar.patch"
+  ]
+ },
+ "nppplugin_ofis2": {
+  "auto": true,
+  "auto_dirs": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_ofis2/src"
+  ],
+  "includes": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_ofis2/src",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "defines": [
+   "WIN32_LEAN_AND_MEAN",
+   "VC_EXTRALEAN",
+   "_SCL_SECURE_NO_WARNINGS",
+   "_CRT_SECURE_NO_DEPRECATE",
+   "_HAS_STD_BYTE=0",
+   "REVISION_HASH=\"3.0.1\"",
+   "CONTACT_EMAIL=\"fredrik@incrediblejunior.com\"",
+   "REPO_PATH=\"https://github.com/incrediblejr/nppplugins\"",
+   "PLUGIN_VERSION=\"3.0.1\""
+  ],
+  "std_auto": "stdcpp14",
+  "patches": [
+   "nppplugin_ofis2.patch"
+  ]
+ },
+ "nppplugin_solutionhub": {
+  "auto": true,
+  "auto_dirs": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutionhub/src"
+  ],
+  "includes": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutionhub/src",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "defines": [
+   "WIN32_LEAN_AND_MEAN",
+   "VC_EXTRALEAN",
+   "_SCL_SECURE_NO_WARNINGS",
+   "_CRT_SECURE_NO_DEPRECATE",
+   "_HAS_STD_BYTE=0",
+   "REVISION_HASH=\"3.0.1\"",
+   "CONTACT_EMAIL=\"fredrik@incrediblejunior.com\"",
+   "REPO_PATH=\"https://github.com/incrediblejr/nppplugins\"",
+   "PLUGIN_VERSION=\"3.0.1\""
+  ],
+  "std_auto": "stdcpp14",
+  "patches": [
+   "nppplugin_solutionhub.patch"
+  ]
+ },
+ "nppplugin_solutionhub_ui": {
+  "auto": true,
+  "auto_dirs": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutionhub_ui/src"
+  ],
+  "includes": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutionhub_ui/src",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "defines": [
+   "WIN32_LEAN_AND_MEAN",
+   "VC_EXTRALEAN",
+   "_SCL_SECURE_NO_WARNINGS",
+   "_CRT_SECURE_NO_DEPRECATE",
+   "_HAS_STD_BYTE=0",
+   "REVISION_HASH=\"3.0.1\"",
+   "CONTACT_EMAIL=\"fredrik@incrediblejunior.com\"",
+   "REPO_PATH=\"https://github.com/incrediblejr/nppplugins\"",
+   "PLUGIN_VERSION=\"3.0.1\""
+  ],
+  "std_auto": "stdcpp14",
+  "patches": [
+   "nppplugin_solutionhub_ui.patch"
+  ]
+ },
+ "nppplugin_solutiontools": {
+  "auto": true,
+  "auto_dirs": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutiontools/src"
+  ],
+  "includes": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_solutiontools/src",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "defines": [
+   "WIN32_LEAN_AND_MEAN",
+   "VC_EXTRALEAN",
+   "_SCL_SECURE_NO_WARNINGS",
+   "_CRT_SECURE_NO_DEPRECATE",
+   "_HAS_STD_BYTE=0",
+   "REVISION_HASH=\"3.0.1\"",
+   "CONTACT_EMAIL=\"fredrik@incrediblejunior.com\"",
+   "REPO_PATH=\"https://github.com/incrediblejr/nppplugins\"",
+   "PLUGIN_VERSION=\"3.0.1\""
+  ],
+  "std_auto": "stdcpp14",
+  "patches": [
+   "nppplugin_solutiontools.patch"
+  ]
+ },
+ "nppplugin_svn": {
+  "auto": true,
+  "auto_dirs": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_svn/src"
+  ],
+  "includes": [
+   "nppplugins-3.0.1/nppplugin_shared",
+   "nppplugins-3.0.1/nppplugin_svn/src",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "defines": [
+   "WIN32_LEAN_AND_MEAN",
+   "VC_EXTRALEAN",
+   "_SCL_SECURE_NO_WARNINGS",
+   "_CRT_SECURE_NO_DEPRECATE",
+   "_HAS_STD_BYTE=0",
+   "REVISION_HASH=\"3.0.1\"",
+   "CONTACT_EMAIL=\"fredrik@incrediblejunior.com\"",
+   "REPO_PATH=\"https://github.com/incrediblejr/nppplugins\"",
+   "PLUGIN_VERSION=\"3.0.1\""
+  ],
+  "std_auto": "stdcpp14",
+  "patches": [
+   "nppplugin_svn.patch"
+  ]
+ },
+ "Comment Wrap": {
+  "includes": [
+   "F:/npp-rt/deps/absl-shim",
+   "F:/npp-rt/deps/spdlog-1.15.3/spdlog-1.15.3/include",
+   "F:/npp-rt/deps/fmt-11.2.0/fmt-11.2.0/include",
+   "F:/npp-rt/deps/boost-preprocessor-1.89.0/preprocessor-boost-1.89.0/include"
+  ],
+  "defines": [
+   "SPDLOG_FMT_EXTERNAL",
+   "FMT_HEADER_ONLY",
+   "_HAS_STD_BYTE=0"
+  ],
+  "project": "Projects/Comment Wrap/Comment Wrap.vcxproj",
+  "cflags": [
+   "/FIstdint.h"
+  ],
+  "patches": [
+   "Comment Wrap.patch"
+  ]
+ },
+ "Python Indent": {
+  "includes": [
+   "F:/npp-rt/deps/absl-shim",
+   "F:/npp-rt/deps/spdlog-1.15.3/spdlog-1.15.3/include",
+   "F:/npp-rt/deps/fmt-11.2.0/fmt-11.2.0/include",
+   "F:/npp-rt/deps/boost-preprocessor-1.89.0/preprocessor-boost-1.89.0/include"
+  ],
+  "cflags": [
+   "/FIstdint.h"
+  ],
+  "defines": [
+   "SPDLOG_FMT_EXTERNAL",
+   "FMT_HEADER_ONLY",
+   "_HAS_STD_BYTE=0"
+  ],
+  "project": "Projects/Python Indent/Python Indent.vcxproj",
+  "patches": [
+   "Python Indent.patch"
+  ]
+ },
+ "GmodLua": {
+  "auto": true,
+  "auto_dirs": [
+   "GmodLua/src",
+   "GmodLua/legacylib"
+  ],
+  "includes": [
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/include",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib",
+   "F:/npp-rt/deps/loonychewy-common-ccpp"
+  ],
+  "sources": [
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/WordList.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/Accessor.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/LexerBase.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/PropSetSimple.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/StyleContext.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/CharacterSet.cxx"
+  ],
+  "defines": [
+   "_HAS_STD_BYTE=0",
+   "SC_STATUS_FAILURE=1"
+  ]
+ },
+ "WLangLexer": {
+  "auto": true,
+  "auto_dirs": [
+   "src",
+   "legacylib",
+   "vcbuild"
+  ],
+  "rc": [
+   "vcbuild/WLangLexer.rc"
+  ],
+  "includes": [
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/include",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib",
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "sources": [
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/WordList.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/Accessor.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/LexerBase.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/PropSetSimple.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/StyleContext.cxx",
+   "F:/npp-rt/deps/scintilla-lexlib-3.5-local/lexlib/CharacterSet.cxx",
+   "F:/npp-rt/deps/npp-common-ccpp/StaticDialog.cpp",
+   "F:/npp-rt/deps/npp-common-ccpp/SysMsg.cpp"
+  ],
+  "defines": [
+   "_HAS_STD_BYTE=0",
+   "SC_STATUS_FAILURE=1"
+  ],
+  "patches": [
+   "WLangLexer.patch"
+  ]
+ },
+ "ActiveX": {
+  "patches": [
+   "ActiveX.patch"
+  ]
+ },
+ "GedcomLexer": {
+  "patches": [
+   "GedcomLexer.patch"
+  ]
+ }
+}

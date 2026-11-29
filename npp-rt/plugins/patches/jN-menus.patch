@@ -1,0 +1,79 @@
+diff --git a/common/Menu.cpp b/common/Menu.cpp
+index 4bdbf47..8fa01ad 100644
+--- a/common/Menu.cpp
++++ b/common/Menu.cpp
+@@ -18,6 +18,14 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ #include "Menu.h"
+ #include "MyActiveSite.h"
+ #include "LastError.h"
++#include <set>
++
++namespace {
++	// Notepad++ RT: the menu objects jN made, so GetInstance can tell its own data from other data on Notepad++'s
++	// menus (Notepad++ RT's dark menus on RT 8.1 / 15035 give Notepad++'s items data while a menu is open)
++	std::set<const void*>& liveMenuItems() { static std::set<const void*> s; return s; }
++	std::set<const void*>& liveMenus() { static std::set<const void*> s; return s; }
++}
+ 
+ 
+ #pragma region CMenuItem
+@@ -47,6 +55,7 @@ CMenuItem::CMenuItem(HMENU h, ScriptObj* config):CAbstractMenuItem(){
+ 	mii.dwTypeData = text;
+ 
+ 	mii.dwItemData = (ULONG_PTR)this;
++	liveMenuItems().insert(this);   // Notepad++ RT
+ 	this->AddRef();// this object must not be released after js engine release its reference
+ 
+ 	BOOL res1 = InsertMenuItem(
+@@ -59,6 +68,7 @@ CMenuItem::CMenuItem(HMENU h, ScriptObj* config):CAbstractMenuItem(){
+ 	SysFreeString(text);
+ }
+ CMenuItem::~CMenuItem(){
++	liveMenuItems().erase(this);   // Notepad++ RT
+ 	delete m_Config;		
+ }
+ 
+@@ -84,7 +94,7 @@ CMenuItem* CMenuItem::GetInstance(HMENU hmenu, UINT itemPos){
+ 	if (!res)
+ 		return NULL;
+ 
+-	if (0 == mii.dwItemData)
++	if (0 == mii.dwItemData || !liveMenuItems().count((const void*)mii.dwItemData))   // Notepad++ RT: only jN's own
+ 		return NULL;
+ 
+ 	// here we have our menu item
+@@ -97,11 +107,13 @@ CMenuItem* CMenuItem::GetInstance(HMENU hmenu, UINT itemPos){
+ 
+ #pragma region CMenu
+ 
+-CMenu::CMenu(HMENU parent, HWND hwnd):CAbstractMenuItem(), m_Config(NULL){
++CMenu::CMenu(HMENU parent, HWND hwnd):CAbstractMenuItem(), m_Config(NULL){
++	liveMenus().insert(this);   // Notepad++ RT
+ 	createMenu(parent, -1, TEXT("text"), hwnd);
+ }
+ 
+-CMenu::CMenu(HMENU parent, int position, VARIANT cfg, HWND hwnd):CAbstractMenuItem(){
++CMenu::CMenu(HMENU parent, int position, VARIANT cfg, HWND hwnd):CAbstractMenuItem(){
++	liveMenus().insert(this);   // Notepad++ RT
+ 	if (cfg.vt == VT_DISPATCH){
+ 		ScriptObj*  dispCfg = MyActiveSite::getInstance()->WrapScriptObj(cfg.pdispVal);	
+ 		VARIANT* var = dispCfg->getProperty(TEXT("text"), VT_BSTR);
+@@ -172,7 +184,7 @@ CMenu* CMenu::GetInstance(HMENU hmenu){
+ 	if (!res)
+ 		return NULL;
+ 
+-	if (!mi.dwMenuData)
++	if (!mi.dwMenuData || !liveMenus().count((const void*)mi.dwMenuData))   // Notepad++ RT: only jN's own
+ 		return NULL;
+ 
+ 	CMenu* menu = (CMenu*)mi.dwMenuData; // hopefully it is our data :-)
+@@ -185,7 +197,8 @@ void CMenu::oninitpopup(){
+ 		m_Config->callMethod(TEXT("oninitpopup"));
+ }
+ 
+-CMenu::~CMenu(void){
++CMenu::~CMenu(void){
++	liveMenus().erase(this);   // Notepad++ RT
+ 	int r = DestroyMenu(m_MenuHandle);
+ }
+ 

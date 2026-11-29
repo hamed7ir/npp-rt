@@ -1,0 +1,16 @@
+<?xml version="1.0" ?>
+<!--
+    Notepad++ RT: WinGUp (gup.exe) is only used by Plugins Admin here, to download, check (SHA-256) and unzip the
+    ARM32 plugins. Notepad++ RT never starts it as an updater (its own update check asks GitHub), so InfoUrl only
+    points at the releases page.
+-->
+<GUPInput>
+	<Version>8.9.9.1</Version>
+	<Param></Param>
+	<InfoUrl>https://github.com/hamed7ir/npp-rt/releases/latest</InfoUrl>
+	<SoftwareName>Notepad++ RT</SoftwareName>
+	<SoftwareIcon>updater.ico</SoftwareIcon>
+	<ClassName2Close>Notepad++ RT</ClassName2Close>
+	<MessageBoxTitle isModal="no">Notepad++ RT plugins</MessageBoxTitle>
+	<SilentMode>yes</SilentMode>
+</GUPInput>

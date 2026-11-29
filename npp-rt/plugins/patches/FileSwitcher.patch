@@ -1,0 +1,135 @@
+diff --git a/src/AboutDialog.cpp b/src/AboutDialog.cpp
+index 33f5c2a..f60cd07 100644
+--- a/src/AboutDialog.cpp
++++ b/src/AboutDialog.cpp
+@@ -19,8 +19,9 @@ void AboutDialog::doDialog()
+ }
+ 
+ 
+-BOOL CALLBACK AboutDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
++INT_PTR CALLBACK AboutDialog::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam)
+ {
++	HWND hWnd = _hSelf;
+ 	switch (Message) 
+ 	{
+         case WM_INITDIALOG :
+diff --git a/src/AboutDialog.h b/src/AboutDialog.h
+index 3614f68..8641ac5 100644
+--- a/src/AboutDialog.h
++++ b/src/AboutDialog.h
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include "PluginInterface.h"
+ #include "StaticDialog.h"
+ 
+ class AboutDialog : public StaticDialog
+@@ -15,7 +16,7 @@ public:
+ 	};
+ 
+     void doDialog();
+-    BOOL CALLBACK AboutDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam);
++    virtual INT_PTR CALLBACK run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam);
+ 
+ private:	
+ 	NppData _nppData;
+diff --git a/src/ConfigDialog.cpp b/src/ConfigDialog.cpp
+index fd91257..1bace36 100644
+--- a/src/ConfigDialog.cpp
++++ b/src/ConfigDialog.cpp
+@@ -194,8 +194,9 @@ void ConfigDialog::initialiseOptions()
+ 
+ 
+ 
+-BOOL CALLBACK ConfigDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
++INT_PTR CALLBACK ConfigDialog::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam)
+ {
++	HWND hWnd = _hSelf;
+ 	LRESULT result;
+ 
+ 	switch (Message) 
+diff --git a/src/ConfigDialog.h b/src/ConfigDialog.h
+index 093472a..29432be 100644
+--- a/src/ConfigDialog.h
++++ b/src/ConfigDialog.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ 
+ #include "SearchOptions.h"
++#include "PluginInterface.h"
+ #include "StaticDialog.h"
+ #include "FileSwitcher.h"
+ 
+@@ -24,7 +25,7 @@ public:
+ 	~ConfigDialog(void) {}
+ 
+ protected :
+-	virtual BOOL CALLBACK run_dlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
++	virtual INT_PTR CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam);
+ 
+ private:
+ 	NppData			_nppData;
+diff --git a/src/FileSwitcherDialogs.rc b/src/FileSwitcherDialogs.rc
+index 6d90062..c5d82d8 100644
+--- a/src/FileSwitcherDialogs.rc
++++ b/src/FileSwitcherDialogs.rc
+@@ -213,8 +213,8 @@ END
+ // Bitmap
+ //
+ 
+-IDB_SORTUP              BITMAP                  "SortUp.bmp"
+-IDB_SORTDOWN            BITMAP                  "SortDown.bmp"
++IDB_SORTUP              BITMAP                  "../res/SortUp.bmp"
++IDB_SORTDOWN            BITMAP                  "../res/SortDown.bmp"
+ 
+ /////////////////////////////////////////////////////////////////////////////
+ //
+@@ -223,9 +223,9 @@ IDB_SORTDOWN            BITMAP                  "SortDown.bmp"
+ 
+ // Icon with lowest ID value placed first to ensure application icon
+ // remains consistent on all systems.
+-IDI_UNSAVED             ICON                    "unsaved.ico"
+-IDI_READONLY            ICON                    "readonly.ico"
+-IDI_SAVED               ICON                    "saved.ico"
++IDI_UNSAVED             ICON                    "../res/unsaved.ico"
++IDI_READONLY            ICON                    "../res/readonly.ico"
++IDI_SAVED               ICON                    "../res/saved.ico"
+ #endif    // English (U.K.) resources
+ /////////////////////////////////////////////////////////////////////////////
+ 
+diff --git a/src/SwitchDialog.cpp b/src/SwitchDialog.cpp
+index f0a4922..3665467 100644
+--- a/src/SwitchDialog.cpp
++++ b/src/SwitchDialog.cpp
+@@ -389,8 +389,9 @@ void SwitchDialog::updateWindowPosition(void)
+ 
+ 
+ 
+-BOOL CALLBACK SwitchDialog::run_dlgProc(HWND hWnd, UINT Message, WPARAM wParam, LPARAM lParam)
++INT_PTR CALLBACK SwitchDialog::run_dlgProc(UINT Message, WPARAM wParam, LPARAM lParam)
+ {
++	HWND hWnd = _hSelf;
+ 	int width, height;
+ 	int optionsButtonTop;
+ 
+diff --git a/src/SwitchDialog.h b/src/SwitchDialog.h
+index cdeaf10..b401e6e 100644
+--- a/src/SwitchDialog.h
++++ b/src/SwitchDialog.h
+@@ -21,6 +21,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+ #include <windows.h>
+ #include <tchar.h>
+ #include <map>
++#include "PluginInterface.h"
+ #include "StaticDialog.h"
+ #include "EditFile.h"
+ #include "resource.h" 
+@@ -65,7 +66,7 @@ public:
+     virtual void destroy() {};
+ 	
+ protected :
+-	virtual BOOL CALLBACK run_dlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
++	virtual INT_PTR CALLBACK run_dlgProc(UINT message, WPARAM wParam, LPARAM lParam);
+ 	virtual void showAndPositionWindow(void);
+ 
+ private:

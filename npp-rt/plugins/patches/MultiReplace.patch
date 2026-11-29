@@ -1,0 +1,24 @@
+diff --git a/src/engine/LuaEngine.cpp b/src/engine/LuaEngine.cpp
+index 24efc4b..cba78e1 100644
+--- a/src/engine/LuaEngine.cpp
++++ b/src/engine/LuaEngine.cpp
+@@ -40,6 +40,9 @@
+ #include "../StringUtils.h"
+ namespace SU = StringUtils;
+ 
++// Notepad++ RT (clang): defined globally in MultiReplacePanel.cpp
++int luaSafeLoadFileSandbox_impl(lua_State* L);
++
+ namespace MultiReplaceEngine {
+ 
+     // ---------------------------------------------------------------------
+@@ -502,8 +505,7 @@ namespace MultiReplaceEngine {
+         // (the file loader needs MR's Encoding utilities and is therefore
+         // not duplicated here). Defined as extern "C++" to keep linkage
+         // identical to the original static implementation.
+-        extern int luaSafeLoadFileSandbox_impl(lua_State * L);
+-        return luaSafeLoadFileSandbox_impl(L);
++        return ::luaSafeLoadFileSandbox_impl(L);
+     }
+ 
+     void LuaEngine::applyLuaSafeMode(lua_State* L)

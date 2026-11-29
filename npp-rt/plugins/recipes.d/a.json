@@ -1,0 +1,209 @@
+{
+ "ColumnTools": {
+  "patches": [
+   "ColumnTools.patch"
+  ]
+ },
+ "Compose": {
+  "patches": [
+   "Compose.patch"
+  ]
+ },
+ "DoxyIt": {
+  "patches": [
+   "DoxyIt.patch"
+  ]
+ },
+ "ElasticTabstops": {
+  "patches": [
+   "ElasticTabstops.patch"
+  ]
+ },
+ "LuaScript": {
+  "patches": [
+   "LuaScript.patch"
+  ],
+  "drop_libs": [
+   "Lua.lib"
+  ],
+  "sources": [
+   "src/lua/src/lapi.c",
+   "src/lua/src/lauxlib.c",
+   "src/lua/src/lbaselib.c",
+   "src/lua/src/lbitlib.c",
+   "src/lua/src/lcode.c",
+   "src/lua/src/lcorolib.c",
+   "src/lua/src/lctype.c",
+   "src/lua/src/ldblib.c",
+   "src/lua/src/ldebug.c",
+   "src/lua/src/ldo.c",
+   "src/lua/src/ldump.c",
+   "src/lua/src/lfunc.c",
+   "src/lua/src/lgc.c",
+   "src/lua/src/linit.c",
+   "src/lua/src/liolib.c",
+   "src/lua/src/llex.c",
+   "src/lua/src/lmathlib.c",
+   "src/lua/src/lmem.c",
+   "src/lua/src/loadlib.c",
+   "src/lua/src/lobject.c",
+   "src/lua/src/lopcodes.c",
+   "src/lua/src/loslib.c",
+   "src/lua/src/lparser.c",
+   "src/lua/src/lstate.c",
+   "src/lua/src/lstring.c",
+   "src/lua/src/lstrlib.c",
+   "src/lua/src/ltable.c",
+   "src/lua/src/ltablib.c",
+   "src/lua/src/ltm.c",
+   "src/lua/src/lundump.c",
+   "src/lua/src/lutf8lib.c",
+   "src/lua/src/lvm.c",
+   "src/lua/src/lzio.c"
+  ]
+ },
+ "FingerText2": {
+  "includes": [
+   ".",
+   "Utils",
+   "DuckEval",
+   "NppApi",
+   "DefaultSnippetPackage",
+   "Sqlite3",
+   "DialogFeatures",
+   "Dialogs",
+   "Config"
+  ],
+  "defines": [
+   "_CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES",
+   "_CRT_SECURE_CPP_OVERLOAD_STANDARD_NAMES_COUNT",
+   "_CRT_SECURE_NO_WARNINGS",
+   "UNICODE",
+   "_UNICODE"
+  ],
+  "libs": [
+   "winhttp.lib"
+  ],
+  "patches": [
+   "FingerText2.patch"
+  ]
+ },
+ "GitSCM": {
+  "patches": [
+   "GitSCM.patch"
+  ]
+ },
+ "GOnpp": {
+  "includes": [
+   "GOnpp",
+   "GOnpp/DockingFeature",
+   "GOnpp/AutoCompletion",
+   "GOnpp/StringUtils",
+   "GOnpp/goCommands"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE",
+   "_HAS_AUTO_PTR_ETC=1",
+   "_SILENCE_CXX17_ADAPTOR_TYPEDEFS_DEPRECATION_WARNING"
+  ],
+  "patches": [
+   "GOnpp.patch",
+   "GOnpp-rt.patch"
+  ]
+ },
+ "IndentByFold": {
+  "patches": [
+   "IndentByFold.patch"
+  ]
+ },
+ "jN": {
+  "patches": [
+   "jN.patch"
+  ]
+ },
+ "Npp-Highlighter": {
+  "patches": [
+   "Npp-Highlighter.patch"
+  ]
+ },
+ "Linter": {
+  "patches": [
+   "Linter.patch"
+  ]
+ },
+ "Linter++": {
+  "includes": [
+   "src",
+   "Docking_Dialogue_Interface",
+   "F:/npp-rt/deps/wil-1.0.250325.1/include"
+  ],
+  "cflags": [
+   "/FIstdafx.h"
+  ],
+  "std": "/std:c++latest",
+  "patches": [
+   "Linter++.patch"
+  ]
+ },
+ "MZC8051": {
+  "codepage": "cp936"
+ },
+ "VirtualFolders": {
+  "codepage": "cp1254"
+ },
+ "NotepadStarterPlugin": {
+  "patches": [
+   "NotepadStarterPlugin.patch"
+  ]
+ },
+ "NppSaveAsAdmin": {
+  "patches": [
+   "NppSaveAsAdmin.patch"
+  ]
+ },
+ "NppTextFX": {
+  "patches": [
+   "NppTextFX.patch"
+  ]
+ },
+ "Papyrus": {
+  "patches": [
+   "Papyrus.patch"
+  ]
+ },
+ "QuickText": {
+  "patches": [
+   "QuickText.patch"
+  ]
+ },
+ "nppcrypt": {
+  "patches": [
+   "nppcrypt.patch"
+  ],
+  "defines": [
+   "CRYPTOPP_DISABLE_ASM=1",
+   "CRYPTOPP_DISABLE_ARM_NEON=1"
+  ],
+  "exclude": [
+   "src/cryptopp/fipstest.cpp"
+  ]
+ },
+ "FileSwitcher": {
+  "auto": true,
+  "includes": [
+   "F:/npp-rt/deps/npp-common-ccpp"
+  ],
+  "sources": [
+   "F:/npp-rt/deps/npp-common-ccpp/StaticDialog.cpp",
+   "F:/npp-rt/deps/npp-common-ccpp/SysMsg.cpp"
+  ],
+  "defines": [
+   "UNICODE",
+   "_UNICODE"
+  ],
+  "patches": [
+   "FileSwitcher.patch"
+  ]
+ }
+}

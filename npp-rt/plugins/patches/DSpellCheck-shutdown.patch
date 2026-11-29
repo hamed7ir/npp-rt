@@ -1,0 +1,20 @@
+diff --git a/src/plugin/Plugin.cpp b/src/plugin/Plugin.cpp
+index 75ab9ca..034e4fe 100644
+--- a/src/plugin/Plugin.cpp
++++ b/src/plugin/Plugin.cpp
+@@ -732,12 +732,14 @@ extern "C" __declspec(dllexport) void beNotified(SCNotification *notify_code) {
+   switch (notify_code->nmhdr.code) {
+   case NPPN_SHUTDOWN: {
+     print_to_log(L"NPPN_SHUTDOWN", npp->get_editor_hwnd());
++    // Notepad++ RT: the subclass goes first. A message that reached Notepad++'s window while plugin_clean_up tore the
++    // spellers down (a late result of the start-up work) went into subclass_proc and crashed (closing soon after start)
++    RemoveWindowSubclass(npp_data.npp_handle, subclass_proc, 0);
+     edit_recheck_timer.reset();
+     scroll_recheck_timer.reset();
+     command_menu_clean_up();
+ 
+     plugin_clean_up();
+-    RemoveWindowSubclass(npp_data.npp_handle, subclass_proc, 0);
+   }
+   break;
+ 

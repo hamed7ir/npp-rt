@@ -1,0 +1,29 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 0335ebd..ad3ba24 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,6 +1,6 @@
+ cmake_minimum_required(VERSION 3.20)
+ 
+-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
++set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+ 
+ set(CMAKE_CONFIGURATION_TYPES "Debug;RelWithDebInfo" CACHE STRING "" FORCE)
+ 
+diff --git a/src/NppBplistPlugin/src/CMakeLists.txt b/src/NppBplistPlugin/src/CMakeLists.txt
+index 78195b0..3834ec4 100644
+--- a/src/NppBplistPlugin/src/CMakeLists.txt
++++ b/src/NppBplistPlugin/src/CMakeLists.txt
+@@ -14,6 +14,7 @@ set_property(TARGET NppBplistPlugin PROPERTY
+ 
+ target_include_directories(NppBplistPlugin PUBLIC "${VCPKG_INSTALLED_DIR}/${TARGET_TRIPLET}/include")
+ 
+-find_package(unofficial-libplist CONFIG REQUIRED)
+-
+-target_link_libraries(NppBplistPlugin PUBLIC unofficial::libplist::libplist unofficial::libplist::libplist++)
+\ No newline at end of file
++# Notepad++ RT: libplist is built from source (static) instead of vcpkg: pass -DLIBPLIST_INCLUDE_DIR=... -DLIBPLIST_LIBRARY=...
++target_include_directories(NppBplistPlugin PUBLIC "${LIBPLIST_INCLUDE_DIR}")
++target_compile_definitions(NppBplistPlugin PUBLIC LIBPLIST_STATIC)
++target_link_libraries(NppBplistPlugin PUBLIC "${LIBPLIST_LIBRARY}")
+\ No newline at end of file

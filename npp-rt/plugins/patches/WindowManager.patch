@@ -1,0 +1,31 @@
+diff --git a/WndMgr/src/FileList/FileList.cpp b/WndMgr/src/FileList/FileList.cpp
+index 0a8cd61..ba8988c 100644
+--- a/WndMgr/src/FileList/FileList.cpp
++++ b/WndMgr/src/FileList/FileList.cpp
+@@ -355,7 +355,7 @@ void FileList::OnDragDrop(void)
+ 	/* add files to payload and seperate with "\0\0" */
+ 	UINT	offset	= 0;
+ 	LPTSTR	szPath	= (LPTSTR)&lpDropFileStruct[1];
+-	for (i = 0; i < _vFileList.size(); i++)
++	for (size_t i = 0; i < _vFileList.size(); i++)
+ 	{
+ 		if ((ListView_GetItemState(_hSelf, i, LVIS_SELECTED) == LVIS_SELECTED) &&
+ 			(_tcsstr(_vFileList[i].szCompletePath, UNTITLED_STR) != &_vFileList[i].szCompletePath[0]))
+@@ -491,7 +491,7 @@ BOOL FileList::isRBtnTrigg(UINT Message, WPARAM wParam, LPARAM lParam)
+ 									::MessageBox(_hSelf, _T("Not possible"), _T("Window Manager"), MB_OK | MB_ICONEXCLAMATION);
+ 							} else {
+ 								INT offset = 0;
+-								for (i = 0; i < vPos.size(); i++) {
++								for (size_t i = 0; i < vPos.size(); i++) {
+ 									::SendMessage(_nppData._nppHandle, NPPM_ACTIVATEDOC, _iView, (LPARAM)vPos[i] - offset);
+ 									::SendMessage(_nppData._nppHandle, WM_COMMAND, IDM_FILE_CLOSE, lParam);
+ 									offset++;
+@@ -552,7 +552,7 @@ BOOL FileList::isRBtnTrigg(UINT Message, WPARAM wParam, LPARAM lParam)
+ 								}
+ 							}
+ 							INT offset = 0;
+-							for (i = 0; i < vPos.size(); i++) {
++							for (size_t i = 0; i < vPos.size(); i++) {
+ 								::SendMessage(_nppData._nppHandle, NPPM_ACTIVATEDOC, _iView, (LPARAM)vPos[i] - offset);
+ 								::SendMessage(_nppData._nppHandle, WM_COMMAND, wParam, lParam);
+ 								if ((wParam == IDM_VIEW_GOTO_ANOTHER_VIEW) || (wParam == IDM_FILE_CLOSE)) {

@@ -1,0 +1,108 @@
+        // ── the icons: NppRT-icons.dll next to notepad++.exe (npp-rt\branding\make-icon-sets.py) has the program icon
+        // and the file type icons in every look: colour c (these presets, Classic = 8, the original) has the program
+        // icon at resource id (c + 1) * 100 + 99 and file type icon n at (c + 1) * 100 + n (npp-rt\branding\filetypes.py).
+        // Setup points the shortcuts, the "Open with" types and the uninstall entry at the look's icons; Notepad++ RT
+        // does it again when its RT colour changes (NppRtIcons.cpp); NppShellRT.dll reads IconColour for its menu icon.
+        internal const string IconsDll = "NppRT-icons.dll";
+        internal const int AppIcon = 99, GenericIcon = 50;
+        private const string TypeIcons = "/*TYPEICONS*/";   // ext:n ... (made from filetypes.py)
+
+        internal static int IconId(int colour, int n) { return (colour + 1) * 100 + n; }
+
+        /// <summary>The file type icon of an extension (without the dot), GenericIcon when it has none of its own.</summary>
+        internal static int TypeIcon(string ext)
+        {
+            string key = " " + ext.ToLowerInvariant() + ":";
+            int i = (" " + TypeIcons).IndexOf(key, StringComparison.Ordinal);
+            if (i < 0) return GenericIcon;
+            string rest = TypeIcons.Substring(i + key.Length - 1);
+            int end = rest.IndexOf(' ');
+            int n;
+            return int.TryParse(end < 0 ? rest : rest.Substring(0, end), out n) ? n : GenericIcon;
+        }
+
+        /// <summary>An icon location for the registry: icon n of the colour in NppRT-icons.dll, or notepad++.exe's own
+        /// icon when the folder has no NppRT-icons.dll. quoted: "path",index (DefaultIcon), else path,index.</summary>
+        internal static string IconValue(string dir, int colour, int n, bool quoted)
+        {
+            string dll = Path.Combine(dir, IconsDll);
+            bool ours = colour >= 0 && colour <= Classic && File.Exists(dll);
+            string path = ours ? dll : Path.Combine(dir, Program.ExeName);
+            string index = ours ? "-" + IconId(colour, n) : "0";
+            return (quoted ? "\"" + path + "\"" : path) + "," + index;
+        }
+
+        /// <summary>The program icon of the colour, for a shortcut (index: minus the resource id).</summary>
+        internal static void AppIconLocation(string dir, int colour, out string path, out int index)
+        {
+            string dll = Path.Combine(dir, IconsDll);
+            if (colour >= 0 && colour <= Classic && File.Exists(dll)) { path = dll; index = -IconId(colour, AppIcon); }
+            else { path = Path.Combine(dir, Program.ExeName); index = 0; }
+        }
+
+        /// <summary>The colour of the icons (HKCU\Software\Notepad++ RT\IconColour), -1 when none is saved.</summary>
+        internal static int SavedIconColour()
+        {
+            try
+            {
+                using (var k = Registry.CurrentUser.OpenSubKey(Program.AppKey))
+                {
+                    object v = k != null ? k.GetValue("IconColour") : null;
+                    if (v is int && (int)v >= 0 && (int)v <= Classic) return (int)v;
+                }
+            }
+            catch { }
+            return -1;
+        }
+
+        internal static void SaveIconColour(int colour)
+        {
+            using (var k = Registry.CurrentUser.CreateSubKey(Program.AppKey)) k.SetValue("IconColour", colour, RegistryValueKind.DWord);
+        }
+
+        /// <summary>The program icon in a colour, for the wizard's preview: its green shades (the chameleon, the grass)
+        /// take the colour's hue, as make-icon-sets.py makes NppRT-icons.dll. Classic: as it is.</summary>
+        internal static Bitmap Tint(Image src, int colour)
+        {
+            var bmp = new Bitmap(src);
+            if (colour < 0 || colour >= Classic) return bmp;
+            double ah, asat, al;
+            ToHsl(Rgb[colour], out ah, out asat, out al);
+            for (int y = 0; y < bmp.Height; y++)
+                for (int x = 0; x < bmp.Width; x++)
+                {
+                    Color p = bmp.GetPixel(x, y);
+                    if (p.A == 0) continue;
+                    double h, s, l;
+                    ToHsl((p.R << 16) | (p.G << 8) | p.B, out h, out s, out l);
+                    if (s < 0.2 || h < 55 || h > 175) continue;
+                    int c = FromHsl(ah, s * asat, l);
+                    bmp.SetPixel(x, y, Color.FromArgb(p.A, (c >> 16) & 255, (c >> 8) & 255, c & 255));
+                }
+            return bmp;
+        }
+
+        private static void ToHsl(int rgb, out double h, out double s, out double l)
+        {
+            double r = ((rgb >> 16) & 255) / 255.0, g = ((rgb >> 8) & 255) / 255.0, b = (rgb & 255) / 255.0;
+            double max = Math.Max(r, Math.Max(g, b)), min = Math.Min(r, Math.Min(g, b)), d = max - min;
+            l = (max + min) / 2;
+            if (d < 1e-9) { h = 0; s = 0; return; }
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            if (max == r) h = 60 * ((g - b) / d) + (g < b ? 360 : 0);
+            else if (max == g) h = 60 * ((b - r) / d) + 120;
+            else h = 60 * ((r - g) / d) + 240;
+        }
+
+        private static int FromHsl(double h, double s, double l)
+        {
+            s = Math.Max(0, Math.Min(1, s));
+            l = Math.Max(0, Math.Min(1, l));
+            double c = (1 - Math.Abs(2 * l - 1)) * s, hp = (h % 360 + 360) % 360 / 60, x = c * (1 - Math.Abs(hp % 2 - 1));
+            double r = 0, g = 0, b = 0;
+            if (hp < 1) { r = c; g = x; } else if (hp < 2) { r = x; g = c; } else if (hp < 3) { g = c; b = x; }
+            else if (hp < 4) { g = x; b = c; } else if (hp < 5) { r = x; b = c; } else { r = c; b = x; }
+            double m = l - c / 2;
+            return ((int)Math.Round((r + m) * 255) << 16) | ((int)Math.Round((g + m) * 255) << 8) | (int)Math.Round((b + m) * 255);
+        }
+

@@ -1,0 +1,53 @@
+diff --git a/XmlParser.cpp b/XmlParser.cpp
+index 3d99083..241121a 100644
+--- a/XmlParser.cpp
++++ b/XmlParser.cpp
+@@ -34,7 +34,7 @@ std::vector<XmlParser::Error> XmlParser::getErrors(const std::string &xml)
+       throw ::Linter::Exception("Linter: Can't XMLDOMDocument2::put_async");
+     }
+ 
+-    std::wstring &string = Encoding::toUnicode(xml);
++    std::wstring string = Encoding::toUnicode(xml);
+     BSTR bstrValue(const_cast<wchar_t *>(string.c_str()));
+ 
+     short resultCode = FALSE;
+diff --git a/linter.cpp b/linter.cpp
+index d55a84c..e2f4c06 100644
+--- a/linter.cpp
++++ b/linter.cpp
+@@ -95,7 +95,7 @@ unsigned int __stdcall AsyncCheck(void *)
+   errors.clear();
+ 
+   std::vector<std::wstring> commands;
+-  for each(const XmlParser::Linter &linter in settings.m_linters)
++  for (const XmlParser::Linter &linter : settings.m_linters)
+   {
+     if (GetFilePart(NPPM_GETEXTPART) == linter.m_extension)
+     {
+@@ -107,7 +107,7 @@ unsigned int __stdcall AsyncCheck(void *)
+   {
+     File file(GetFilePart(NPPM_GETFILENAME), GetFilePart(NPPM_GETCURRENTDIRECTORY));
+     if (file.write(getDocumentText())) {
+-      for each(const std::wstring &command in commands)
++      for (const std::wstring &command : commands)
+       {
+         //std::string xml = File::exec(L"C:\\Users\\deadem\\AppData\\Roaming\\npm\\jscs.cmd --reporter=checkstyle ", file);
+         try
+@@ -138,7 +138,7 @@ void DrawBoxes()
+     InitErrors();
+   }
+ 
+-  for each(const XmlParser::Error &error in errors)
++  for (const XmlParser::Error &error : errors)
+   {
+     int position = getPositionForLine(error.m_line - 1);
+     position += Encoding::utfOffset(getLineText(error.m_line - 1), error.m_column - 1);
+@@ -152,7 +152,7 @@ VOID CALLBACK RunThread(PVOID lpParam, BOOLEAN TimerOrWaitFired)
+ {
+   if (threadHandle == 0)
+   {
+-    for each(const XmlParser::Linter &linter in settings.m_linters)
++    for (const XmlParser::Linter &linter : settings.m_linters)
+     {
+       if (GetFilePart(NPPM_GETEXTPART) == linter.m_extension)
+       {

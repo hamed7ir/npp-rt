@@ -1,0 +1,137 @@
+diff --git a/src/CustomizeToolbar.rc b/src/CustomizeToolbar.rc
+new file mode 100644
+index 0000000..1608818
+--- /dev/null
++++ b/src/CustomizeToolbar.rc
+@@ -0,0 +1,63 @@
++// CustomizeToolbar.rc (rebuilt by Notepad++ RT)
++#include "resource.h"
++#include <winres.h>
++
++IDB_AUTO_WORDCOMPLETE BITMAP "../res/auto_wordcomplete.bmp"
++IDI_AUTO_WORDCOMPLETE ICON "../res/auto_wordcomplete.ico"
++IDB_BLANK_SPACETOTAB BITMAP "../res/blank_spacetotab.bmp"
++IDI_BLANK_SPACETOTAB ICON "../res/blank_spacetotab.ico"
++IDB_BLANK_TABTOSPACE BITMAP "../res/blank_tabtospace.bmp"
++IDI_BLANK_TABTOSPACE ICON "../res/blank_tabtospace.ico"
++IDB_BLANK_TRIMTRAILING BITMAP "../res/blank_trimtrailing.bmp"
++IDI_BLANK_TRIMTRAILING ICON "../res/blank_trimtrailing.ico"
++IDB_BOOKMARK_CLEAR BITMAP "../res/bookmark_clear.bmp"
++IDI_BOOKMARK_CLEAR ICON "../res/bookmark_clear.ico"
++IDB_BOOKMARK_NEXT BITMAP "../res/bookmark_next.bmp"
++IDI_BOOKMARK_NEXT ICON "../res/bookmark_next.ico"
++IDB_BOOKMARK_PREV BITMAP "../res/bookmark_prev.bmp"
++IDI_BOOKMARK_PREV ICON "../res/bookmark_prev.ico"
++IDB_CLONE_CLONETOOTHER BITMAP "../res/clone_clonetoother.bmp"
++IDI_CLONE_CLONETOOTHER ICON "../res/clone_clonetoother.ico"
++IDB_COMMENT_CLEAR BITMAP "../res/comment_clear.bmp"
++IDI_COMMENT_CLEAR ICON "../res/comment_clear.ico"
++IDB_COMMENT_SET BITMAP "../res/comment_set.bmp"
++IDI_COMMENT_SET ICON "../res/comment_set.ico"
++IDB_CUSTOM_BACKGROUND16 BITMAP "../res/custom_background16.bmp"
++IDB_CUSTOM_BACKGROUND32 BITMAP "../res/custom_background32.bmp"
++IDI_CUSTOM_FAILEDMATCH ICON "../res/custom_failedmatch.ico"
++IDB_CUSTOM_MISSINGFILE BITMAP "../res/custom_missingfile.bmp"
++IDI_CUSTOM_MISSINGFILE ICON "../res/custom_missingfile.ico"
++IDB_CUSTOMIZE_TOOLBAR BITMAP "../res/customize_toolbar.bmp"
++IDI_CUSTOMIZE_TOOLBAR ICON "../res/customize_toolbar.ico"
++IDB_EDIT_DELETE BITMAP "../res/edit_delete.bmp"
++IDI_EDIT_DELETE ICON "../res/edit_delete.ico"
++IDB_FILE_CLOSEALLBUT BITMAP "../res/file_closeallbut.bmp"
++IDI_FILE_CLOSEALLBUT ICON "../res/file_closeallbut.ico"
++IDB_INDENT_DECREASE BITMAP "../res/indent_decrease.bmp"
++IDI_INDENT_DECREASE ICON "../res/indent_decrease.ico"
++IDB_INDENT_INCREASE BITMAP "../res/indent_increase.bmp"
++IDI_INDENT_INCREASE ICON "../res/indent_increase.ico"
++IDB_LINE_DUPLICATE BITMAP "../res/line_duplicate.bmp"
++IDI_LINE_DUPLICATE ICON "../res/line_duplicate.ico"
++IDB_MOVE_MOVETOOTHER BITMAP "../res/move_movetoother.bmp"
++IDI_MOVE_MOVETOOTHER ICON "../res/move_movetoother.ico"
++IDB_SEARCH_FINDINFILES BITMAP "../res/search_findinfiles.bmp"
++IDI_SEARCH_FINDINFILES ICON "../res/search_findinfiles.ico"
++IDB_SEARCH_FINDNEXT BITMAP "../res/search_findnext.bmp"
++IDI_SEARCH_FINDNEXT ICON "../res/search_findnext.ico"
++IDB_SEARCH_FINDPREV BITMAP "../res/search_findprev.bmp"
++IDI_SEARCH_FINDPREV ICON "../res/search_findprev.ico"
++IDB_SEARCH_GOTO BITMAP "../res/search_goto.bmp"
++IDI_SEARCH_GOTO ICON "../res/search_goto.ico"
++IDB_SEARCH_INCREMENTAL BITMAP "../res/search_incremental.bmp"
++IDI_SEARCH_INCREMENTAL ICON "../res/search_incremental.ico"
++IDB_SEARCH_RESULTS BITMAP "../res/search_results.bmp"
++IDI_SEARCH_RESULTS ICON "../res/search_results.ico"
++IDB_VIEW_FOLDALL BITMAP "../res/view_foldall.bmp"
++IDI_VIEW_FOLDALL ICON "../res/view_foldall.ico"
++IDB_VIEW_HIDELINES BITMAP "../res/view_hidelines.bmp"
++IDI_VIEW_HIDELINES ICON "../res/view_hidelines.ico"
++IDB_VIEW_UNFOLDALL BITMAP "../res/view_unfoldall.bmp"
++IDI_VIEW_UNFOLDALL ICON "../res/view_unfoldall.ico"
++IDB_ZOOM_RESTORE BITMAP "../res/zoom_restore.bmp"
++IDI_ZOOM_RESTORE ICON "../res/zoom_restore.ico"
+diff --git a/src/resource.h b/src/resource.h
+new file mode 100644
+index 0000000..dcd1131
+--- /dev/null
++++ b/src/resource.h
+@@ -0,0 +1,62 @@
++// resource.h for CustomizeToolbar (missing from the source zip; rebuilt by Notepad++ RT: one ID per file in res)
++#pragma once
++
++#define IDB_AUTO_WORDCOMPLETE 101
++#define IDI_AUTO_WORDCOMPLETE 102
++#define IDB_BLANK_SPACETOTAB 103
++#define IDI_BLANK_SPACETOTAB 104
++#define IDB_BLANK_TABTOSPACE 105
++#define IDI_BLANK_TABTOSPACE 106
++#define IDB_BLANK_TRIMTRAILING 107
++#define IDI_BLANK_TRIMTRAILING 108
++#define IDB_BOOKMARK_CLEAR 109
++#define IDI_BOOKMARK_CLEAR 110
++#define IDB_BOOKMARK_NEXT 111
++#define IDI_BOOKMARK_NEXT 112
++#define IDB_BOOKMARK_PREV 113
++#define IDI_BOOKMARK_PREV 114
++#define IDB_CLONE_CLONETOOTHER 115
++#define IDI_CLONE_CLONETOOTHER 116
++#define IDB_COMMENT_CLEAR 117
++#define IDI_COMMENT_CLEAR 118
++#define IDB_COMMENT_SET 119
++#define IDI_COMMENT_SET 120
++#define IDB_CUSTOM_BACKGROUND16 121
++#define IDB_CUSTOM_BACKGROUND32 122
++#define IDI_CUSTOM_FAILEDMATCH 123
++#define IDB_CUSTOM_MISSINGFILE 124
++#define IDI_CUSTOM_MISSINGFILE 125
++#define IDB_CUSTOMIZE_TOOLBAR 126
++#define IDI_CUSTOMIZE_TOOLBAR 127
++#define IDB_EDIT_DELETE 128
++#define IDI_EDIT_DELETE 129
++#define IDB_FILE_CLOSEALLBUT 130
++#define IDI_FILE_CLOSEALLBUT 131
++#define IDB_INDENT_DECREASE 132
++#define IDI_INDENT_DECREASE 133
++#define IDB_INDENT_INCREASE 134
++#define IDI_INDENT_INCREASE 135
++#define IDB_LINE_DUPLICATE 136
++#define IDI_LINE_DUPLICATE 137
++#define IDB_MOVE_MOVETOOTHER 138
++#define IDI_MOVE_MOVETOOTHER 139
++#define IDB_SEARCH_FINDINFILES 140
++#define IDI_SEARCH_FINDINFILES 141
++#define IDB_SEARCH_FINDNEXT 142
++#define IDI_SEARCH_FINDNEXT 143
++#define IDB_SEARCH_FINDPREV 144
++#define IDI_SEARCH_FINDPREV 145
++#define IDB_SEARCH_GOTO 146
++#define IDI_SEARCH_GOTO 147
++#define IDB_SEARCH_INCREMENTAL 148
++#define IDI_SEARCH_INCREMENTAL 149
++#define IDB_SEARCH_RESULTS 150
++#define IDI_SEARCH_RESULTS 151
++#define IDB_VIEW_FOLDALL 152
++#define IDI_VIEW_FOLDALL 153
++#define IDB_VIEW_HIDELINES 154
++#define IDI_VIEW_HIDELINES 155
++#define IDB_VIEW_UNFOLDALL 156
++#define IDI_VIEW_UNFOLDALL 157
++#define IDB_ZOOM_RESTORE 158
++#define IDI_ZOOM_RESTORE 159

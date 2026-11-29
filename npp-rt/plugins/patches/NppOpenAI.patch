@@ -1,0 +1,36 @@
+diff --git a/src/ConfigManager.cpp b/src/ConfigManager.cpp
+index 044aa8a..029fdf2 100644
+--- a/src/ConfigManager.cpp
++++ b/src/ConfigManager.cpp
+@@ -83,7 +83,10 @@ namespace ConfigManagerImpl
+         configAPIValue_secretKey = buffer;
+ 
+         // Debug check for API key
+-        if (configAPIValue_secretKey == TEXT("ENTER_YOUR_OPENAI_API_KEY_HERE") || configAPIValue_secretKey.empty())
++        // Notepad++ RT: not at start (loadPluginSettings is only true there): without a key that was a message box at
++        // every Notepad++ start. It comes when the config is reloaded, and askChatGPT checks the key itself.
++        if (!loadPluginSettings &&
++            (configAPIValue_secretKey == TEXT("ENTER_YOUR_OPENAI_API_KEY_HERE") || configAPIValue_secretKey.empty()))
+         {
+             ::MessageBox(nppData._nppHandle,
+                          TEXT("API key not properly configured. Please edit the config file and set a valid API key."),
+diff --git a/src/PluginDefinition.cpp b/src/PluginDefinition.cpp
+index f66b0cf..afc32e6 100644
+--- a/src/PluginDefinition.cpp
++++ b/src/PluginDefinition.cpp
+@@ -253,6 +253,15 @@ void openInsturctions()
+ // Main function to send the current selection to OpenAI's API
+ void askChatGPT()
+ {
++	// Notepad++ RT: the missing key is reported here, when it is needed (it was a message box at every start)
++	if (configAPIValue_secretKey == TEXT("ENTER_YOUR_OPENAI_API_KEY_HERE") || configAPIValue_secretKey.empty())
++	{
++		::MessageBox(nppData._nppHandle,
++			TEXT("API key not properly configured. Please edit the config file (Plugins > NppOpenAI > Edit Config) and set a valid API key."),
++			TEXT("NppOpenAI Configuration Error"),
++			MB_ICONWARNING);
++		return;
++	}
+ 	// Call the implementation in the OpenAIClient namespace
+ 	OpenAIClientImpl::askChatGPT();
+ }

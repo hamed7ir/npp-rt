@@ -1,0 +1,14 @@
+diff --git a/DockingFeature/gitPanel.rc b/DockingFeature/gitPanel.rc
+index 92e3bbe..219e456 100644
+--- a/DockingFeature/gitPanel.rc
++++ b/DockingFeature/gitPanel.rc
+@@ -42,6 +42,6 @@ BEGIN
+   CONTROL "<a></a>",IDC_STC_VER,"SysLink",WS_CHILDWINDOW|WS_VISIBLE|WS_TABSTOP|LWS_TRANSPARENT,40,146,40,11
+ END
+ 
+-IDI_PLUGINGITPANEL ICON DISCARDABLE "GitSCM.ico"
+-IDB_TOOLBAR1 BITMAP DISCARDABLE "DockingFeature/res/Toolbar1.bmp"
+-IDB_TOOLBAR2 BITMAP DISCARDABLE "DockingFeature/res/Toolbar2.bmp"
++IDI_PLUGINGITPANEL ICON DISCARDABLE "../GitSCM.ico"
++IDB_TOOLBAR1 BITMAP DISCARDABLE "res/Toolbar1.bmp"
++IDB_TOOLBAR2 BITMAP DISCARDABLE "res/Toolbar2.bmp"

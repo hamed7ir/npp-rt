@@ -1,0 +1,142 @@
+{
+ "NppOpenAI": {
+  "patches": [
+   "NppOpenAI.patch"
+  ],
+  "note": "needs an openai api key in its config (plugins > nppopenai > edit config). patched: without a key it says so when you ask openai, not at every start."
+ },
+ "NppVim": {
+  "patches": [
+   "NppVim.patch"
+  ],
+  "note": "vim keys are on from the start (plugins > nppvim > toggle vim mode switches them off). patched: a count has at most 4 digits; a long number typed in normal mode overflowed it and the editor moved up 403 million lines (kit 11 hang)."
+ },
+ "Npp-Highlighter": {
+  "list": false,
+  "why": "upstream's plugin list marks 1.0.0.1 for notepad++ 8.5 and older, so notepad++ 8.9 skips it at start (kit 9: never loaded)."
+ },
+ "NppSaveAsAdmin": {
+  "list": false,
+  "why": "upstream's plugin list marks it for notepad++ 8.6.4 and older, and notepad++ 8.6.5+ refuses the official build. ours has version 0.0.1 in its resource, so notepad++ rt loaded it anyway (kit 9); it hooks file saving, so it stays out."
+ },
+ "Linter++": {
+  "lflags": [
+   "/EXPORT:getFuncsArray=?getFuncsArray@Plugin@@CAPAUFuncItem@@PAH@Z",
+   "/EXPORT:beNotified=?beNotified@Plugin@@CAXPBUSCNotification@@@Z",
+   "/EXPORT:messageProc=?messageProc@Plugin@@CAJIIJ@Z"
+  ]
+ },
+ "NppTextFX": {
+  "defines": [
+   "NPP_UNICODE"
+  ]
+ },
+ "Language_Selector": {
+  "win10_shim": true
+ },
+ "NppAIAssistant": {
+  "win10_shim": true
+ },
+ "NppPrintPreview": {
+  "win10_shim": true
+ },
+ "exec++": {
+  "win10_shim": true
+ },
+ "NppChineseConverter": {
+  "env_path": [
+   "F:\\npp-rt\\out\\plugins-x64-plain\\_cmake\\NppCC-host\\b\\deps\\OpenCC\\src\\tools"
+  ]
+ },
+ "NppFormatter": {
+  "list": false,
+  "why": "needs node.js, ruff and clang-format at run time; none of them exist for arm32."
+ },
+ "NppGTags": {
+  "list": false,
+  "why": "needs gnu global's gtags and global programs; they are not built for arm32 yet."
+ },
+ "HTMLTag_unicode": {
+  "list": false,
+  "why": "the same plugin as htmltag (its old 32-bit name); arm32 has htmltag."
+ },
+ "GmodLua": {
+  "list": false,
+  "why": "an old scintilla lexer without lexilla's createlexer; notepad++ 8.4 and later refuse it (upstream's builds too)."
+ },
+ "WLangLexer": {
+  "list": false,
+  "why": "an old scintilla lexer without lexilla's createlexer; notepad++ 8.4 and later refuse it (upstream's builds too)."
+ },
+ "AndroidLogger": {
+  "list": false,
+  "why": "an old scintilla lexer without lexilla's createlexer; notepad++ 8.4 and later refuse it (upstream's builds too)."
+ },
+ "QueryFiles": {
+  "list": false,
+  "why": "runs duckdb.exe, which has no arm32 build."
+ },
+ "PyNPP": {
+  "list": false,
+  "why": "runs python.exe; there is no arm32 python to run."
+ },
+ "SpellChecker": {
+  "list": false,
+  "why": "needs aspell, which has no arm32 build. dspellcheck (built) is the spell checker for arm32."
+ },
+ "DiscordRPC": {
+  "list": false,
+  "why": "talks to the discord app, which has no arm32 build."
+ },
+ "JSLintNpp": {
+  "list": false,
+  "why": "needs a 2010 v8 library that its source does not include, and fetches jslint at run time."
+ },
+ "Translate": {
+  "list": false,
+  "why": "used the old microsoft translator soap service, which is shut down."
+ },
+ "SourceCookifier": {
+  "list": false,
+  "why": "a .net plugin (c#, dllexport); the native part is only ctags."
+ },
+ "NppTags": {
+  "note": "ctags.exe is universal ctags 6.2.1, built for arm32 by notepad++ rt (npp-rt/plugins/ctags/build-ctags.py)."
+ },
+ "TagsView": {
+  "note": "ctags.exe is universal ctags 6.2.1, built for arm32 by notepad++ rt (npp-rt/plugins/ctags/build-ctags.py)."
+ },
+ "OCamlLexer": {
+  "note": "the ocaml lexer works. olint.exe (the ocaml linter it can run) has no arm32 build."
+ },
+ "ComparePlus": {
+  "note": "compare works. compare to git or svn needs git2.dll and sqlite3.dll, which are not built for arm32 yet."
+ },
+ "GOnpp": {
+  "note": "its go commands need go.exe, a go build for windows/arm (go 1.23 has that port). patched: it looks for go.exe only when you run a go command (upstream showed a message box in dllmain at every start, and that hung notepad++ rt on a tablet), and it finds go.exe on the path and in c:\\go too.",
+  "list_note": "the go commands need go.exe for 32-bit arm windows (a go build for windows/arm, go 1.23 has that port): put go in c:\\go or on the path. without go, gonpp only says so when you run a go command"
+ },
+ "NppImagePreview": {
+  "patches": [
+   "NppImagePreview.patch"
+  ]
+ },
+ "LocationNavigate": {
+  "patches": [
+   "LocationNavigate.patch"
+  ]
+ },
+ "jN": {
+  "patches": [
+   "jN.patch",
+   "jN-catch.patch",
+   "jN-menus.patch"
+  ]
+ },
+ "NppSnippets": {
+  "patches": [
+   "NppSnippets-dark.patch"
+  ],
+  "note": "patched: the panel follows notepad++'s dark mode (its library box and filter field stayed white; upstream too)."
+ }
+}

@@ -1,0 +1,72 @@
+diff --git a/NppLightExplorer/WtlFileTreeCtrl.cpp b/NppLightExplorer/WtlFileTreeCtrl.cpp
+index 798f249..810b3b2 100644
+--- a/NppLightExplorer/WtlFileTreeCtrl.cpp
++++ b/NppLightExplorer/WtlFileTreeCtrl.cpp
+@@ -2104,7 +2104,7 @@ bool CWtlFileTreeCtrl::EnumNetwork(HTREEITEM hParent) {
+ 				if (lpnrDrv[i].lpComment) pNetResource->lpComment		= _tcsdup(lpnrDrv[i].lpComment);
+ 				if (lpnrDrv[i].lpProvider) pNetResource->lpProvider	= _tcsdup(lpnrDrv[i].lpProvider);
+ 
+-				sFQPath = (lpnrDrv[i].lpRemoteName) ? lpnrDrv[i].lpRemoteName : sNameRemote;
++				sFQPath = (lpnrDrv[i].lpRemoteName) ? lpnrDrv[i].lpRemoteName : (LPCTSTR)sNameRemote;
+ 				sRelativePath = sNameRemote;
+ 
+ 				//Display a share and the appropiate icon
+diff --git a/NppLightExplorer/rt_shim.h b/NppLightExplorer/rt_shim.h
+new file mode 100644
+index 0000000..3f18d05
+--- /dev/null
++++ b/NppLightExplorer/rt_shim.h
+@@ -0,0 +1,12 @@
++// Notepad++ RT: WTL 8.0 (bundled) wants ATL::AtlGetCommCtrlVersion, which current ATL no longer has
++#pragma once
++#include <windows.h>
++#include <commctrl.h>
++namespace ATL {
++inline HRESULT AtlGetCommCtrlVersion(LPDWORD pdwMajor, LPDWORD pdwMinor)
++{
++	if (pdwMajor) *pdwMajor = 6;
++	if (pdwMinor) *pdwMinor = 0;
++	return S_OK;
++}
++}
+diff --git a/NppLightExplorer/utils.cpp b/NppLightExplorer/utils.cpp
+index bf221e2..38d8f46 100644
+--- a/NppLightExplorer/utils.cpp
++++ b/NppLightExplorer/utils.cpp
+@@ -768,7 +768,7 @@ BOOL CUTL_PATH::CreateDirectory(BOOL createIntermediates) {
+    if (!result && createIntermediates) {
+       if (!pathText.ReverseFind(PATH_DIR_DELIMITER, delimiter)) return FALSE;
+       pathText[delimiter] = _T('\0');
+-      CUTL_PATH subPath = pathText;
++      CUTL_PATH subPath((LPCTSTR)pathText);
+ 
+       if (subPath.CreateDirectory()) 
+          return CreateDirectory (FALSE);
+diff --git a/NppLightExplorer/wtl80/atlctrlx.h b/NppLightExplorer/wtl80/atlctrlx.h
+index 30c2033..38bd01a 100644
+--- a/NppLightExplorer/wtl80/atlctrlx.h
++++ b/NppLightExplorer/wtl80/atlctrlx.h
+@@ -341,7 +341,7 @@ public:
+ 		}
+ 		else
+ 		{
+-			CPaintDC dc(m_hWnd);
++			CPaintDC dc(((T*)this)->m_hWnd);
+ 			pT->DoPaint(dc.m_hDC);
+ 		}
+ 		return 0;
+diff --git a/NppLightExplorer/wtl80/atlgdi.h b/NppLightExplorer/wtl80/atlgdi.h
+index 06f354d..5d5f3a4 100644
+--- a/NppLightExplorer/wtl80/atlgdi.h
++++ b/NppLightExplorer/wtl80/atlgdi.h
+@@ -75,6 +75,10 @@
+ 
+ namespace WTL
+ {
++template <bool t_bManaged> class CDCT;
++typedef CDCT<false>   CDCHandle;
++typedef CDCT<true>    CDC;
++
+ 
+ ///////////////////////////////////////////////////////////////////////////////
+ // Bitmap resource helpers to extract bitmap information for a bitmap resource

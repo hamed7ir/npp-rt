@@ -1,0 +1,13 @@
+diff --git a/NppSaveAsAdminLib/plugin/Injection.hpp b/NppSaveAsAdminLib/plugin/Injection.hpp
+index bf454ed..dd503ac 100644
+--- a/NppSaveAsAdminLib/plugin/Injection.hpp
++++ b/NppSaveAsAdminLib/plugin/Injection.hpp
+@@ -196,7 +196,7 @@ auto make_inject(const char* module,
+ 
+ template <class Ret, class... Args>
+ auto injection_type_helper(Ret(WINAPI*)(Args...)) {
+-  return ScopedInjector<Ret, Args...>::Pointer(nullptr);
++  return typename ScopedInjector<Ret, Args...>::Pointer(nullptr);
+ }
+ 
+ #define injection_stringize_helper(s) #s

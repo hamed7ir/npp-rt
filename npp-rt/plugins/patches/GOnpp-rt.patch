@@ -1,0 +1,236 @@
+diff --git a/GOnpp/AutoCompletion/AutoCompletion.cpp b/GOnpp/AutoCompletion/AutoCompletion.cpp
+index d49cc3d..ca30ee1 100644
+--- a/GOnpp/AutoCompletion/AutoCompletion.cpp
++++ b/GOnpp/AutoCompletion/AutoCompletion.cpp
+@@ -121,10 +121,6 @@ bool AutoCompletion::run_gocode(long offset, std::vector<completion> &completion
+ {
+ 	//TODO: instead of saving current file, pipe its contents into gocode.exe's stdin:
+ 	//      `gocode -f=csv autocomplete BYTE_OFFSET < FILE_CONTENTS`
+-	_npp.send_npp(NPPM_SAVECURRENTFILE);
+-
+-        tstring file = _npp.get_full_current_filename();
+-
+ 	if (_cmd.empty()) {
+ 		_cmd = search_cmd();
+ 	}
+@@ -132,6 +128,10 @@ bool AutoCompletion::run_gocode(long offset, std::vector<completion> &completion
+ 		//FIXME: return an error message and show it in the end
+ 		return false;
+ 	}
++	// Notepad++ RT: save only when gocode will read the file (typing "." saved it even without gocode.exe)
++	_npp.send_npp(NPPM_SAVECURRENTFILE);
++
++        tstring file = _npp.get_full_current_filename();
+ 
+         gocode g(_cmd);
+         if (!g.run_for(file, offset, completions)) {
+diff --git a/GOnpp/ErrorMessages.h b/GOnpp/ErrorMessages.h
+index 30ecbad..b06e61b 100755
+--- a/GOnpp/ErrorMessages.h
++++ b/GOnpp/ErrorMessages.h
+@@ -5,7 +5,7 @@
+ #define MSG_ERROR_HEAD _T("Error")
+ #define CONFIGURATION_ERROR _T("Configuration error")
+ 
+-#define NO_GO_EXE_ERROR _T("I couldn't find go.exe, which is necessary to run go commands!\nYou have neither the GOROOT nor the GOBIN environmement variables set and go.exe could not be found on your PATH environment variable either.\n\nPlease make sure you have GO installed on your computer and followed the steps described on: http://golang.org/doc/install. Thanks!")
++#define NO_GO_EXE_ERROR _T("go commands need go.exe, and it was not found.\nGOnpp looks in %GOBIN%, %GOROOT%\\bin, the folders of the PATH, %ProgramFiles%\\Go\\bin and C:\\Go\\bin.\n\nInstall Go (https://go.dev/doc/install), or copy a Go folder to C:\\Go, and run the command again.")
+ #define CMD_CREATION_FAILED _T("failed to create commandline.")
+ #define OUT_OF_MEMORY _T("Out of memory, fuck!")
+ 
+diff --git a/GOnpp/PluginDefinition.cpp b/GOnpp/PluginDefinition.cpp
+index 5349a94..53d39d4 100755
+--- a/GOnpp/PluginDefinition.cpp
++++ b/GOnpp/PluginDefinition.cpp
+@@ -24,6 +24,7 @@
+ // put the headers you need here
+ //
+ #include <memory>
++#include <vector>
+ #include <Shlwapi.h>
+ #include "CmdDlg.h"
+ #include "goCommands/goCommand.h"
+@@ -59,78 +60,60 @@ NppData nppData;
+ tstring GO_CMD;
+ bool GO_CMD_FOUND = false;
+ 
+-// initialize the GO_CMD variable to hold the path for go.exe
+-bool initialize_go_cmd(){
+-	// allocate string to hold value obtained from environment variable
+-	LPTSTR raw_goroot = (LPTSTR) calloc(MAX_ENVIRON, sizeof(TCHAR));
+-	if (raw_goroot == NULL){
+-		::MessageBox(nppData._nppHandle, OUT_OF_MEMORY, MSG_ERROR_HEAD, MB_OK | MB_ICONERROR);
+-		return FALSE;
++// Notepad++ RT: find go.exe without starting a process or showing anything. Upstream did this in DllMain, ran
++// "go.exe" there and showed a message box under the loader lock: on a tablet the touch keyboard's text service makes
++// a COM call from that message box and Notepad++ hangs before its window comes up. Now run_go_tool calls this when
++// a go command runs. Order: GOBIN, GOROOT\bin, the PATH, %ProgramFiles%\Go\bin, %SystemDrive%\Go\bin (the file
++// must exist; upstream took GOBIN or GOROOT unchecked and left GO_CMD empty when go.exe was on the PATH).
++static bool use_go_exe(const tstring &path)
++{
++	DWORD attributes = ::GetFileAttributes(path.c_str());
++	if (attributes == INVALID_FILE_ATTRIBUTES || (attributes & FILE_ATTRIBUTE_DIRECTORY)) {
++		return false;
+ 	}
++	// GO_CMD starts a command line
++	GO_CMD = path.find(_T(' ')) == tstring::npos ? path : _T("\"") + path + _T("\"");
++	return true;
++}
+ 
+-	// allocate memory to hold string "xyz\bin\go.exe"
+-	// will be freed in pluginCleanUp
+-	LPTSTR GO_CMD_tmp = (LPTSTR) calloc(MAX_PATH, sizeof(TCHAR));
+-	if (GO_CMD_tmp == NULL){
+-		::MessageBox(nppData._nppHandle, OUT_OF_MEMORY, MSG_ERROR_HEAD, MB_OK | MB_ICONERROR);
+-		free(raw_goroot);
++static bool use_go_exe_below(const TCHAR *variable, const TCHAR *relative)
++{
++	TCHAR dir[MAX_PATH];
++	DWORD length = ::GetEnvironmentVariable(variable, dir, MAX_PATH);
++	if (length == 0 || length >= MAX_PATH) {
+ 		return false;
+ 	}
+-
+-	// if GOBIN is set set assume that go.exe is there
+-	DWORD length = ::GetEnvironmentVariable(_T("GOBIN"), raw_goroot, MAX_ENVIRON);
+-	if (length != 0){
+-		if (::PathCombine(GO_CMD_tmp, raw_goroot, _T("go.exe")) == NULL) {
+-			return false;
+-		}
+-		::PathQuoteSpaces(GO_CMD_tmp);
+-		GO_CMD = tstring(GO_CMD_tmp);
+-		free(raw_goroot);
+-		return true;
++	tstring path(dir);
++	if (path[path.size() - 1] != _T('\\')) {
++		path += _T('\\');
+ 	}
+-	
+-	// if GOROOT is set assume that go.exe is there
+-	length = ::GetEnvironmentVariable(_T("GOROOT"), raw_goroot, MAX_ENVIRON);
+-	if (length != 0){
+-		if (::PathCombine(GO_CMD_tmp, raw_goroot, _T("bin\\go.exe")) == NULL) {
+-			return false;
+-		}
+-		::PathQuoteSpaces(GO_CMD_tmp);
+-		GO_CMD = tstring(GO_CMD_tmp);
+-		free(raw_goroot);
++	return use_go_exe(path + relative);
++}
++
++bool initialize_go_cmd(){
++	if (use_go_exe_below(_T("GOBIN"), _T("go.exe")) || use_go_exe_below(_T("GOROOT"), _T("bin\\go.exe"))) {
+ 		return true;
+ 	}
+-
+-	free(raw_goroot);
+-	// if neither is set, pray that go.exe is somewhere on the path
+-	if (GetLastError() == ERROR_ENVVAR_NOT_FOUND){
+-		GO_CMD = tstring(_T("go.exe"));
+-		
+-
+-		CommandExec c = CommandExec(GO_CMD, tstring());
+-		BOOL start = c.Start();
+-		BOOL end = c.Wait();
+-		DWORD status = c.ExitStatus();
+-		if ( ! start && ! end && status ){
+-			::MessageBox(nppData._nppHandle,
+-				NO_GO_EXE_ERROR, 
+-				CONFIGURATION_ERROR, MB_OK | MB_ICONERROR);
++	std::vector<TCHAR> path_variable(MAX_ENVIRON);
++	TCHAR found[MAX_PATH];
++	DWORD length = ::GetEnvironmentVariable(_T("PATH"), &path_variable[0], MAX_ENVIRON);
++	if (length > 0 && length < MAX_ENVIRON) {
++		DWORD n = ::SearchPath(&path_variable[0], _T("go.exe"), NULL, MAX_PATH, found, NULL);
++		if (n > 0 && n < MAX_PATH && use_go_exe(found)) {
++			return true;
+ 		}
+-		GO_CMD = tstring(GO_CMD_tmp);
+-		return true;
+ 	}
+-
+-	return false;
++	return use_go_exe_below(_T("ProgramFiles"), _T("Go\\bin\\go.exe")) ||
++	       use_go_exe_below(_T("SystemDrive"), _T("Go\\bin\\go.exe"));
+ }
+ 
+-
+ //
+ // Initialize your plugin data here
+ // It will be called while plugin loading   
+ void pluginInit(HANDLE hModule){
+ 	// Initialize dockable demo dialog
+ 	_cmdDlg.init((HINSTANCE)hModule, NULL);
+-	GO_CMD_FOUND = initialize_go_cmd();
++	// Notepad++ RT: this runs in DllMain; go.exe is looked up by run_go_tool
+ }
+ 
+ //
+@@ -138,8 +121,9 @@ void pluginInit(HANDLE hModule){
+ //
+ void pluginCleanUp()
+ {
+-	if (! settings->Write()){
+-		::MessageBox(nppData._nppHandle, CONFIGFILE_ERROR, CONFIGURATION_ERROR, MB_OK | MB_ICONERROR);
++	// Notepad++ RT: this runs in DllMain (DLL_PROCESS_DETACH), so no message box here
++	if (settings.get()) {
++		settings->Write();
+ 	}
+ 	autocompletion.reset();
+ 	_cmdDlg.destroy();
+@@ -212,9 +196,17 @@ void commandMenuCleanUp()
+ // 
+ DWORD run_go_tool(goCommand &goCmd){
+ 	NppWrapper npp(nppData);
+-	if ( !GO_CMD_FOUND || !npp.current_file_is_go_file()){
++	if ( !npp.current_file_is_go_file()){
+ 		return FALSE;
+ 	}
++	// Notepad++ RT: go.exe is looked up on first use (see initialize_go_cmd), and only then missed out loud
++	if (!GO_CMD_FOUND) {
++		GO_CMD_FOUND = initialize_go_cmd();
++		if (!GO_CMD_FOUND) {
++			::MessageBox(nppData._nppHandle, NO_GO_EXE_ERROR, CONFIGURATION_ERROR, MB_OK | MB_ICONERROR);
++			return FALSE;
++		}
++	}
+ 	npp.save_all_files();
+ 
+ 	tstring full_current_file = npp.get_full_current_filename();
+diff --git a/GOnpp/goCommands/goCommand.cpp b/GOnpp/goCommands/goCommand.cpp
+index 2c45d0c..0b91ab5 100755
+--- a/GOnpp/goCommands/goCommand.cpp
++++ b/GOnpp/goCommands/goCommand.cpp
+@@ -36,14 +36,9 @@ goCommand::~goCommand()
+ 
+ bool goCommand::preRunCmd()
+ {
+-	std::vector<TCHAR> raw_gopath(MAX_ENVIRON);
+-
+-	DWORD length = GetEnvironmentVariable(_T("GOPATH"), &raw_gopath[0], MAX_ENVIRON);
+-	if (length != 0) {
+-		return true;
+-	}
+-	
+-	return ::SetEnvironmentVariable(_T("GOPATH"), this->goPath.c_str()) != FALSE;
++	// Notepad++ RT: GOPATH stays as it is (Go has its own default); upstream set it from the first "src" in
++	// the file's path, which moved the module cache of Go modules into that folder
++	return true;
+ }
+ 
+ bool goCommand::InitialiseCmd(tstring& go_cmd, tstring& current_file)
+@@ -129,11 +124,10 @@ bool goCommand::initializeGoVals() {
+ }
+ 
+ bool goCommand::buildCommandLine(tstring& go_cmd) {
+-	if( ! this->initializeGoVals()) {
+-		return false;
+-	}
+-
+-	return this->combineCommandLine(go_cmd, this->goPkg);
++	// Notepad++ RT: "." is the package in the file's folder, where the command runs: that works for Go modules and
++	// GOPATH folders alike. Upstream needed ...\src\<package> in the path and passed that package path.
++	tstring here(_T("."));
++	return this->combineCommandLine(go_cmd, here);
+ }
+ 
+ bool goCommand::combineCommandLine(tstring& go_cmd, tstring& pkg)

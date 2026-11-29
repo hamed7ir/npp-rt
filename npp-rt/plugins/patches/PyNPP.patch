@@ -1,0 +1,12 @@
+diff --git a/PyNPP-1.2/globals.h b/PyNPP-1.2/globals.h
+index e7570e2..958d4d4 100644
+--- a/PyNPP-1.2/globals.h
++++ b/PyNPP-1.2/globals.h
+@@ -3,6 +3,7 @@
+ 
+ #include <windows.h>
+ #include <vector>
++#include <string>
+ 
+ using namespace std;
+ 

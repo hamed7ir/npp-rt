@@ -1,0 +1,39 @@
+diff --git a/GOnpp/PluginDefinition.cpp b/GOnpp/PluginDefinition.cpp
+index a8512db..5349a94 100755
+--- a/GOnpp/PluginDefinition.cpp
++++ b/GOnpp/PluginDefinition.cpp
+@@ -217,7 +217,7 @@ DWORD run_go_tool(goCommand &goCmd){
+ 	}
+ 	npp.save_all_files();
+ 
+-	tstring &full_current_file = npp.get_full_current_filename();
++	tstring full_current_file = npp.get_full_current_filename();
+ 
+ 	CmdDlgShow();
+ 
+diff --git a/GOnpp/goCommands/goCommand.cpp b/GOnpp/goCommands/goCommand.cpp
+index d394ff0..2c45d0c 100755
+--- a/GOnpp/goCommands/goCommand.cpp
++++ b/GOnpp/goCommands/goCommand.cpp
+@@ -23,7 +23,7 @@
+ #undef min
+ #endif
+ 
+-goCommand::goCommand(tstring& cmd, tstring& flags)
++goCommand::goCommand(const tstring& cmd, const tstring& flags)
+ {
+ 	this->cmd = cmd.substr(0, cmd.size());
+ 	this->flags = cmd.substr(0, flags.size());
+diff --git a/GOnpp/goCommands/goCommand.h b/GOnpp/goCommands/goCommand.h
+index 2aedb5d..d592ff4 100755
+--- a/GOnpp/goCommands/goCommand.h
++++ b/GOnpp/goCommands/goCommand.h
+@@ -27,7 +27,7 @@
+ class goCommand
+ {
+ public:
+-	goCommand(tstring& cmd, tstring& flags);
++	goCommand(const tstring& cmd, const tstring& flags);
+ 	virtual ~goCommand();
+ 
+ 	bool InitialiseCmd(tstring& go_cmd, tstring& current_file);

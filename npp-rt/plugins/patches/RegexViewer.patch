@@ -1,0 +1,22 @@
+diff --git a/regexviewer-1.3.1.1/src/settings.rc b/regexviewer-1.3.1.1/src/settings.rc
+index c35a6de..ebb043a 100644
+--- a/regexviewer-1.3.1.1/src/settings.rc
++++ b/regexviewer-1.3.1.1/src/settings.rc
+@@ -11,13 +11,13 @@
+ 
+ #include "resource.h"
+ 
+-2 RT_MANIFEST "src\\RegexViewer.manifest"
++2 RT_MANIFEST "RegexViewer.manifest"
+ 
+ // ─── toolbar button ───────────────────────────────────────────────────────────
+ 
+-IDB_TB_LENS      BITMAP "src\\tb_lens.bmp"
+-IDI_TB_LENS      ICON   "src\\tb_lens.ico"
+-IDI_TB_LENS_DARK ICON   "src\\tb_lens_dark.ico"
++IDB_TB_LENS      BITMAP "tb_lens.bmp"
++IDI_TB_LENS      ICON   "tb_lens.ico"
++IDI_TB_LENS_DARK ICON   "tb_lens_dark.ico"
+ 
+ // ─── version info (Notepad++ plugin list / update checks) ────────────────────
+ 

@@ -1,0 +1,8 @@
+{
+ "XMLTools": {
+  "mfc": true,
+  "patches": [
+   "XMLTools.patch"
+  ]
+ }
+}
