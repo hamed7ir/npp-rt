@@ -16,6 +16,7 @@
 
 
 #include "Notepad_plus.h"
+#include "NppRtIcons.h"
 
 #include <windows.h>
 
@@ -8716,6 +8717,8 @@ void Notepad_plus::restoreMinimizeDialogs()
 
 void Notepad_plus::refreshDarkMode(bool resetStyle)
 {
+	NppRtIcons::apply(_pPublicInterface->getHSelf());   // Notepad++ RT (0015): the icons follow the RT colour
+
 	if (resetStyle)
 	{
 		NppParameters& nppParams = NppParameters::getInstance();

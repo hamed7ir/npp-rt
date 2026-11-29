@@ -107,6 +107,7 @@
     <ClCompile Include="..\src\NppRtDark.cpp" />
     <ClCompile Include="..\src\NppRtUpdate.cpp" />
     <ClCompile Include="..\src\NppRtCrash.cpp" />
+    <ClCompile Include="..\src\NppRtIcons.cpp" />
     <ClCompile Include="..\src\dpiManagerV2.cpp" />
     <ClCompile Include="..\src\WinControls\AboutDlg\AboutDlg.cpp" />
     <ClCompile Include="..\src\WinControls\AnsiCharPanel\ansiCharPanel.cpp" />

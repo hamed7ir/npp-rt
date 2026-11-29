@@ -17,6 +17,7 @@
 
 #include <shlwapi.h>
 #include "Notepad_plus_Window.h"
+#include "NppRtIcons.h"
 
 HWND Notepad_plus_Window::gNppHWND = NULL;
 
@@ -350,6 +351,9 @@ void Notepad_plus_Window::init(HINSTANCE hInst, HWND parent, const wchar_t *cmdL
 	{
 		::SendMessage(_hSelf, WM_COMMAND, IDM_FILE_NEW, 0);
 	}
+
+	// Notepad++ RT (0015): the program icon in the look's colour (and, in the installed copy, its shortcuts and types)
+	NppRtIcons::apply(_hSelf);
 
 	// Notify plugins that Notepad++ is ready
 	SCNotification scnN{};
