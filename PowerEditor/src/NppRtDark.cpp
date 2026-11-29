@@ -549,7 +549,11 @@ namespace NppRtDark
 	}
 
 	// ── scroll bars ──
-	struct ScrollState { SCROLLINFO v{}, h{}; };
+	struct ScrollState
+	{
+		SCROLLINFO v{}, h{};
+		HIMAGELIST lightChecks = nullptr;   // a list view's own check box images while ours are in (0014)
+	};
 
 	static void paintOneScrollBar(HWND h, HDC dc, LONG id, const RECT& wr)
 	{
@@ -620,14 +624,40 @@ namespace NppRtDark
 		}
 	}
 
+	// tree and list views: their border (client edge) dark too (0014); Windows draws it light without the dark theme
+	static bool darkBorder(HWND h)
+	{
+		return isClass(h, WC_TREEVIEW) || isClass(h, WC_LISTVIEW);
+	}
+
+	static void paintBorder(HWND h, HDC dc)
+	{
+		// the border's width from where the client area starts: GetWindowInfo leaves a client edge out
+		RECT wr{};
+		::GetWindowRect(h, &wr);
+		POINT o{};
+		::ClientToScreen(h, &o);
+		const LONG bx = o.x - wr.left, by = o.y - wr.top;
+		const LONG n = bx < by ? bx : by;
+		RECT r = { 0, 0, wr.right - wr.left, wr.bottom - wr.top };
+		for (LONG k = 0; k < n && k < 4 && r.right - r.left > 2 && r.bottom - r.top > 2; ++k)
+		{
+			frame(dc, r, k == 0 ? NppDarkMode::getEdgeColor() : NppDarkMode::getBackgroundColor());
+			::InflateRect(&r, -1, -1);
+		}
+	}
+
 	static void paintScrollBars(HWND h)
 	{
 		const LONG_PTR style = ::GetWindowLongPtr(h, GWL_STYLE);
-		if (!(style & (WS_VSCROLL | WS_HSCROLL)))
+		const bool border = darkBorder(h);
+		if (!(style & (WS_VSCROLL | WS_HSCROLL)) && !border)
 			return;
 		HDC dc = ::GetWindowDC(h);
 		if (!dc)
 			return;
+		if (border)
+			paintBorder(h, dc);
 		RECT wr{};
 		::GetWindowRect(h, &wr);
 		if (style & WS_VSCROLL)
@@ -666,16 +696,182 @@ namespace NppRtDark
 		return changed;
 	}
 
+	// ── list views: header and check boxes (0014) ──
+	static void paintHeader(HWND h, HDC dc)
+	{
+		RECT rc{};
+		::GetClientRect(h, &rc);
+		const int dpi = dpiOf(dc);
+		fill(dc, rc, NppDarkMode::getBackgroundColor());
+		const HFONT font = reinterpret_cast<HFONT>(::SendMessage(h, WM_GETFONT, 0, 0));
+		const HGDIOBJ old = ::SelectObject(dc, font ? static_cast<HGDIOBJ>(font) : ::GetStockObject(DEFAULT_GUI_FONT));
+		::SetBkMode(dc, TRANSPARENT);
+		::SetTextColor(dc, NppDarkMode::getTextColor());
+		const int n = Header_GetItemCount(h);
+		for (int i = 0; i < n; ++i)
+		{
+			RECT ir{};
+			if (!Header_GetItemRect(h, i, &ir))
+				continue;
+			wchar_t text[256] = {};
+			HDITEM hdi{};
+			hdi.mask = HDI_TEXT | HDI_FORMAT;
+			hdi.pszText = text;
+			hdi.cchTextMax = 255;
+			Header_GetItem(h, i, &hdi);
+			RECT tr = ir;
+			tr.left += ::MulDiv(6, dpi, 96);
+			tr.right -= ::MulDiv(6, dpi, 96);
+			const UINT align = (hdi.fmt & HDF_RIGHT) ? DT_RIGHT : ((hdi.fmt & HDF_CENTER) ? DT_CENTER : DT_LEFT);
+			::DrawText(dc, text, -1, &tr, DT_SINGLELINE | DT_VCENTER | DT_END_ELLIPSIS | DT_NOPREFIX | align);
+			RECT d = { ir.right - 1, ir.top, ir.right, ir.bottom };
+			fill(dc, d, NppDarkMode::getEdgeColor());
+		}
+		RECT b = { rc.left, rc.bottom - 1, rc.right, rc.bottom };
+		fill(dc, b, NppDarkMode::getEdgeColor());
+		::SelectObject(dc, old);
+	}
+
+	static LRESULT CALLBACK headerProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR)
+	{
+		switch (msg)
+		{
+			case WM_NCDESTROY:
+				::RemoveWindowSubclass(h, headerProc, kSubclassId);
+				break;
+			case WM_ERASEBKGND:
+				if (isActive())
+					return TRUE;
+				break;
+			case WM_PAINT:
+				if (isActive())
+				{
+					PAINTSTRUCT ps{};
+					HDC dc = ::BeginPaint(h, &ps);
+					paintHeader(h, dc);
+					::EndPaint(h, &ps);
+					return 0;
+				}
+				break;
+			case WM_PRINTCLIENT:
+				if (isActive())
+				{
+					paintHeader(h, reinterpret_cast<HDC>(wp));
+					return 0;
+				}
+				break;
+			default:
+				break;
+		}
+		return ::DefSubclassProc(h, msg, wp, lp);
+	}
+
+	// two state images (not checked, checked) the size of the list view's own, drawn in the dark colours on a
+	// transparent background
+	static HIMAGELIST makeDarkChecks(HWND lv, HIMAGELIST like)
+	{
+		int cx = 0, cy = 0;
+		if (!like || !::ImageList_GetIconSize(like, &cx, &cy) || cx <= 0 || cy <= 0)
+			cx = cy = ::GetSystemMetrics(SM_CXSMICON);
+		HIMAGELIST il = ::ImageList_Create(cx, cy, ILC_COLOR24 | ILC_MASK, 2, 0);
+		if (!il)
+			return nullptr;
+		HDC screen = ::GetDC(nullptr);
+		HDC dc = ::CreateCompatibleDC(screen);
+		HBITMAP bmp = ::CreateCompatibleBitmap(screen, cx * 2, cy);
+		const HGDIOBJ oldBmp = ::SelectObject(dc, bmp);
+		const COLORREF key = RGB(255, 0, 255);
+		const RECT all = { 0, 0, cx * 2, cy };
+		fill(dc, all, key);
+		const int dpi = dpiOf(screen);
+		int box = (cx < cy ? cx : cy) - 2 * ::MulDiv(1, dpi, 96);
+		if (box < 7)
+			box = cx < cy ? cx : cy;
+		for (int k = 0; k < 2; ++k)
+		{
+			RECT b = { k * cx + (cx - box) / 2, (cy - box) / 2, 0, 0 };
+			b.right = b.left + box;
+			b.bottom = b.top + box;
+			fill(dc, b, NppDarkMode::getCtrlBackgroundColor());
+			frame(dc, b, NppDarkMode::getEdgeColor());
+			if (k == 1)
+			{
+				// the check: a short stroke down, a long one up, two pixels thick
+				const COLORREF c = NppDarkMode::getTextColor();
+				const int s = box / 5 > 1 ? box / 5 : 1;
+				const int x0 = b.left + box / 4, y0 = b.top + box / 2;
+				for (int i = 0; i <= s; ++i)
+				{
+					RECT p = { x0 + i, y0 + i - 1, x0 + i + 1, y0 + i + 1 };
+					fill(dc, p, c);
+				}
+				for (int i = 0; i <= 2 * s + 1; ++i)
+				{
+					RECT p = { x0 + s + i, y0 + s - i - 1, x0 + s + i + 1, y0 + s - i + 1 };
+					fill(dc, p, c);
+				}
+			}
+		}
+		::SelectObject(dc, oldBmp);
+		::ImageList_AddMasked(il, bmp, key);
+		::DeleteObject(bmp);
+		::DeleteDC(dc);
+		::ReleaseDC(nullptr, screen);
+		return il;
+	}
+
+	static void updateChecks(HWND lv, ScrollState* st, bool dark)
+	{
+		const bool checks = (ListView_GetExtendedListViewStyle(lv) & LVS_EX_CHECKBOXES) != 0;
+		if (dark && checks && !st->lightChecks)
+		{
+			HIMAGELIST own = ListView_GetImageList(lv, LVSIL_STATE);
+			HIMAGELIST ours = makeDarkChecks(lv, own);
+			if (ours)
+			{
+				st->lightChecks = ListView_SetImageList(lv, ours, LVSIL_STATE);
+				::InvalidateRect(lv, nullptr, TRUE);
+			}
+		}
+		else if ((!dark || !checks) && st->lightChecks)
+		{
+			HIMAGELIST ours = ListView_SetImageList(lv, st->lightChecks, LVSIL_STATE);
+			if (ours)
+				::ImageList_Destroy(ours);
+			st->lightChecks = nullptr;
+			::InvalidateRect(lv, nullptr, TRUE);
+		}
+	}
+
+	static void themeListView(HWND lv, ScrollState* st, bool dark)
+	{
+		const HWND hdr = ListView_GetHeader(lv);
+		DWORD_PTR ref = 0;
+		if (hdr && !::GetWindowSubclass(hdr, headerProc, kSubclassId, &ref))
+			::SetWindowSubclass(hdr, headerProc, kSubclassId, 0);
+		if (hdr)
+			::InvalidateRect(hdr, nullptr, TRUE);
+		if (st)
+			updateChecks(lv, st, dark);
+	}
+
 	static LRESULT CALLBACK scrollProc(HWND h, UINT msg, WPARAM wp, LPARAM lp, UINT_PTR, DWORD_PTR ref)
 	{
 		auto* st = reinterpret_cast<ScrollState*>(ref);
 		if (msg == WM_NCDESTROY)
 		{
 			::RemoveWindowSubclass(h, scrollProc, kSubclassId);
+			if (st->lightChecks)   // ours are the list view's now and go with it; its own came back to us
+				::ImageList_Destroy(st->lightChecks);
 			delete st;
 			return ::DefSubclassProc(h, msg, wp, lp);
 		}
 		const LRESULT r = ::DefSubclassProc(h, msg, wp, lp);
+		if (msg == LVM_SETEXTENDEDLISTVIEWSTYLE)   // check boxes switched on later: it made new light images
+		{
+			updateChecks(h, st, isActive());
+			return r;
+		}
 		if (!isActive())
 			return r;
 		bool repaint = false;
@@ -686,6 +882,9 @@ namespace NppRtDark
 			case WM_CAPTURECHANGED: case WM_SIZE: case WM_ENABLE: case WM_SETFOCUS: case WM_KILLFOCUS:
 			case WM_STYLECHANGED: case WM_WINDOWPOSCHANGED: case WM_SETREDRAW: case WM_THEMECHANGED:
 				repaint = true;
+				break;
+			case WM_PAINT:   // list and tree views set their scroll bars again while they paint, and Windows draws
+				repaint = darkBorder(h);   // them light even when nothing changed (0014)
 				break;
 			default:
 				break;
@@ -772,19 +971,30 @@ namespace NppRtDark
 		}
 		DWORD_PTR ref = 0;
 		const bool has = ::GetWindowSubclass(h, scrollProc, kSubclassId, &ref) != FALSE;
+		const bool list = isClass(h, WC_LISTVIEW);
 		if (dark && !has)
 		{
 			::SetWindowTheme(h, L"", L"");   // classic scroll bars: no hover animation painting in between
-			::SetWindowSubclass(h, scrollProc, kSubclassId, reinterpret_cast<DWORD_PTR>(new ScrollState));
+			auto* st = new ScrollState;
+			::SetWindowSubclass(h, scrollProc, kSubclassId, reinterpret_cast<DWORD_PTR>(st));
+			if (list)
+				themeListView(h, st, true);   // header and check boxes (0014)
 		}
 		else if (!dark && has)
 		{
+			auto* st = reinterpret_cast<ScrollState*>(ref);
+			if (list)
+				themeListView(h, st, false);
 			::RemoveWindowSubclass(h, scrollProc, kSubclassId);
-			delete reinterpret_cast<ScrollState*>(ref);
+			delete st;
 			::SetWindowTheme(h, nullptr, nullptr);
 		}
 		else
+		{
+			if (list && has)   // themed again (a dialog shown once more): check boxes made since then
+				themeListView(h, reinterpret_cast<ScrollState*>(ref), dark);
 			return;
+		}
 		::SetWindowPos(h, nullptr, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
 	}
 
