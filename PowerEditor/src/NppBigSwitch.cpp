@@ -4014,6 +4014,21 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 			break;
 		}
 
+		case WM_ERASEBKGND:
+		{
+			// Notepad++ RT (0013): the class brush is the light menu colour. A gap between the editor and a docked panel
+			// showed it in dark mode (a light strip right of the editor at 150 % on the Surface 2). The children are
+			// clipped out (WS_CLIPCHILDREN): only the gaps get this.
+			if (NppDarkMode::isEnabled())
+			{
+				RECT rc{};
+				::GetClientRect(hwnd, &rc);
+				::FillRect(reinterpret_cast<HDC>(wParam), &rc, NppDarkMode::getDlgBackgroundBrush());
+				return TRUE;
+			}
+			return ::DefWindowProc(hwnd, message, wParam, lParam);
+		}
+
 		case WM_INITMENUPOPUP:
 		{
 			_windowsMenu.initPopupMenu(reinterpret_cast<HMENU>(wParam), _pDocTab);
