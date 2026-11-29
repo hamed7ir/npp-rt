@@ -569,8 +569,11 @@ LRESULT Notepad_plus::init(HWND hwnd)
 
 	runMenuItems.attach(hRunMenu, runPosBase, IDM_SETTING_SHORTCUT_MAPPER_RUN, L"Modify Shortcut/Delete Command...");
 
+	// Notepad++ RT: no updater proxy (the update check uses Windows' own proxy settings)
+	::DeleteMenu(_mainMenuHandle, IDM_CONFUPDATERPROXY, MF_BYCOMMAND);
+
 	// Updater menu item
-	if (!nppGUI._doesExistUpdater || nppParam.isNppAutoUpdateDisabled())
+	if (nppParam.isNppAutoUpdateDisabled())
 	{
 		::DeleteMenu(_mainMenuHandle, IDM_UPDATE_NPP, MF_BYCOMMAND);
 		::DeleteMenu(_mainMenuHandle, IDM_CONFUPDATERPROXY, MF_BYCOMMAND);

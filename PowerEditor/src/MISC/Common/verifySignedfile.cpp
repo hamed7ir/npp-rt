@@ -38,21 +38,20 @@
 
 #include "Common.h"
 #include "sha-256.h"
+#include "NppRtHashes.h"
 
 using namespace std;
 
-//SecurityMode SecurityGuard::_securityMode = sm_sha256;
-SecurityMode SecurityGuard::_securityMode = sm_certif;
+// Notepad++ RT: not signed with Notepad++'s certificate -> gup.exe and nppPluginList.dll are checked by SHA-256
+// against Notepad++ RT's own builds (NppRtHashes.h, made by npp-rt\build\build.py --trust <file>)
+SecurityMode SecurityGuard::_securityMode = sm_sha256;
 
 SecurityGuard::SecurityGuard()
 {
-	_gupSha256.push_back(L"1f72af0d9f108d99981f58837c26de16b46f6233ccd76ef560ba756094699404"); // v5.3.3 x64 bit (unsigned)
-	_gupSha256.push_back(L"7a5068be842ed50d9857be29da2e27e7b0243f6ced3763d1ac4640a9cadc6ee7"); // v5.3.3 x86 bit (unsigned)
-	_gupSha256.push_back(L"57f10b58d9492026d1bf74611a522da9ed05a682ae5ddeffe6c1c16ba839a89b"); // v5.3.3 arm64 bit (unsigned)
-
-	_pluginListSha256.push_back(L"311a92116cf2ea649f87c6f05f4325d8b8370ca6b624ecf1174ec559859b203c"); // v1.8.4 x64 bit (unsigned)
-	_pluginListSha256.push_back(L"c7253eaafb43d5d63356830122d27ae4f9b22b98e4656a195c20d5ae35d537f3"); // v1.8.4 x86 bit (unsigned)
-	_pluginListSha256.push_back(L"2a684a000843f43d81096b5515f3386120c4256f369323db2def401e72e38792"); // v1.8.4 arm64 bit (unsigned)
+	for (const wchar_t* const* h = NppRtHashes::gup; *h; ++h)
+		_gupSha256.push_back(*h);
+	for (const wchar_t* const* h = NppRtHashes::pluginList; *h; ++h)
+		_pluginListSha256.push_back(*h);
 }
 
 bool SecurityGuard::checkModule([[maybe_unused]] const std::wstring& filePath, [[maybe_unused]] NppModule module2check)

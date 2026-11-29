@@ -15,6 +15,7 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 
+#include "NppRtUpdate.h"
 #include <windows.h>
 
 #include <shlwapi.h>
@@ -389,6 +390,22 @@ LRESULT Notepad_plus::process(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 				::SendMessage(hFindResults, WM_SETTINGCHANGE, wParam, lParam);
 			}
 
+			return ::DefWindowProc(hwnd, message, wParam, lParam);
+		}
+
+		case NPPM_INTERNAL_RTUPDATE:   // Notepad++ RT: the update check's answer
+		{
+			NppRtUpdate::onResult(hwnd, wParam, lParam);
+			return TRUE;
+		}
+
+		case WM_TIMER:
+		{
+			if (wParam == NppRtUpdate::kTimerId)
+			{
+				NppRtUpdate::onTimer(hwnd);
+				return TRUE;
+			}
 			return ::DefWindowProc(hwnd, message, wParam, lParam);
 		}
 

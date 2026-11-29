@@ -32,6 +32,7 @@
 #include "FileInterface.h"
 #include "MiniDumper.h" //Write dump files
 #include "Notepad_plus_Window.h"
+#include "NppRtUpdate.h"
 #include "Notepad_plus_msgs.h"
 #include "NppConstants.h"
 #include "NppDarkMode.h"
@@ -405,6 +406,10 @@ void stripIgnoredParams(ParamVector & params)
 
 bool launchUpdater(const std::wstring& updaterFullPath, const std::wstring& updaterDir)
 {
+	// Notepad++ RT: upstream's updater would install the official Notepad++; NppRtUpdate checks GitHub instead
+	if (!updaterFullPath.empty() || updaterDir.empty())
+		return false;
+
 	NppParameters& nppParameters = NppParameters::getInstance();
 	NppGUI& nppGui = nppParameters.getNppGUI();
 
@@ -976,6 +981,8 @@ int WINAPI wWinMain(_In_ HINSTANCE hInstance, _In_opt_ HINSTANCE /*hPrevInstance
 	bool isException = false;
 	try {
 		notepad_plus_plus.init(hInstance, NULL, quotFileNames.c_str(), &cmdLineParams);
+		if (TheFirstOne)   // Notepad++ RT: the daily update check
+			NppRtUpdate::onStartup(Notepad_plus_Window::gNppHWND, doUpdateNpp && !nppParameters.isNppAutoUpdateDisabled());
 		allowForbidPrivilegeMessages(notepad_plus_plus, ver);
 		bool going = true;
 		while (going)

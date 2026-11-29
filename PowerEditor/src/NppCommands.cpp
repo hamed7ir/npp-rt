@@ -38,6 +38,7 @@
 #include "FindReplaceDlg.h"
 #include "Notepad_plus.h"
 #include "Notepad_plus_Window.h"
+#include "NppRtUpdate.h"
 #include "Notepad_plus_msgs.h"
 #include "NppConstants.h"
 #include "NppDarkMode.h"
@@ -3813,7 +3814,12 @@ void Notepad_plus::command(int id)
 			break;
 		}
 
-		case IDM_UPDATE_NPP :
+		case IDM_UPDATE_NPP :   // Notepad++ RT: GitHub releases of Notepad++ RT
+		{
+			NppRtUpdate::checkNow(_pPublicInterface->getHSelf());
+			break;
+		}
+
 		case IDM_CONFUPDATERPROXY :
 		{
 			// wingup doesn't work with the obsolete security layer (API) under xp since downloads are secured with SSL on notepad_plus_plus.org
